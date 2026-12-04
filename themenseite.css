@@ -14,3 +14,12 @@
 .kachel-unter { font-size: .8rem; color: var(--text-faint); line-height: 1.45; }
 .quellen { font-size: .82rem; color: var(--text-faint); }
 .quellen a { color: var(--primary-dark); }
+
+/* Verweis auf die Kurzfassung "Kurz erklaert" (*-faden.html), direkt unter dem Vorspann. */
+.kurz-erklaert { margin: -.75rem 0 1.75rem; }
+.kurz-erklaert a {
+  display: inline-block; font-size: .92rem; font-weight: 600; text-decoration: none;
+  color: #fff; background: var(--primary); border-radius: 999px; padding: .45rem 1.1rem;
+}
+.kurz-erklaert a:hover { background: var(--primary-dark); }
+.kurz-erklaert + .sprungmarken { margin-top: -.75rem; }

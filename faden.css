@@ -1,0 +1,138 @@
+/* Gemeinsamer Stil der Seiten "Kurz erklaert" (*-faden.html): links die
+   Schritte, rechts eine Buehne mit einem einzigen Diagramm, das sich beim
+   Scrollen von Schritt zu Schritt umbaut. Baustein dazu: seiten/faden.js. */
+  :root {
+    --e1: #14505c; --e2: #2f7080; --e3: #6ba0ac; --e4: #a9c7ce;
+    --a1: #96551f; --a4: #ddb989;
+    --kopf-h: 64px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+  .hinweis-band {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-border);
+    color: var(--warn-tx); font-size: .74rem; padding: .5rem 0;
+  }
+  .hinweis-band a { color: inherit; }
+  /* Einfache Sprache: etwas groessere Schrift, ein Satz je Zeile braucht Luft. */
+  body.leicht .schritt p { font-size: 1.12rem; line-height: 1.6; }
+
+  .auftakt { padding: clamp(3rem, 9vh, 6rem) 0 clamp(2rem, 6vh, 4rem); }
+  .auftakt .vorzeile {
+    font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .9rem;
+  }
+  .auftakt h1 {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: -.025em;
+    font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.05; max-width: 16ch; text-wrap: balance;
+  }
+  .auftakt .lede {
+    margin-top: 1.4rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--text-muted); max-width: 54ch;
+  }
+  .auftakt .weiter {
+    margin-top: 2.2rem; display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .88rem; font-weight: 600; color: var(--primary); text-decoration: none;
+  }
+  .auftakt .weiter span { display: inline-block; animation: wippen 1.8s ease-in-out infinite; }
+  @keyframes wippen { 50% { transform: translateY(5px); } }
+
+  /* Zwei Spalten: Schritte und Buehne. */
+  .faden {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  /* Im Quelltext steht die Buehne vorn, damit sie auf dem Handy oben klebt. */
+  .schritte { position: relative; padding-left: 2.6rem; list-style: none; grid-column: 1; grid-row: 1; }
+  /* Der Faden: graue Schiene, darueber die rote Linie, die mitwaechst. */
+  .schiene, .faden-linie {
+    position: absolute; left: .55rem; top: 0; width: 2px; border-radius: 2px;
+  }
+  .schiene { bottom: 0; background: var(--border); }
+  .faden-linie { height: 0; background: var(--accent); will-change: height; }
+
+  .schritt {
+    position: relative; min-height: 86vh; display: flex; flex-direction: column; justify-content: center;
+    opacity: .28; transform: translateY(14px);
+    transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .schritt.aktiv { opacity: 1; transform: none; }
+  .schritt::before {
+    content: ""; position: absolute; left: calc(-2.6rem + .55rem - 6px); top: 50%;
+    width: 14px; height: 14px; border-radius: 50%; margin-top: -7px;
+    background: var(--bg); border: 2px solid var(--border-strong);
+    transition: background .3s, border-color .3s, transform .3s;
+  }
+  .schritt.erreicht::before { background: var(--accent); border-color: var(--accent); }
+  .schritt.aktiv::before { transform: scale(1.35); }
+  .schritt .nr {
+    font-family: var(--font-display); font-size: .95rem; font-weight: 700; color: var(--accent);
+    letter-spacing: .04em; margin-bottom: .5rem;
+  }
+  .schritt h2 {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: -.015em;
+    font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.15; margin-bottom: .9rem; text-wrap: balance;
+  }
+  .schritt p { font-size: 1.05rem; color: var(--text); max-width: 40ch; }
+  .schritt p + p { margin-top: .8rem; }
+  .schritt strong { font-weight: 700; }
+  .schritt .fuss-mobil { display: none; }
+  /* Der Uebergang zum naechsten Schritt: ein Satz, der weiterzieht. */
+  .schritt .ueber {
+    margin-top: 1.5rem; padding-left: .9rem; border-left: 3px solid var(--accent);
+    font-size: .95rem; color: var(--text-muted); max-width: 38ch;
+  }
+
+  .buehne { grid-column: 2; grid-row: 1; position: sticky; top: var(--kopf-h); height: calc(100vh - var(--kopf-h)); display: flex; align-items: center; }
+  .buehne-karte {
+    width: 100%; background: var(--card); border-radius: 22px;
+    box-shadow: 0 30px 60px -30px rgba(0,62,89,.28), 0 0 0 1px rgba(22,35,43,.05);
+    padding: clamp(1rem, 2.2vw, 1.8rem);
+  }
+  .buehne-titel {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.25;
+    min-height: 2.9rem; transition: opacity .25s;
+  }
+  .buehne-fuss { font-size: .76rem; color: var(--text-faint); min-height: 2.4rem; margin-top: .4rem; transition: opacity .25s; }
+  .buehne svg { display: block; width: 100%; height: auto; max-height: 62vh; }
+  .buehne .blass { opacity: 0; }
+
+  /* Schrift im Diagramm. */
+  .d-gross { font: 700 17px var(--font-display); fill: var(--text); }
+  .d-wert  { font: 700 13px var(--font-body); fill: var(--text); }
+  .d-klein { font: 400 12px var(--font-body); fill: var(--text-muted); }
+  .d-hell  { font: 600 13px var(--font-body); fill: #fff; }
+  .d-rot   { font: 700 14px var(--font-body); fill: var(--accent); }
+
+  .ausklang { padding: 12vh 0 16vh; text-align: center; }
+  .ausklang h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.4rem); letter-spacing: -.02em; max-width: 22ch; margin: 0 auto .9rem; text-wrap: balance; line-height: 1.15; }
+  .ausklang p { color: var(--text-muted); max-width: 52ch; margin: 0 auto 1.6rem; }
+  .knopf {
+    display: inline-block; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600;
+    padding: .8rem 1.5rem; border-radius: 999px; margin: .3rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .knopf:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0,62,89,.6); }
+  .knopf.zweit { background: none; color: var(--primary); box-shadow: inset 0 0 0 1.5px var(--primary); }
+
+  @media (max-width: 860px) {
+    /* Block statt Raster, sonst klebt die Buehne nicht. */
+    .faden { display: block; }
+    .buehne {
+      top: var(--kopf-h); height: auto; z-index: 5; display: block;
+      background: var(--bg); padding: .5rem 0 .6rem; margin: 0 -1.5rem; padding-left: .75rem; padding-right: .75rem;
+      box-shadow: 0 14px 18px -14px rgba(22,35,43,.25);
+    }
+    .buehne-karte { border-radius: 14px; padding: .7rem .8rem .5rem; }
+    .buehne svg { max-height: 38vh; }
+    .buehne-titel { font-size: .98rem; min-height: 2.5rem; }
+    .buehne-fuss { display: none; }
+    /* Das Diagramm ist hier nur halb so breit: Schrift groesser, damit sie lesbar bleibt. */
+    .d-gross { font-size: 22px; } .d-wert { font-size: 17px; } .d-klein { font-size: 16px; }
+    .d-hell { font-size: 16px; } .d-rot { font-size: 18px; }
+    .schritt .fuss-mobil { display: block; font-size: .78rem; color: var(--text-faint); margin-top: .9rem; max-width: 44ch; }
+    .schritte { padding-left: 1.9rem; margin-top: 1rem; }
+    .schritt { min-height: 78vh; justify-content: flex-end; padding-bottom: 12vh; }
+    .schritt::before { left: calc(-1.9rem + .55rem - 6px); top: auto; bottom: calc(12vh + 3rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .schritt { transition: none; transform: none; }
+    .auftakt .weiter span { animation: none; }
+  }

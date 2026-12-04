@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://mnkeller.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Wohnen kurz erklärt — PapierPanther</title>
+<meta name="description" content="Wem die Wohnungen in Ingolstadt gehören, was sie kosten und wie viele leer stehen: sechs Schritte mit einem Diagramm, das sich mitbewegt.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://schanzer-papierpanther.de/wohnen-faden.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PapierPanther Ingolstadt">
+<meta property="og:url" content="https://schanzer-papierpanther.de/wohnen-faden.html">
+<meta property="og:title" content="Wohnen kurz erklärt — PapierPanther">
+<meta property="og:description" content="Wem die Wohnungen in Ingolstadt gehören, was sie kosten und wie viele leer stehen: sechs Schritte mit einem Diagramm, das sich mitbewegt.">
+<meta property="og:image" content="https://schanzer-papierpanther.de/vorschau.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wohnen kurz erklärt — PapierPanther">
+<meta name="twitter:image" content="https://schanzer-papierpanther.de/vorschau.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003E59'/%3E%3Cg transform='translate%286 8%29 scale%281.3%29'%3E%3Cpath d='M12.6 15 L9 4.5 L18.2 10.4 Z' fill='%23fff'/%3E%3Cpath d='M27.4 15 L31 4.5 L21.8 10.4 Z' fill='%23fff'/%3E%3Cellipse cx='20' cy='21' rx='11.5' ry='11' fill='%23fff'/%3E%3Ccircle cx='16' cy='19.5' r='2' fill='%23003E59'/%3E%3Ccircle cx='24' cy='19.5' r='2' fill='%23003E59'/%3E%3Cpath d='M18.4 24.2l1.6 2.2 1.6-2.2z' fill='%23B00E2B'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="schrift/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="schrift.css">
+<link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="faden.css">
+</head>
+<body>
+<a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="container">
+    <svg class="logo-mark" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M12.6 15 L9 4.5 L18.2 10.4 Z" fill="#fff"/>
+      <path d="M27.4 15 L31 4.5 L21.8 10.4 Z" fill="#fff"/>
+      <ellipse cx="20" cy="21" rx="11.5" ry="11" fill="#fff"/>
+      <circle cx="16" cy="19.5" r="2" fill="#003E59"/>
+      <circle cx="24" cy="19.5" r="2" fill="#003E59"/>
+      <path d="M18.4 24.2l1.6 2.2 1.6-2.2z" fill="#B00E2B"/>
+    </svg>
+    <a class="brand" href="index.html">PapierPanther <span>Ingolstadt</span></a>
+    <button class="btn-leicht" id="btn-leicht" type="button" aria-pressed="false">Einfache Sprache</button>
+  </div>
+</header>
+
+<div class="hinweis-band" role="region" aria-label="Hinweis zu diesem Angebot">
+  <div class="container">
+    <p data-l="&lt;strong&gt;PapierPanther ist kein Angebot der Stadt Ingolstadt.&lt;/strong&gt; Das ist die kurze Fassung. Alle Zahlen stehen auf der Seite „&lt;a href=&quot;wohnen.html&quot;&gt;Wohnen&lt;/a&gt;“. Die Seite ist noch ein Test."><strong>PapierPanther ist kein Angebot der Stadt Ingolstadt.</strong> Das ist die Kurzfassung. Alle Zahlen, Quellen und Werkzeuge stehen auf der Themenseite „<a href="wohnen.html">Wohnen</a>“. Dies ist ein Prototyp.</p>
+  </div>
+</div>
+
+<main id="hauptinhalt">
+  <div class="container">
+    <section class="auftakt">
+      <p class="vorzeile">Kurz erklärt · <span data-l="Wohnen in Ingolstadt">Wohnen in Ingolstadt</span></p>
+      <h1 data-l="Wem gehören die Wohnungen?">Wem gehören die Wohnungen, und was folgt daraus?</h1>
+      <p class="lede" id="txt-lede"></p>
+      <a class="weiter" href="#faden">Schritt für Schritt <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="faden" id="faden" aria-label="Wohnen Schritt für Schritt">
+      <div class="buehne" id="buehne">
+        <div class="buehne-karte">
+          <p class="buehne-titel" id="buehne-titel"></p>
+          <svg id="buehne-svg" viewBox="0 0 640 440" role="img" aria-labelledby="buehne-titel"></svg>
+          <p class="buehne-fuss" id="buehne-fuss"></p>
+        </div>
+      </div>
+      <ol class="schritte" id="schritte">
+        <li class="schiene" aria-hidden="true"></li>
+        <li class="faden-linie" id="faden-linie" aria-hidden="true"></li>
+      </ol>
+    </section>
+
+    <section class="ausklang">
+      <h2 data-l="Und wie viel Miete ist üblich?">Und was ist für die eigene Wohnung üblich?</h2>
+      <p data-l="Auf der nächsten Seite steht: So rechnet man die übliche Miete aus.">Wie aus dem Mietspiegel eine Grenze für die Miete wird, zeigt die nächste Seite.</p>
+      <a class="knopf" href="miete-faden.html" data-l="Weiter: die Miete">Weiter: die Miete</a>
+      <a class="knopf zweit" href="wohnen.html" data-l="Alle Zahlen zum Wohnen">Alle Zahlen zum Wohnen</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a href="index.html">Übersicht</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="barrierefreiheit.html">Barrierefreiheit</a>
+    <a href="https://github.com/mnkeller/papierpanther" rel="noopener noreferrer" target="_blank">Quellcode<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+  </div>
+</footer>
+
+<noscript><p style="padding:1rem 1.5rem">Diese Seite baut ihr Diagramm mit JavaScript. Ohne JavaScript finden Sie alle Zahlen auf der <a href="wohnen.html">Wohnen-Seite</a>.</p></noscript>
+
+<script src="data/wohnen.js"></script>
+<script src="seiten/faden.js"></script>
+<script src="seiten/wohnen-faden.js"></script>
+
+<script src="kopf.js" defer></script>
+<script src="zaehler.js" defer></script>
+</body>
+</html>

@@ -48,6 +48,9 @@ basis.css             Farben, Schriften, Kopf- und Fußzeile für alle Seiten
 themenseite.css       Bausteine der Zahlen-Themenseiten (Legende, Kacheln, Quellen)
 seiten/               das Skript jeder Seite (seiten/index.js gehört zu index.html)
 seiten/hilfen.js      gemeinsame Hilfsfunktionen (esc, zahl, datum, el, svgEl), lädt vor dem Seitenskript
+*-faden.html          „Kurz erklärt“: Kurzfassung einer Themenseite in Schritten, mit einem Diagramm, das sich beim Scrollen umbaut
+faden.css             Stil der „Kurz erklärt“-Seiten
+seiten/faden.js       Baustein dazu (Bühne, Bewegung, Einfache Sprache); seiten/<thema>-faden.js liefert Schritte und Texte
 themen.html           Themen im Überblick (Kacheln mit je einer Kernzahl)
 kopf.js               gemeinsame Kopfzeile aller Seiten (Start · Themen · So funktioniert's)
 themen-kacheln.js     zeichnet die Themen-Kacheln aus data/themen.js
