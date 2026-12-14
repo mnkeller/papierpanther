@@ -1,7 +1,7 @@
 {
   "erzeugt_von": "scraper/antraege_holen_lesen.py",
   "quelle_hinweis": "Anträge der Stadtratsfraktionen aus dem Ratsinfoportal der Stadt Ingolstadt, laufende Wahlperiode. Status stammt aus den bereits gescrapten Tagesordnungen und dem kuratierten Feed dieser Seite, nicht aus einer eigenen Recherche.",
-  "abgerufen_am": "2026-11-23",
+  "abgerufen_am": "2026-12-14",
   "parteien": {
     "CSU": [
       {
@@ -266,13 +266,13 @@
         "vorlage": "V0366/26",
         "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23119",
         "pdf_url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251201&type=do",
-        "in_beratung": false,
-        "stand": null,
-        "ref": null,
-        "klartext_titel": null,
-        "klartext": null,
-        "klartext_titel_leicht": null,
-        "klartext_leicht": null
+        "in_beratung": true,
+        "stand": "Nur besprochen, nichts entschieden",
+        "ref": "stadt:13557#Ö8",
+        "klartext_titel": "CSU will Pilotprojekt für Video- und Sensortechnik an belasteten Orten",
+        "klartext": "Die CSU-Stadtratsfraktion beantragt am 24. Juni 2026 ein Konzept für ein Pilotprojekt, das die Sicherheit an besonders belasteten öffentlichen Orten erhöhen soll. Geprüft werden sollen datenschutzkonforme Videoüberwachung und ergänzende Radar- oder Sensortechnik, zuerst etwa im Piuspark sowie an weiteren auffälligen Plätzen, Unterführungen und Haltestellenbereichen. Die Orte sollen nach objektiven Kriterien wie Polizeierkenntnissen, Vandalismusschäden und Beschwerden ausgewählt werden. Außerdem soll die Verwaltung prüfen, wie Bußgelder für Vandalismus, Schmierereien und illegalen Müll stärker ausgeschöpft werden können, und die Kosten solcher Schäden der letzten drei Jahre aufschlüsseln. Innerhalb von sechs Monaten soll ein umsetzungsreifer Vorschlag vorliegen. Behandelt werden sollte der Antrag im Stadtrat am 10. Dezember 2026.",
+        "klartext_titel_leicht": "CSU will Kameras an Orten mit vielen Problemen",
+        "klartext_leicht": "An manchen Orten in Ingolstadt gibt es viele Probleme. Zum Beispiel wird dort etwas kaputt gemacht. Oder Menschen werfen Müll weg. Ein Beispiel ist der Pius-Park. Die CSU im Stadt-Rat will dort mehr Sicherheit. Die Stadt soll Kameras und andere Technik prüfen. Der Daten-Schutz soll beachtet werden. Wer etwas kaputt macht, soll mehr Strafe zahlen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber sprechen."
       },
       {
         "kvonr": "23073",
@@ -770,13 +770,13 @@
         "vorlage": "V0472/24",
         "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=19231",
         "pdf_url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220024&type=do",
-        "in_beratung": false,
-        "stand": null,
-        "ref": null,
-        "klartext_titel": null,
-        "klartext": null,
-        "klartext_titel_leicht": null,
-        "klartext_leicht": null
+        "in_beratung": true,
+        "stand": "Nur besprochen, nichts entschieden",
+        "ref": "stadt:13557#Ö11",
+        "klartext_titel": "CSU-Antrag von 2024: Überwachungskameras in Piuspark und Klenzepark",
+        "klartext": "Die CSU-Stadtratsfraktion hat am 19. Juni 2024 beantragt, dass die Verwaltung Überwachungskameras an zentralen Punkten im Piuspark, im Klenzepark und an weiteren öffentlichen Orten rechtlich und praktisch prüft und die Umsetzung einleitet. Begründet wird das mit wiederholtem Vandalismus und Graffiti im Piuspark sowie einer Messerattacke im Klenzepark. Rechtsgrundlage soll Art. 24 des Bayerischen Datenschutzgesetzes sein, der Videoüberwachung zum Objektschutz erlaubt. Falls der Datenschutz eine Umsetzung verhindert, soll die Verwaltung die rechtlichen Risiken auflisten. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+        "klartext_titel_leicht": "CSU wollte 2024 Kameras in 2 Parks",
+        "klartext_leicht": "Die CSU im Stadt-Rat hat 2024 einen Antrag gestellt. Sie will Kameras im Pius-Park und im Klenze-Park. Dort wurden Dinge beschmiert und kaputt gemacht. Im Klenze-Park wurde ein Mann mit einem Messer verletzt. Die Stadt soll prüfen: Sind Kameras erlaubt? Und wie kann man sie aufstellen? Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat."
       },
       {
         "kvonr": "19218",
@@ -1690,13 +1690,13 @@
         "vorlage": "V0364/26",
         "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23117",
         "pdf_url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251192&type=do",
-        "in_beratung": false,
-        "stand": null,
-        "ref": null,
-        "klartext_titel": null,
-        "klartext": null,
-        "klartext_titel_leicht": null,
-        "klartext_leicht": null
+        "in_beratung": true,
+        "stand": "Nur besprochen, nichts entschieden",
+        "ref": "stadt:13557#Ö14",
+        "klartext_titel": "SPD-Antrag von 2026: Pilotprojekt für einen Kommunalen Ordnungsdienst",
+        "klartext": "Die SPD-Stadtratsfraktion beantragt am 23. Juni 2026 ein Konzept für einen wirtschaftlich und wirksam arbeitenden Kommunalen Ordnungsdienst. Die Verwaltung soll darstellen, wie er sich refinanzieren ließe, etwa über höhere Ordnungsgelder, und welche Einsparungen er bringen könnte. Wegen der Haushaltslage soll zunächst ein befristetes Pilotprojekt laufen, das Erfahrungen zu Organisation, Personalbedarf, Aufgaben und Kosten liefert. Als Anlass nennt der Antrag mehr illegale Müllablagerungen, Vermüllung und Vandalismus, etwa im Piuspark oder Schmierereien am Stadttheater. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+        "klartext_titel_leicht": "SPD will einen Ordnungs-Dienst zum Ausprobieren",
+        "klartext_leicht": "Ein Ordnungs-Dienst sind Mitarbeiter der Stadt. Sie achten auf Regeln in der Stadt. Zum Beispiel: Niemand soll Müll einfach liegen lassen. Die SPD im Stadt-Rat will so einen Dienst. Die Stadt hat aber wenig Geld. Deshalb soll es zuerst einen Test geben. Der Test soll zeigen: Was kostet das? Und was bringt das? Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat."
       },
       {
         "kvonr": "22889",
@@ -2014,13 +2014,13 @@
         "vorlage": "V0475/25",
         "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=20244",
         "pdf_url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=237406&type=do",
-        "in_beratung": false,
-        "stand": null,
-        "ref": null,
-        "klartext_titel": null,
-        "klartext": null,
-        "klartext_titel_leicht": null,
-        "klartext_leicht": null
+        "in_beratung": true,
+        "stand": "Nur besprochen, nichts entschieden",
+        "ref": "stadt:13557#Ö13",
+        "klartext_titel": "SPD-Antrag von 2025: Kosten von Vandalismus beziffern, Ordnungsdienst-Konzept vorlegen",
+        "klartext": "Nach dem Sommerfest des Freundeskreises Piuspark im Juni 2025 hat die SPD-Stadtratsfraktion am 1. Juli 2025 auf Schäden im Park hingewiesen: Die Toilettenanlage war wegen Vandalismus wochenlang geschlossen, Parkelemente beschmiert und Bänke angekohlt. Die Verwaltung soll die jährlichen Kosten von Vandalismus und Vermüllung im Stadtgebiet beziffern. Sie soll das im Mai 2024 angekündigte Konzept für einen besseren kommunalen Ordnungsdienst vorstellen und Maßnahmen sofort umsetzen. Als mögliche Maßnahmen nennt der Antrag Kameras, höhere Bußgelder und mehr Präsenz des Ordnungsdienstes in Abstimmung mit der Polizei. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+        "klartext_titel_leicht": "SPD wollte 2025 einen Plan gegen Müll und Zerstörung",
+        "klartext_leicht": "Im Pius-Park wurde viel kaputt gemacht. Die Toiletten waren wochenlang geschlossen. Bänke wurden angezündet. Die SPD im Stadt-Rat hat 2025 einen Antrag gestellt. Die Stadt soll sagen: Wie viel Geld kostet das jedes Jahr? Die Stadt soll einen Plan für einen Ordnungs-Dienst zeigen. Ein Ordnungs-Dienst sind Mitarbeiter der Stadt, die auf Regeln achten. Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat."
       },
       {
         "kvonr": "20149",
@@ -2826,13 +2826,13 @@
         "vorlage": "V0362/26",
         "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23115",
         "pdf_url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251028&type=do",
-        "in_beratung": false,
-        "stand": null,
-        "ref": null,
-        "klartext_titel": null,
-        "klartext": null,
-        "klartext_titel_leicht": null,
-        "klartext_leicht": null
+        "in_beratung": true,
+        "stand": "Nur besprochen, nichts entschieden",
+        "ref": "stadt:13557#Ö6",
+        "klartext_titel": "Grüne beantragen Mediathek für Stadtratssitzungen",
+        "klartext": "Der Stadtrat überträgt seine öffentlichen Sitzungen bereits im Livestream, später ansehen kann man sie aber nicht. Die Stadtratsfraktion Bündnis 90/Die Grünen beantragt am 23. Juni 2026, die Sitzungen aufzuzeichnen und sechs Wochen lang in einer Mediathek für alle abrufbar zu machen; danach sollen die Aufnahmen gelöscht werden. Als Vorbild nennt der Antrag Augsburg, das 2024 einstimmig eine solche Mediathek beschlossen hat, sowie München und Würzburg. Die Verwaltung soll die technische und organisatorische Umsetzung prüfen. Die Verwaltung empfiehlt in ihrer Stellungnahme, den Antrag nicht weiterzuverfolgen. Behandelt werden sollte er im Stadtrat am 10. Dezember 2026.",
+        "klartext_titel_leicht": "Stadt-Rats-Sitzungen später im Internet ansehen",
+        "klartext_leicht": "Die Sitzungen vom Stadt-Rat kann man live im Internet sehen. Später kann man sie nicht mehr ansehen. Die Grünen im Stadt-Rat wollen das ändern. Die Sitzungen sollen aufgenommen werden. Man soll sie 6 Wochen lang im Internet ansehen können. Danach werden sie gelöscht. Andere Städte machen das schon, zum Beispiel Augsburg. Die Verwaltung ist dagegen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber sprechen."
       },
       {
         "kvonr": "22747",
@@ -4504,13 +4504,13 @@
         "vorlage": "V0484/24",
         "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=19248",
         "pdf_url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220020&type=do",
-        "in_beratung": false,
-        "stand": null,
-        "ref": null,
-        "klartext_titel": null,
-        "klartext": null,
-        "klartext_titel_leicht": null,
-        "klartext_leicht": null
+        "in_beratung": true,
+        "stand": "Nur besprochen, nichts entschieden",
+        "ref": "stadt:13557#Ö12",
+        "klartext_titel": "AfD-Antrag von 2024: Sicherheitskonzept für öffentliche Orte",
+        "klartext": "Die AfD-Stadtratsfraktion hat am 20. Juni 2024 beantragt, dass die Stadtverwaltung ein Sicherheitskonzept für den öffentlichen Raum entwickelt. Sie begründet das mit bundesweiten Zahlen zu Messerangriffen aus der Polizeilichen Kriminalstatistik sowie mit Vorfällen im Klenzepark, am Westfriedhof, im Piuspark und an Badeseen. Als Sofortmaßnahme fordert der Antrag mehr Polizeipräsenz in öffentlichen Anlagen; eine stärkere Videoüberwachung von Brennpunkten soll geprüft werden. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+        "klartext_titel_leicht": "AfD wollte 2024 einen Plan für mehr Sicherheit",
+        "klartext_leicht": "Die AfD im Stadt-Rat hat 2024 einen Antrag gestellt. Die Stadt soll einen Plan für mehr Sicherheit machen. Es geht um Parks und andere öffentliche Orte. Die AfD will mehr Polizei in Parks. Die Stadt soll auch mehr Kameras prüfen. Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat."
       },
       {
         "kvonr": "19048",
@@ -7070,8 +7070,8 @@
   },
   "statistik": {
     "gesamt": 391,
-    "in_beratung": 223,
-    "kuratiert": 218,
-    "nur_eingereicht": 168
+    "in_beratung": 229,
+    "kuratiert": 224,
+    "nur_eingereicht": 162
   }
 }

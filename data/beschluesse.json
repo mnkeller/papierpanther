@@ -1,4 +1,20 @@
 {
+  "bezirk_obb:5006#Ö 2": {
+    "formel": "Ja 14, Nein 0",
+    "ergebnis": "beschlossen",
+    "text": "Der Sozial- und Gesundheitsausschuss beschließt die in der Anlage genannten Investitionsförderungen. Für diese Maßnahmen sind Investitionsförderungen des Bezirks in Höhe von zusammen 528.955 € vorgesehen. Der jeweils auf die Einrich- tung entfallende Betrag soll von den Verbänden der freien Wohlfahrtspflege bzw. der ihnen angeschlossenen Organisationen oder den freigewerblichen Einrich- tungsträgern auf dem privaten Kapitalmarkt aufgenommen werden. Die Darle- henskonditionen sind mit der Bezirksverwaltung abzustimmen. Die hierfür voraus- sichtlich anfallenden Kapitaldienstkosten (Zins und Tilgung) werden mit den Ent- geltsätzen des Bezirks vergütet und sind für die Folgejahre bei der Haushaltspla- nung entsprechend zu berücksichtigen.",
+    "vorlage": "27/BV/043/2026",
+    "empfehlung": false,
+    "weg": "obb-top"
+  },
+  "bezirk_obb:5006#Ö 4": {
+    "formel": "Ja 15, Nein 0",
+    "ergebnis": "beschlossen",
+    "text": "Der Sozial- und Gesundheitsausschuss stimmt der Neufassung der Rahmenleis- tungsbeschreibung für die Psychosozialen Suchtberatungsstellen in Bayern für seinen Wirkungsbereich zu und beschließt eine Anwendung derselben ab dem 01.01.2026.",
+    "vorlage": "22/BV/038/2026",
+    "empfehlung": false,
+    "weg": "obb-top"
+  },
   "bezirk_obb:4938#Ö 2": {
     "formel": "Ja 16, Nein 1",
     "ergebnis": "beschlossen",

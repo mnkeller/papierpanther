@@ -62,7 +62,7 @@ MASTR_URL = (
 MASTR_SOLAR, MASTR_SPEICHER = 2495, 2496
 MASTR_SEITE = 2000
 
-LADE_SEITE = "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html"
+LADE_SEITE = "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html?r=1"  # ohne ?r=1 nur Meta-Refresh (seit 12/2026)
 LADE_KREIS = "Kreisfreie Stadt Ingolstadt"
 
 

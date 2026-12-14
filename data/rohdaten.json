@@ -5,36 +5,164 @@
       "software": "Session (Somacos GmbH & Co. KG)",
       "basis_url": "https://www.ingolstadt.de/sessionnet",
       "endung": "php",
-      "anzahl_sitzungen": 400,
-      "anzahl_tops": 3401
+      "anzahl_sitzungen": 404,
+      "anzahl_tops": 3486
     },
     "bza": {
       "name": "Ratsinfoportal der Bezirksausschüsse der Stadt Ingolstadt",
       "software": "Session (Somacos GmbH & Co. KG)",
       "basis_url": "https://www.ingolstadt.de/sessionnetbza",
       "endung": "php",
-      "anzahl_sitzungen": 182,
-      "anzahl_tops": 2370
+      "anzahl_sitzungen": 187,
+      "anzahl_tops": 2430
     },
     "bezirk_obb": {
       "name": "Bürgerinfoportal des Bezirks Oberbayern",
       "software": "Session (Somacos GmbH & Co. KG)",
       "basis_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de",
       "endung": "asp",
-      "anzahl_sitzungen": 85,
-      "anzahl_tops": 797
+      "anzahl_sitzungen": 86,
+      "anzahl_tops": 804
     }
   },
   "hinweis": "Oeffentlich zugaengliche Seiten, ohne Anmeldung abgerufen.",
-  "abgerufen_am": "2026-11-23",
+  "abgerufen_am": "2026-12-14",
   "zeitraum": {
     "von": "2023-11",
-    "bis": "2027-01"
+    "bis": "2027-02"
   },
-  "anzahl_sitzungen": 667,
-  "anzahl_tops": 6568,
-  "anzahl_verfahren": 908,
+  "anzahl_sitzungen": 677,
+  "anzahl_tops": 6720,
+  "anzahl_verfahren": 933,
   "sitzungen": [
+    {
+      "id": "14531",
+      "kennung": "BZA-V/05/2026",
+      "gremium": "Bezirksausschuss V-Südwest",
+      "raum": "Vereinsheim der Eigenheimervereinigung Ingolstadt e.V., Schrobenhausener Straße 6, 85051 Ingolstadt —",
+      "datum": "2026-12-22",
+      "datum_anzeige": "22.12.2026",
+      "zeit": "19:00 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14531",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung BZA",
+          "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=256635&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Niederschrift vom 27.10.2026",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Änderung der Ziffer 31 der Anlage zur Geschäftsordnung für die Bezirksausschüsse (AZ: 2026-00-001)",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [
+            {
+              "titel": "Anhörung Widmung Änderung Geschäftsordnung BZA",
+              "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=256863&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Transparenz und Nachvollziehbarkeit der Arbeit in den Bezirksausschüssen – Antrag der Stadtratsfraktion BÜNDNIS 90/DIE GRÜNEN vom 06.10.2026 (V640/26) sowie Einsichtnahme der Niederschriften der Sitzungen der Bezirksausschüsse durch Bürgerinnen und Bürger (Stellungnahme der Verwaltung vom 20.01.2025)",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Information zur Weihnachtsbeleuchtung in Hundszell",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 5",
+          "titel": "Bürgeranliegen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 6",
+          "titel": "Verschiedenes",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 6.1",
+          "titel": "Themen für die Bürgerversammlung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 6.2",
+          "titel": "Termine",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        }
+      ],
+      "quelle": "bza"
+    },
     {
       "id": "14414",
       "kennung": "RPV/03/2026",
@@ -54,18 +182,3165 @@
       "quelle": "stadt"
     },
     {
+      "id": "14154",
+      "kennung": "BZA-IV/05/2026",
+      "gremium": "Bezirksausschuss IV-Südost",
+      "raum": "Marieluise-Fleißer-Mittelschule, Asamstr.57, 85053 Ingolstadt",
+      "datum": "2026-12-17",
+      "datum_anzeige": "17.12.2026",
+      "zeit": "19:00 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14154",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung BZA",
+          "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=256417&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Eröffnung, Grußwort der Marieluise-Fleißer-Schule, Begrüßung, Feststellung der form- und fristgerechten Ladung und der Beschlussfähigkeit, Genehmigung der Niederschrift der letzten Sitzung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Umgesetzte Maßnahmen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Mitteilungen der Stadt",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.1",
+          "titel": "Carl-Benz-Straße - Amazon - Verkehrskonzept",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.2",
+          "titel": "Königsberger Str. - GWG-Neubau - Statusbericht",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Anträge der Bürger",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.1",
+          "titel": "Feselenstr. – Wilhelm-Ernst-Grundschule - Verkehrssituation",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.2",
+          "titel": "Schillerbrücke – Verkehrsführung für Radfahrer und Fußgänger",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.3",
+          "titel": "Inge-Meysel-Str. - Mäuseplage",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.4",
+          "titel": "Rothenturm – Umsetzung Wertstoffinsel",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.5",
+          "titel": "Inge-Meysel-Str. – Lärmbelästigung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.6",
+          "titel": "Sonstiges",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 5",
+          "titel": "Geschwindigkeitsmessungen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 6",
+          "titel": "Bürgerhaushalt (BHH) - Projektliste",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7",
+          "titel": "Verschiedenes",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7.1",
+          "titel": "Bericht aus der Kommissionssitzung Quartiersentwicklung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7.2",
+          "titel": "BZA - Neubesetzung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7.3",
+          "titel": "Jugendbeauftrage – Einladung SJR",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7.4",
+          "titel": "BZA Geschäftsordnung – Umwidmung von Wegen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7.5",
+          "titel": "Spielplätze SO",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7.6",
+          "titel": "Transparenz und Nachvollziehbarkeit BZA",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        }
+      ],
+      "quelle": "bza"
+    },
+    {
+      "id": "13791",
+      "kennung": "AGW/04/2026",
+      "gremium": "Gemeinnützige Wohnungsbaugesellschaft Ingolstadt GmbH, Aufsichtsrat",
+      "raum": "Ingolstadt, Gemeinschaftsraum des Bürogebäudes, Minucciweg 4",
+      "datum": "2026-12-15",
+      "datum_anzeige": "15.12.2026",
+      "zeit": "09:00 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13791",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung GWG",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256524&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Statusbericht der Geschäftsleitung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0815/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23580",
+          "dokumente": [
+            {
+              "titel": "Vorlage GWG",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256295&type=do"
+            },
+            {
+              "titel": "Firmenbroschüre AR Dezember final",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256463&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-15",
+              "datum_anzeige": "15.12.2026",
+              "gremium": "Gemeinnützige Wohnungsbaugesellschaft Ingolstadt GmbH, Aufsichtsrat",
+              "top_nr": "1",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13791&toselect=91932"
+            }
+          ]
+        }
+      ],
+      "quelle": "stadt"
+    },
+    {
+      "id": "13557",
+      "kennung": "StR/07/2026",
+      "gremium": "Stadtrat",
+      "raum": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "datum": "2026-12-10",
+      "datum_anzeige": "10.12.2026",
+      "zeit": "10:00-17:21 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256400&type=do"
+        },
+        {
+          "titel": "Öffentliche Bekanntmachung ergänzt",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256597&type=do"
+        },
+        {
+          "titel": "Livestream",
+          "url": "https://www.ingolstadt.de/live"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Verkürzung der Amtszeit des berufsmäßigen Stadtrates Franz Fleckinger",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0703/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23466",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255076&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "1",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91678"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Verzicht auf eine öffentliche Ausschreibung der Stelle der Leitung des Referates II – Finanzen und Liegenschaften",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0715/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23478",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255182&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91679"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Besetzung der Stelle der Leitung des Referates II – Finanzen und Liegenschaften",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0716/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23479",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255305&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91680"
+            }
+          ]
+        },
+        {
+          "nr": "Ö",
+          "titel": "Bildung des Wahlausschusses",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "Wahl des berufsmäßigen Stadtratsmitgliedes für die Leitung des Referates II",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Neu- und Umbesetzungen in den Ausschüssen und Gremien",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "V0720/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23483",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255850&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "Hierzu liegt eine überarbeitete Beschlussvorlage vor.",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "09.12.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0720/26/1",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23597",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256559&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 5",
+          "titel": "Maßnahmen zur Fortschreibung des Haushaltssicherungskonzepts",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 5.1",
+          "titel": "Grundsatzbeschluss zur weiteren Haushaltskonsolidierung ab 2027",
+          "zusatz": "Referent: Herr Fleckinger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0823/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23588",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256346&type=do"
+            },
+            {
+              "titel": "Anlage 1 Stellungnahme der ROB zum Haushaltssicherungskonzept",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256595&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.1",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91877"
+            }
+          ]
+        },
+        {
+          "nr": "Ö",
+          "titel": "Hierzu liegt vor:",
+          "zusatz": "",
+          "antragsteller": "Antrag der CSU-Stadtratsfraktion vom 23.11.2026 zum Thema Haushaltskonsolidierung – Ausgaben senken, Strukturen verschlanken, Verwaltung modernisieren",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0807/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23571",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag CSU",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256145&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "Hierzu liegt vor:",
+          "zusatz": "",
+          "antragsteller": "Antrag der SPD-Stadtratsfraktion vom 04.12.2026 zum Thema Resolution des Stadtrates zur Finanzlage-",
+          "nachtrag": "08.12.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0826/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23591",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag SPD",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256421&type=do"
+            },
+            {
+              "titel": "RESOLUTION zur Finanzlage Ingolstadts",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256422&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 5.2",
+          "titel": "Investitionsprogramm zum Haushalt 2027 mit Finanzplanungszeitraum 2026 - 2030; Umschichtung vorhandener Kreditermächtigungen 2026; Beantragung einer Kreditermächtigung für das Haushaltsjahr 2027 im Rahmen der vorläufigen Haushaltsführung nach Art. 69Abs. 2 und 4 GO",
+          "zusatz": "Referent: Herr Fleckinger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0783/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23546",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256194&type=do"
+            },
+            {
+              "titel": "Anlage 1 4. Pl Investitionsprogramm 2027 bis 2030",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256197&type=do"
+            },
+            {
+              "titel": "Anlage 2 Finanzierung einzelner Maßnahmen",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256291&type=do"
+            },
+            {
+              "titel": "Anlage 3 PPT zur Investitionsplanung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256199&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.1",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91673"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.2",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91837"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 5.3",
+          "titel": "Weiteres Vorgehen bei der Aufgabenkritik",
+          "zusatz": "Referent: Herr Kuch",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0824/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23589",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256529&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.3",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91880"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 5.4",
+          "titel": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und -stabilisierung; — Stadttheater",
+          "zusatz": "Referent: Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0813/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23578",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256276&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.4",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91871"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.4",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91869"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 5.5",
+          "titel": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und -stabilisierung; — Neuaufstellung und Umstrukturierung städtischer Museen",
+          "zusatz": "Referent: Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0814/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23579",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256281&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.5",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91872"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.5",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91870"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 6",
+          "titel": "Aufzeichnung und zeitversetzte Abrufbarkeit öffentlicher Stadtratssitzung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Antrag der Stadtratsfraktion BÜNDNIS 90/DIE GRÜNEN vom 23.06.2026-",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0362/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23115",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag B 90",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251028&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "Stellungnahme der Verwaltung",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0520/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23276",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=253114&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7",
+          "titel": "Prüfung und Feststellung der Jahresabschlüsse 2025 der Waisenhausstiftung Ingolstadt und des Peter-Steuart-Hauses",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 8",
+          "titel": "Örtliche Rechnungsprüfung der Jahresrechnung 2025 der Stadt Ingolstadt",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0649/26/1",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23426",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255681&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "8",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91683"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 9",
+          "titel": "IFG Ingolstadt AöR: — Ausübung der Gesellschafterrechte bei der Hotel-Kongress Ingolstadt GbR mit beschränkter Haftung zum Jahresabschluss 2025",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0591/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23347",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255939&type=do"
+            },
+            {
+              "titel": "Anlage HKI Jahresabschluss 2025",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255940&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "9",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91686"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 10",
+          "titel": "IFG Ingolstadt AöR; — Ausübung der Gesellschafterrechte bei der Existenzgründerzentrum Ingolstadt GmbH i. L. — Jahresabschluss zum 30.06.2026 und Liquidationsschlussbilanz zum 19.11.2026",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0723/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23486",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255926&type=do"
+            },
+            {
+              "titel": "Anlage 1 EGZ Jahresabschluss 30.06.2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255928&type=do"
+            },
+            {
+              "titel": "Anlage 2 EGZ Liquidationsschlussbilanz 19.11.2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255927&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "10",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91691"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 11",
+          "titel": "IFG Ingolstadt AöR; — Wirtschaftsplan 2027 einschließlich Mittelfristplanung 2028 bis 2030",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0712/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23475",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256038&type=do"
+            },
+            {
+              "titel": "Anlage Haushaltsrechtl. Stpl. 2027",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256041&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91366"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "11",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91690"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 12",
+          "titel": "Krankenhauszweckverband Ingolstadt; — Betriebs- und Investumlagen für Klinikum",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0651/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23407",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256030&type=do"
+            },
+            {
+              "titel": "Anlage 1 Investitionsprogramm Generalsanierung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256091&type=do"
+            },
+            {
+              "titel": "Anlage 2 Haushaltssatzung Krankenhauszweckverband",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256398&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "4",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91362"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "12",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91687"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 13",
+          "titel": "Ingolstädter Kommunalbetriebe AöR (INKB): — - Jahresabschluss und Lagebericht 2025/26; — - Ausübung der Gesellschafterrechte bei den Tochtergesellschaften zur Feststellung der Jahresabschlüsse 2025/26; — - Kostenersatz nicht gebührenfinanzierter Teilder Innenstadtreinigung, 10%iger Anteil der Kosten der gebührenpflichtigen Straßenreinigung, Straßenentwässerung, Winterdienst — - Bekanntgabe einer Mittelumsetzung für Mehrausgaben bzw. zusätzliche Ausgaben in der haushaltslosen Zeit für das Haushaltsjahr 2026",
+          "zusatz": "Referenten: Oberbürgermeister Dr. Kern, Bürgermeister De Lapuente",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0710/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23473",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256081&type=do"
+            },
+            {
+              "titel": "Anlage 1 Einzelabschluss der INKB AöR",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256242&type=do"
+            },
+            {
+              "titel": "Anlage 2 Kostenersatz Stadt IN",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256082&type=do"
+            },
+            {
+              "titel": "Anlage 3.1 SWI-F Bericht des Aufsichtsrates",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256600&type=do"
+            },
+            {
+              "titel": "Anlage 3 SWI-F Spartenergebnisse",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256083&type=do"
+            },
+            {
+              "titel": "Anlage 4 SWI-B Jahresabschluss und Lagebericht 2025-26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256084&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "6",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91365"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "13",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91689"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 14",
+          "titel": "Kostenersatz für die nicht gebührenfinanzierte Aufgabenübertragung der Stadt Ingolstadt an die Ingolstädter Kommunalbetriebe AöR für das Jahr 2027",
+          "zusatz": "Referent: Oberbürgermeister Dr. Kern",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0739/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23502",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255692&type=do"
+            },
+            {
+              "titel": "Anlage Leistungsverzeichnis",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255760&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "5",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91371"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "14",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91692"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 15",
+          "titel": "Kammerphilharmonie Ingolstadt GmbH; — Ausübung der Gesellschafterrechte zum Jahresabschluss 2025",
+          "zusatz": "Referent: Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0570/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23326",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=253746&type=do"
+            },
+            {
+              "titel": "Anlagen Bilanz, GuV, Anhang",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254241&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-10-22",
+              "datum_anzeige": "22.10.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "14",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13545&toselect=90485"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "7",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91361"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "15",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91685"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 16",
+          "titel": "Kammerphilharmonie Ingolstadt GmbH; — Ausübung der Gesellschafterrechte zum Wirtschaftsplan 2027",
+          "zusatz": "Referenten: Bürgermeister Wöhrl, Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0709/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23472",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255428&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-24",
+              "datum_anzeige": "24.11.2026",
+              "gremium": "Ausschuss für Kultur und Bildung",
+              "top_nr": "8",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13552&toselect=91273"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "8",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91364"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "16",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91688"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 17",
+          "titel": "Bericht zur Umsetzung der Digitalisierungsstrategie",
+          "zusatz": "Referent: Herr Kuch",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0732/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23495",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255499&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "11",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91369"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "17",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91693"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 18",
+          "titel": "Stellenplan 2027 für die Stadtverwaltung",
+          "zusatz": "Referent: Herr Kuch",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0786/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23549",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255858&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "20",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91646"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "18",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91695"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 19",
+          "titel": "Persönlich zugeordnete Dienstfahrzeuge für kommunale Wahlbeamte",
+          "zusatz": "Referent: Herr Kuch",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0736/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23499",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255538&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "10",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91370"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "19",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91694"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 20",
+          "titel": "Sicherheit an besonders belasteten öffentlichen Orten stärken - Pilotprojekt für moderne datenschutzkonforme Video- und Sensorentechnik prüfen und umsetzen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Antrag der CSU-Stadtratsfraktion vom 24.06.2026-",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0366/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23119",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag CSU",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251201&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "Stellungnahme der Verwaltung",
+          "zusatz": "Referent: Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0587/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23343",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=253662&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 21",
+          "titel": "Kommunaler Ordnungsdienst in Ingolstadt - Ein Konzept für mehr Sicherheit, Ordnung und Sauberkeit in der Stadt",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Antrag der SPD-Stadtratsfraktion vom 17.07.2023 zum Thema Maßnahmen gegen Vandalismus und Verunreinigung im Stadtgebiet",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0723/23",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=17299",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag SPD",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=206023&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Antrag der CSU-Stadtratsfraktion vom 19.06.2024 zum Thema Installation von Überwachungskameras in öffentlichen Parks",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0472/24",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=19231",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag CSU",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220024&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Antrag der AfD-Stadtratsfraktion vom 20.06.2024 zum Thema Sicherheitskonzept/Präventionsmaßnahmen gegen Messerstecher, Vergewaltiger und andere Kriminelle in den öffentlichen Bereichen der Stadt Ingolstadt",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0484/24",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=19248",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag AfD",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220020&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Antrag der SPD-Stadtratsfraktion vom 01.07.2025 zum Thema Konzeptvorstellung kommunaler Ordnungsdienst sowie Einleitung von Maßnahmen gegen Vermüllung und Vandalismus",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0475/25",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=20244",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag SPD",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=237406&type=do"
+            },
+            {
+              "titel": "Anlage 1 Allgemeine Information an die BZAs bezueglich Wertstoffinseln auch Stellungnahme zu AZ 2024 05 1",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=237407&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Antrag der SPD-Stadtratsfraktion vom 23.06.2026 zum Thema Kommunaler Ordnungsdienst",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0364/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23117",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag SPD",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251192&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "Stellungnahme der Verwaltung",
+          "zusatz": "Referent: Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0721/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23484",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255463&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 22",
+          "titel": "Haushaltspläne des Peter-Steuart-Hauses und der Waisenhausstiftung für das Jahr 2027",
+          "zusatz": "Referent: Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0695/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23456",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255459&type=do"
+            },
+            {
+              "titel": "Anlage zu V0695-26 HH-Pläne PSH und WHS 2027",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255460&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-19",
+              "datum_anzeige": "19.11.2026",
+              "gremium": "Ausschuss für Soziales, Gesundheit, Stiftungen und Familien",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13551&toselect=91180"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "12",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91354"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "22",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91697"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 23",
+          "titel": "Sanierung Hämerbau",
+          "zusatz": "Mündlicher Bericht: Bürgermeister Wöhrl, Herr Franz",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 24",
+          "titel": "Forschungsprojekt „Opfer des Nationalsozialismus in Ingolstadt“ inkl. Veröffentlichung des Online-Gedenkbuches",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "- Antrag der SPD-Stadtratsfraktion vom 24.07.2026 -",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0488/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23243",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag SPD",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=252488&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "Stellungnahme der Verwaltung",
+          "zusatz": "Referent: Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0646/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23402",
+          "dokumente": [
+            {
+              "titel": "Online-Gedenkbuch Präsentation",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256412&type=do"
+            },
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255122&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 25",
+          "titel": "Aufhebung der Satzung über die Gebühren für die Benutzung der Museen der Stadt Ingolstadt (Museumsgebührensatzung) und Aufhebung der Satzung über die Benutzung der Museen der Stadt Ingolstadt (Museumssatzung) — Neufassung der Allgemeinen Geschäftsbedingungen für die Nutzung der Museen der Stadt Ingolstadt",
+          "zusatz": "Referenten: Herr Grandmontagne und Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0666/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23423",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254605&type=do"
+            },
+            {
+              "titel": "Anlage 1 - Aufhebungssatzung Gebühren Museen",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254612&type=do"
+            },
+            {
+              "titel": "Anlage 2 - Aufhebungssatzung Benutzung Museen",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254613&type=do"
+            },
+            {
+              "titel": "Anlage 3 - AGB Museen",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254614&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-24",
+              "datum_anzeige": "24.11.2026",
+              "gremium": "Ausschuss für Kultur und Bildung",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13552&toselect=91263"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "13",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91356"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "25",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91707"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 26",
+          "titel": "Änderung der Satzung für die Benutzung einer Kindertageseinrichtung der Stadt Ingolstadt (Kindertageseinrichtung-Satzung)",
+          "zusatz": "Referenten: Herr Grandmontagne, Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0670/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23429",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254514&type=do"
+            },
+            {
+              "titel": "Anlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254515&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "26",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91701"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 27",
+          "titel": "Änderung der Benutzungs- und Gebührensatzung der Stadtbücherei Ingolstadt — Änderung der Benutzungs- und Gebührensatzung der Schulmedienzentrale",
+          "zusatz": "Referenten: Herr Grandmontagne, Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0258/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23008",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=249857&type=do"
+            },
+            {
+              "titel": "Satzung Anlage 1 - Änderung der Benutzungssatzung Stadtbücherei Stand 06.10.2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254191&type=do"
+            },
+            {
+              "titel": "Satzung Anlage 2 - Änderung der Gebührensatzung Stadtbücherei Stand 06.10.2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254190&type=do"
+            },
+            {
+              "titel": "Satzung Anlage 3 - Änderung der Benutzungssatzung SMZ Stand 06.10.2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254189&type=do"
+            },
+            {
+              "titel": "Satzung Anlage 4 - Änderung der Gebührensatzung SMZ Stand 06.10.2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254188&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-24",
+              "datum_anzeige": "24.11.2026",
+              "gremium": "Ausschuss für Kultur und Bildung",
+              "top_nr": "4",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13552&toselect=91260"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "14",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91355"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "27",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91700"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 28",
+          "titel": "Änderung der Benutzungs- und Gebührensatzung der Simon-Mayr-Sing- und Musikschule — hinsichtlich der Einführung des § 2b UStG zum 01.01.2027",
+          "zusatz": "Referenten: Herr Grandmontagne, Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0698/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23459",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254866&type=do"
+            },
+            {
+              "titel": "Anlage 1 Benutzungssatzung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254867&type=do"
+            },
+            {
+              "titel": "Anlage 2 Gebührensatzung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255533&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "28",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91702"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 29",
+          "titel": "Eine Schule in unserem Kaufhof?",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Prüfantrag der ödp-Stadtratsgruppe vom 27.05.2026-",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0289/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23040",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag ÖDP",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=250201&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö",
+          "titel": "-Stellungnahme der Verwaltung-",
+          "zusatz": "Referent: Herr Grandmontage",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0714/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23477",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255173&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 30",
+          "titel": "Bürgerfest 2027",
+          "zusatz": "Referent: Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0735/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23498",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255541&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "30",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91704"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 31",
+          "titel": "Neufassung der Geschäftsordnung des Jugendparlamentes Ingolstadt",
+          "zusatz": "Referent: Herr Fischer",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0638/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23394",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254079&type=do"
+            },
+            {
+              "titel": "Geschäftsordnung Jugendparlament",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254080&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-12",
+              "datum_anzeige": "12.11.2026",
+              "gremium": "Jugendhilfeausschuss",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13549&toselect=91037"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "31",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91708"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 32",
+          "titel": "Änderung der Satzung über das Bürgerhaus Ingolstadt im Zusammenhang mit der verpflichtenden Anwendung des § 2b Umsatzsteuergesetz (UStG) zum 01.01.2027",
+          "zusatz": "Referenten: Herr Fischer, Herr Müller",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0730/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23493",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255494&type=do"
+            },
+            {
+              "titel": "Anlage zur Änderung der Satzung Bürgerhaus Ingolstadt",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255493&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "18",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91368"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "32",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91709"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 33",
+          "titel": "Wiederbestellung des Stadtheimatpflegers",
+          "zusatz": "Referentin: Frau Wittmann-Brand",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0687/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23448",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254739&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-24",
+              "datum_anzeige": "24.11.2026",
+              "gremium": "Ausschuss für Kultur und Bildung",
+              "top_nr": "7",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13552&toselect=91264"
+            },
+            {
+              "datum": "2026-11-26",
+              "datum_anzeige": "26.11.2026",
+              "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit",
+              "top_nr": "4",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91323"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "33",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91711"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 34",
+          "titel": "Bebauungs- und Grünordnungsplan Nr. 930 Ä III \"3. Änderung Weiherfeld\" — - Änderungsbeschluss / Entwurfsgenehmigung -",
+          "zusatz": "Referentin: Frau Wittmann-Brand",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0672/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23431",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254599&type=do"
+            },
+            {
+              "titel": "Anlage 01 Begründung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255395&type=do"
+            },
+            {
+              "titel": "Anlage 02 Bebauungsplan",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255396&type=do"
+            },
+            {
+              "titel": "Anlage 03 Freiflächengestaltungsplan",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255397&type=do"
+            },
+            {
+              "titel": "Anlage 04 Auswirkungsanalyse",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255398&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-26",
+              "datum_anzeige": "26.11.2026",
+              "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91322"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "34",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91710"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 35",
+          "titel": "Neuaufstellung des Flächennutzungsplanes mit integriertem Landschaftsplan — Zwischenbericht und Abwägungsbeschluss, Rahmenplan 2. Grünring",
+          "zusatz": "Referentin: Frau Wittmann-Brand",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0689/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23450",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254763&type=do"
+            },
+            {
+              "titel": "Anlage 1 Rahmenplan 2. Grünring",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255174&type=do"
+            },
+            {
+              "titel": "Anlage 2 Abwägungstabelle",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255175&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-26",
+              "datum_anzeige": "26.11.2026",
+              "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91324"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "35",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91712"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 36",
+          "titel": "Zwischenbericht zum Mobilitätsplan Ingolstadt 2040+ und Endbericht zur Erhebung „Mobilität in Deutschland – MiD 2023“",
+          "zusatz": "Referentin: Frau Wittmann-Brand",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0690/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23451",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254770&type=do"
+            },
+            {
+              "titel": "Anlage 1 V0690-26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254780&type=do"
+            },
+            {
+              "titel": "Anlage 2 V0690-26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254781&type=do"
+            },
+            {
+              "titel": "Anlage 3 V0690-26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254782&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-26",
+              "datum_anzeige": "26.11.2026",
+              "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit",
+              "top_nr": "1",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91325"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "36",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91713"
+            }
+          ]
+        },
+        {
+          "nr": "Ö",
+          "titel": "Hierzu liegt eine überarbeitete Beschlussvorlage vor.",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0690/26/1",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23567",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256117&type=do"
+            },
+            {
+              "titel": "Anlage 1 V0690-26-1",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256504&type=do"
+            },
+            {
+              "titel": "Anlage 2 V0690-26-1",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256505&type=do"
+            },
+            {
+              "titel": "Anlage 3 V0690-26-1",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256506&type=do"
+            },
+            {
+              "titel": "Anlage 4 V0690-26-1",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256507&type=do"
+            }
+          ],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 37",
+          "titel": "Dringlichkeitsanträge",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 37.1",
+          "titel": "Sicherung des Fortbestands der Kunst- und Kultur-Bastei als Einrichtung der kulturellen Bildung und freien Jugendhilfe — -Dringlichkeitsantrag der Stadtratsfraktion BÜNDNIS 90/DIE GRÜNEN vom 09.12.2026-",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "10.12.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0834/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23602",
+          "dokumente": [
+            {
+              "titel": "Stadtratsantrag B 90",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256623&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "37.1",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91950"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 38",
+          "titel": "Genehmigung von Sitzungsniederschriften gemäß § 61 Abs. 1 GeschO i. V. mit Art. 54 Abs. 2 GO für die Zeit vom 30.07.2026 - 06.10.2026",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 39",
+          "titel": "Fragestunde",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 40",
+          "titel": "Novelle Satzung Gleichstellungsbeirat (bisher: Beirat für Gleichstellungsfragen)",
+          "zusatz": "Referent: Bürgermeister De Lapuente",
+          "antragsteller": "",
+          "nachtrag": "07.12.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0827/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23592",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256441&type=do"
+            },
+            {
+              "titel": "SatzungGleiBeiR",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256462&type=do"
+            },
+            {
+              "titel": "SynopseSatzungGleiBeiR20261204",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256455&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "40",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91925"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 41",
+          "titel": "Ausgestaltung Medizinverbund für die Region",
+          "zusatz": "Mündlicher Bericht: Oberbürgermeister Dr. Kern, Herr Bocklet, — WMC HEALTHCARE GmbH",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [
+            {
+              "titel": "öffentlich Region 10 Gutachten zur Konkretisierung des Verbundkonzepts",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256571&type=do"
+            }
+          ],
+          "beratungen": []
+        }
+      ],
+      "quelle": "stadt"
+    },
+    {
+      "id": "4984",
+      "kennung": "BezT/003/2026",
+      "gremium": "Bezirkstag",
+      "raum": "Hybrid (Sitzungssaal 5. OG und Teams)",
+      "datum": "2026-12-10",
+      "datum_anzeige": "10.12.2026",
+      "zeit": "09:30-13:30 Uhr",
+      "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung",
+          "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89820&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Genehmigung des Protokolls der letzten Sitzung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Haushaltssatzung 2027 und Haushaltsplan mit Anlagen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "82/BV/227/2026",
+          "vorlage_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/vo0050.asp?__kvonr=15022",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89566&type=do"
+            },
+            {
+              "titel": "1A1 Haushaltssatzung 2027 Entwurf",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89576&type=do"
+            },
+            {
+              "titel": "1A2 Haushaltsplan 2027 Entwurf neu",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89683&type=do"
+            },
+            {
+              "titel": "1A3 Anlagen zum Haushaltsplan 2027",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89733&type=do"
+            },
+            {
+              "titel": "1A4 Bezirksgüter Wirtschaftsplan 2026-27",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89574&type=do"
+            },
+            {
+              "titel": "1A5 Kloster Seeon Wirtschaftsplan 2027",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89575&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Bezirksausschuss",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "vorberatend nach § 7 Abs. 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4982&toselect=28283"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Bezirkstag",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984&toselect=28316"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Beratung und Beschluss über die Geschäftsordnung des Bezirkstags von Oberbayern vom 10.12.2026",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "11/BV/248/2026",
+          "vorlage_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/vo0050.asp?__kvonr=15056",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89514&type=do"
+            },
+            {
+              "titel": "Anlage 1, Entwurf Geschäftsordnung vom 10.12.2026",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89569&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Bezirksausschuss",
+              "top_nr": "16",
+              "oeffentlich": true,
+              "rolle": "vorberatend nach § 7 Abs. 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4982&toselect=28275"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Bezirkstag",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984&toselect=28313"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Bestellung der Vertretungen des Bezirks Oberbayern im Stiftungsrat der Kulturstiftung Oberbayern",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "11/BV/259/2026",
+          "vorlage_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/vo0050.asp?__kvonr=15075",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89742&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Bezirkstag",
+              "top_nr": "4",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 3 und § 4 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984&toselect=28314"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 5",
+          "titel": "Beteiligungsbericht Klinische Beteiligungen; Geschäftsjahr 2025",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "83/BV/234/2026",
+          "vorlage_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/vo0050.asp?__kvonr=15035",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89186&type=do"
+            },
+            {
+              "titel": "Beteiligungsbericht Klinische Beteiligungen Geschäftsjahr 2025",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89530&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Bezirksausschuss",
+              "top_nr": "18",
+              "oeffentlich": true,
+              "rolle": "Kenntnisnahme",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4982&toselect=28288"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Bezirkstag",
+              "top_nr": "5",
+              "oeffentlich": true,
+              "rolle": "Kenntnisnahme",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984&toselect=28317"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 6",
+          "titel": "Bericht über den Inklusionsbeirat des Bezirks Oberbayern",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 7",
+          "titel": "Bekanntgaben und Sonstiges",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        }
+      ],
+      "quelle": "bezirk_obb"
+    },
+    {
+      "id": "13786",
+      "kennung": "VRKU/10/2026",
+      "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+      "raum": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "datum": "2026-12-08",
+      "datum_anzeige": "08.12.2026",
+      "zeit": "13:00 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung KB",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256257&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Statusbericht",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "26.11.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0794/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23557",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256299&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "1",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91618"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Jahresbericht der Ingolstädter Kommunalbetriebe zum Ergebnis der INKB für das Wirtschaftsjahr 1. Oktober 2025 bis 30. September 2026",
+          "zusatz": "Referent: Dr. Thomas Schwaiger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0804/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23568",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256165&type=do"
+            },
+            {
+              "titel": "VR Vorlage Anlage PLAN-IST Okt-Sep 26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256174&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91674"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Bauvorhaben: Kanalsanierung in geschlossener (grabenloser) Bauweise im Ortsteil Unsernherrn Nord",
+          "zusatz": "Referent: Dr. Schwaiger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0798/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23561",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256213&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91641"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Bauvorhaben: Regenrückhaltebecken Ober- und Unterhaunstadt Bau eines Stauraumkanals, drei Rückhaltebecken und einer Gewässeraufweitung",
+          "zusatz": "Referent: Dr. Schwaiger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0800/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23563",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256109&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "4",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91633"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 5",
+          "titel": "Abschluss einer Zweckvereinbarung über die thermische Behandlung von Abfällen mit dem Zweckverband Müllverwertung Ingolstadt",
+          "zusatz": "Referent: Dr. Schwaiger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0803/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23566",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256103&type=do"
+            },
+            {
+              "titel": "Anlage 1 Zweckvereinbarung ZV MVA Ingolstadt-INKB, finale abgestimmte Fassung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256104&type=do"
+            },
+            {
+              "titel": "Anlage 2 Kooperatives Konzept INKB 10.11.26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256105&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "5",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91629"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 6",
+          "titel": "Bauvorhaben: Kanalsanierung in geschlossener (grabenloser) Bauweise im Ortsteil Oberbrunnenreuth",
+          "zusatz": "Referent: Dr. Schwaiger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0797/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23560",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256222&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "6",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91624"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 7",
+          "titel": "Erweiterung der Projektgenehmigung des Bauvorhabens: Erneuerung der Wasserversorgungsleitungen und zugehöriger Hausanschlussleitungen in den Straßen Am Bachl, Egelseestraße und Am Münzbergtor.",
+          "zusatz": "Referent: Dr. Schwaiger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0796/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23559",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256226&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "7",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91621"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 8",
+          "titel": "Bauvorhaben: Erweiterung des Wasserrohrnetzes als Verbindung zur Südtangete mit gleichzeitiger Erneuerung der Wasserversorgungsleitung und zugehöriger Hausanschlussleitungen in der Hagauer Straße.",
+          "zusatz": "Referent: Dr. Schwaiger",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0795/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23558",
+          "dokumente": [
+            {
+              "titel": "Vorlage KB",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256230&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Verwaltungsrat der Ingolstädter Kommunalbetriebe",
+              "top_nr": "8",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13786&toselect=91620"
+            }
+          ]
+        }
+      ],
+      "quelle": "stadt"
+    },
+    {
+      "id": "13787",
+      "kennung": "SWI _F/05/2026",
+      "gremium": "Stadtwerke Ingolstadt Freizeitanlagen GmbH, Aufsichtsrat",
+      "raum": "Ingolstadt, Neues Rathaus, Kleiner Sitzungssaal, II. OG",
+      "datum": "2026-12-08",
+      "datum_anzeige": "08.12.2026",
+      "zeit": "14:30 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13787",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung SWIF",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256324&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Statusbericht der Geschäftsführung — - Durchgeführte Veranstaltungen in der Saturn Arena GJ 2025/26 — - Veranstaltungskalender Saturn Arena (Stand 30.11.26) — - Donautherme Ingolstadt: Sachstandsbericht zum Betrieb",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0788/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23551",
+          "dokumente": [
+            {
+              "titel": "Vorlage SWIF",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256157&type=do"
+            },
+            {
+              "titel": "2026-12-01 Aufsichtsratssitzung DONT 08.12.2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256262&type=do"
+            },
+            {
+              "titel": "Veranstaltungen Saturn Arena",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256158&type=do"
+            },
+            {
+              "titel": "Veranstaltungsmix 2016-2017 bis 2025-2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256159&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Stadtwerke Ingolstadt Freizeitanlagen GmbH, Aufsichtsrat",
+              "top_nr": "1",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13787&toselect=91521"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Anpassung der Eintrittspreise (Saturn Arena und Zweite Eishalle sowie Freibad, Hallenbad Südwest und Sportbad einschließlich Sauna) sowie der Öffnungszeiten im Sportbad und Freibad",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0789/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23552",
+          "dokumente": [
+            {
+              "titel": "Vorlage SWIF",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256266&type=do"
+            },
+            {
+              "titel": "Anlage 1 Einnahmen Freizeit Bäder Eislauf ab 2027 Session",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256265&type=do"
+            },
+            {
+              "titel": "Anlage 2 Preisvergleich Bäder 2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256167&type=do"
+            },
+            {
+              "titel": "Anlage 2 Preisvergleich Eislauf 2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256168&type=do"
+            },
+            {
+              "titel": "Anlage 3 Historie Bäder",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256169&type=do"
+            },
+            {
+              "titel": "Anlage 3 Historie Eislauf",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256170&type=do"
+            },
+            {
+              "titel": "Anlage 4 Öffnungszeiten Bäder FB Saison",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256173&type=do"
+            },
+            {
+              "titel": "Anlage 4 Öffnungszeiten Winterbetrieb",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256172&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-08",
+              "datum_anzeige": "08.12.2026",
+              "gremium": "Stadtwerke Ingolstadt Freizeitanlagen GmbH, Aufsichtsrat",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13787&toselect=91522"
+            }
+          ]
+        }
+      ],
+      "quelle": "stadt"
+    },
+    {
+      "id": "14416",
+      "kennung": "BZA-XII/06/2026",
+      "gremium": "Bezirksausschuss XII-Münchener Straße",
+      "raum": "Gaststätte Peterwirt, Dorfstraße 2, 85051 Ingolstadt",
+      "datum": "2026-12-08",
+      "datum_anzeige": "08.12.2026",
+      "zeit": "19:30 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14416",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung BZA",
+          "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=256127&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Eröffnung und Begrüßung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Genehmigung der Niederschrift der Sitzung vom 10.11.2026",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Fahrbahnmarkierung Münchener Straße — Gast: Herr Schäpe, Leiter des Amtes für Verkehrsmanagement und Geoinformation",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.1",
+          "titel": "aktueller Abschnitt",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.2",
+          "titel": "geplanter Abschnitt Ostern 2027",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Auswertung der Geschwindigkeitsmessanlage Haunwöhrer Straße",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 5",
+          "titel": "Jugendtreff — Weiteres Vorgehen, Grobkonzept",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 6",
+          "titel": "Verschiedenes, Wünsche und Anfragen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        }
+      ],
+      "quelle": "bza"
+    },
+    {
+      "id": "14210",
+      "kennung": "BZA-XI/05/2026",
+      "gremium": "Bezirksausschuss XI-Friedrichshofen/Hollerstauden",
+      "raum": "Thomaskirche, Buchenweg 4, 85049 Ingolstadt",
+      "datum": "2026-12-08",
+      "datum_anzeige": "08.12.2026",
+      "zeit": "19:00 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14210",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung BZA",
+          "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=256202&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Begrüßung der Anwesenden",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Genehmigung der Niederschrift aus der Sitzung vom 27.10.2026",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Vorstellung des Bauvorhabens am Audi Kreisel (ehem. Baumschule König) durch Herrn Bendzko von der Gemeinnützigen Wohnungsbaugesellschaft",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Mitteilungen der Verwaltung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.1",
+          "titel": "Treffen der Jugendbeauftragten",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.2",
+          "titel": "Bürgerversammlung 2027",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.3",
+          "titel": "Albertus-Magnus-Straße – provisorische Rampe",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.4",
+          "titel": "Änderung der BZA-Geschäftsordnung (2026-00-001)",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        }
+      ],
+      "quelle": "bza"
+    },
+    {
       "id": "13555",
       "kennung": "FPA/04/2026",
       "gremium": "Ausschuss für Finanzen und Personal",
       "raum": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
       "datum": "2026-12-03",
       "datum_anzeige": "03.12.2026",
-      "zeit": "16:00 Uhr",
+      "zeit": "16:00-19:35 Uhr",
       "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555",
       "dokumente": [
         {
           "titel": "Öffentliche Bekanntmachung",
           "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255764&type=do"
+        },
+        {
+          "titel": "Öffentliche Bekanntmachung ergänzt",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256392&type=do"
+        },
+        {
+          "titel": "TOP 1 öSi - Finanzlagebericht",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256393&type=do"
+        },
+        {
+          "titel": "TOP 11 öSi - Digitalisierungsbericht Stadtrat 2026",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256316&type=do"
+        },
+        {
+          "titel": "TOP 2.4 öSi - Umsetzung Dachbeschluss für den Bereich Stadttheater",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256370&type=do"
+        },
+        {
+          "titel": "TOP 2.5 öSi - Umsetzung Dachbeschluss für den Bereich Museen",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256369&type=do"
         },
         {
           "titel": "Livestream",
@@ -83,7 +3358,12 @@
           "verfahren": false,
           "vorlage": "",
           "vorlage_url": "",
-          "dokumente": [],
+          "dokumente": [
+            {
+              "titel": "TOP1 öSi -Finanzlagebericht",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256394&type=do"
+            }
+          ],
           "beratungen": []
         },
         {
@@ -100,6 +3380,201 @@
           "beratungen": []
         },
         {
+          "nr": "Ö 2.1",
+          "titel": "Investitionsprogramm zum Haushalt 2027 mit Finanzplanungszeitraum 2026 - 2030; Umschichtung vorhandener Kreditermächtigungen 2026; Beantragung einer Kreditermächtigung für das Haushaltsjahr 2027 im Rahmen der vorläufigen Haushaltsführung nach Art. 69Abs. 2 und 4 GO",
+          "zusatz": "Referent: Herr Fleckinger",
+          "antragsteller": "",
+          "nachtrag": "30.11.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0783/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23546",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256194&type=do"
+            },
+            {
+              "titel": "Anlage 1 4. Pl Investitionsprogramm 2027 bis 2030",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256197&type=do"
+            },
+            {
+              "titel": "Anlage 2 Finanzierung einzelner Maßnahmen",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256291&type=do"
+            },
+            {
+              "titel": "Anlage 3 PPT zur Investitionsplanung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256199&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.1",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91673"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.2",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91837"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 2.2",
+          "titel": "Entfall des vorgezogenen Stufenaufstiegs nach § 17 Abs. 2 TVöD",
+          "zusatz": "Referent: Herr Kuch",
+          "antragsteller": "",
+          "nachtrag": "30.11.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0738/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23501",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255562&type=do"
+            },
+            {
+              "titel": "HSK Formblatt V0738-26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256368&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.2",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91672"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 2.3",
+          "titel": "Anpassung der Beförderungsrichtlinien",
+          "zusatz": "Referent: Herr Kuch",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0811/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23576",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256314&type=do"
+            },
+            {
+              "titel": "HSK Formblatt V0811-26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256367&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.3",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91868"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 2.4",
+          "titel": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und -stabilisierung; — Stadttheater",
+          "zusatz": "Referent: Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "01.12.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0813/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23578",
+          "dokumente": [
+            {
+              "titel": "TOP 2.4 öSi - Umsetzung Dachbeschluss für den Bereich Stadttheater",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256388&type=do"
+            },
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256276&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.4",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91871"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.4",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91869"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 2.5",
+          "titel": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und - — stabilisierung; — Neuaufstellung und Umstrukturierung städtischer Museen",
+          "zusatz": "Referent: Herr Grandmontagne",
+          "antragsteller": "",
+          "nachtrag": "01.12.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0814/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23579",
+          "dokumente": [
+            {
+              "titel": "TOP 2.5 öSi - Umsetzung Dachbeschluss für den Bereich Museen",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256389&type=do"
+            },
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256281&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "2.5",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91872"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "5.5",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91870"
+            }
+          ]
+        },
+        {
           "nr": "Ö 3",
           "titel": "IFG Ingolstadt AöR; — Wirtschaftsplan 2027 einschließlich Mittelfristplanung 2028 bis 2030",
           "zusatz": "Referent: Oberbürgermeister Dr. Kern",
@@ -107,10 +3582,38 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0712/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23475",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256038&type=do"
+            },
+            {
+              "titel": "Anlage Haushaltsrechtl. Stpl. 2027",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256041&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91366"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "11",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91690"
+            }
+          ]
         },
         {
           "nr": "Ö 4",
@@ -120,10 +3623,42 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0651/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23407",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256030&type=do"
+            },
+            {
+              "titel": "Anlage 1 Investitionsprogramm Generalsanierung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256091&type=do"
+            },
+            {
+              "titel": "Anlage 2 Haushaltssatzung Krankenhauszweckverband",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256398&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "4",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91362"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "12",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91687"
+            }
+          ]
         },
         {
           "nr": "Ö 5",
@@ -133,10 +3668,38 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0739/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23502",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255692&type=do"
+            },
+            {
+              "titel": "Anlage Leistungsverzeichnis",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255760&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "5",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91371"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "14",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91692"
+            }
+          ]
         },
         {
           "nr": "Ö 6",
@@ -146,10 +3709,54 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0710/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23473",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256081&type=do"
+            },
+            {
+              "titel": "Anlage 1 Einzelabschluss der INKB AöR",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256242&type=do"
+            },
+            {
+              "titel": "Anlage 2 Kostenersatz Stadt IN",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256082&type=do"
+            },
+            {
+              "titel": "Anlage 3.1 SWI-F Bericht des Aufsichtsrates",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256600&type=do"
+            },
+            {
+              "titel": "Anlage 3 SWI-F Spartenergebnisse",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256083&type=do"
+            },
+            {
+              "titel": "Anlage 4 SWI-B Jahresabschluss und Lagebericht 2025-26",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256084&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "6",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91365"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "13",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91689"
+            }
+          ]
         },
         {
           "nr": "Ö 7",
@@ -159,10 +3766,47 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0570/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23326",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=253746&type=do"
+            },
+            {
+              "titel": "Anlagen Bilanz, GuV, Anhang",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254241&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-10-22",
+              "datum_anzeige": "22.10.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "14",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13545&toselect=90485"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "7",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91361"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "15",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91685"
+            }
+          ]
         },
         {
           "nr": "Ö 8",
@@ -198,6 +3842,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91364"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "16",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91688"
             }
           ]
         },
@@ -209,10 +3862,25 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0700/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23462",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255068&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "9",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91455"
+            }
+          ]
         },
         {
           "nr": "Ö 10",
@@ -222,10 +3890,34 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0736/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23499",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255538&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "10",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91370"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "19",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91694"
+            }
+          ]
         },
         {
           "nr": "Ö 11",
@@ -235,10 +3927,38 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0732/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23495",
+          "dokumente": [
+            {
+              "titel": "281026 Digitalisierungsbericht Stadtrat 2026",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256322&type=do"
+            },
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255499&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "11",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91369"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "17",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91693"
+            }
+          ]
         },
         {
           "nr": "Ö 12",
@@ -278,6 +3998,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91354"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "22",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91697"
             }
           ]
         },
@@ -327,6 +4056,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91356"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "25",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91707"
             }
           ]
         },
@@ -380,6 +4118,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91355"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "27",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91700"
             }
           ]
         },
@@ -391,10 +4138,29 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0748/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23511",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255605&type=do"
+            },
+            {
+              "titel": "Berichterstattung FPA",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255686&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "15",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91379"
+            }
+          ]
         },
         {
           "nr": "Ö 16",
@@ -508,6 +4274,80 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91368"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "32",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91709"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 19",
+          "titel": "Bekanntgabe einer Mittelumsetzung für Mehrausgaben bzw. zusätzliche Ausgaben in der haushaltslosen Zeit für das Haushaltsjahr 2026",
+          "zusatz": "Referent: Herr Fleckinger",
+          "antragsteller": "",
+          "nachtrag": "30.11.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0793/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23556",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256047&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "19",
+              "oeffentlich": true,
+              "rolle": "Bekanntgabe",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91645"
+            }
+          ]
+        },
+        {
+          "nr": "Ö 20",
+          "titel": "Stellenplan 2027 für die Stadtverwaltung",
+          "zusatz": "Referent: Herr Kuch",
+          "antragsteller": "",
+          "nachtrag": "30.11.2026",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "V0786/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23549",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255858&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "20",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91646"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "18",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91695"
             }
           ]
         }
@@ -588,6 +4428,15 @@
               "oeffentlich": true,
               "rolle": "vorberatend nach § 7 Abs. 2 GeschO",
               "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4982&toselect=28283"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Bezirkstag",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984&toselect=28316"
             }
           ]
         },
@@ -1041,6 +4890,15 @@
               "oeffentlich": true,
               "rolle": "vorberatend nach § 7 Abs. 2 GeschO",
               "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4982&toselect=28275"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Bezirkstag",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984&toselect=28313"
             }
           ]
         },
@@ -1105,6 +4963,15 @@
               "oeffentlich": true,
               "rolle": "Kenntnisnahme",
               "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4982&toselect=28288"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Bezirkstag",
+              "top_nr": "5",
+              "oeffentlich": true,
+              "rolle": "Kenntnisnahme",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=4984&toselect=28317"
             }
           ]
         },
@@ -1176,13 +5043,242 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
+          "vorlage": "V0759/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23522",
+          "dokumente": [
+            {
+              "titel": "20261201 ZVV TOP 2 öS Wplan KhZVI aktualisierte HH-Satzung",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256154&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-12-01",
+              "datum_anzeige": "01.12.2026",
+              "gremium": "Krankenhauszweckverband, Verbandsversammlung",
+              "top_nr": "2",
+              "oeffentlich": false,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13783&toselect=91407"
+            }
+          ]
+        }
+      ],
+      "quelle": "stadt"
+    },
+    {
+      "id": "14389",
+      "kennung": "BZA-I/06/2026",
+      "gremium": "Bezirksausschuss I-Mitte",
+      "raum": "Gemeindesaal St. Matthäus, Schrannenstraße 7, 85049 Ingolstadt —",
+      "datum": "2026-12-01",
+      "datum_anzeige": "01.12.2026",
+      "zeit": "17:30 Uhr",
+      "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14389",
+      "dokumente": [
+        {
+          "titel": "Öffentliche Bekanntmachung BZA",
+          "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=255866&type=do"
+        }
+      ],
+      "tops": [
+        {
+          "nr": "Ö 1",
+          "titel": "Bestätigung und Ergänzung des letzten Protokolls",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2",
+          "titel": "Informationen und Unterrichtung der Verwaltung",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2.1",
+          "titel": "Unterrichtung aus BZA-Workshop – Änderung der Geschäftsordnung für die BZAs",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2.2",
+          "titel": "Antrag Bündnis 90 DIE GRÜNEN „Transparenz und Nachvollziehbarkeit der Arbeit in den Bezirksausschüssen - Stimmungsbild und Diskussion um „Pilot“-Projekt",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2.3",
+          "titel": "Schliffelmarkt-Container",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 2.4",
+          "titel": "Austausch mit Vertreterinnen und Vertretern des Jugendparlaments und Stadtjugendrings",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3",
+          "titel": "Bürgeranliegen und Anträge",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.1",
+          "titel": "Barrierefreiheit Rudolf-Koller-Saal und Stadttheater Foyer-Podium",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.2",
+          "titel": "Pfandflaschenhalter",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.3",
+          "titel": "Entfernung der Kettenglieder an der Ecke Roseneck-, Sauer-, Kanalstraße",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.4",
+          "titel": "Zeitlich begrenzter Bring- und Abholbereich Anatomiestraße – Umwandlung Parkplätze",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 3.5",
+          "titel": "Antrag auf die Beibehaltung der Halteverbotsregeln in der Taschenturmstraße",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": false,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4",
+          "titel": "Verschiedenes / Wünsche / Anregungen / Bauanzeigen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.1",
+          "titel": "Wünsche / Anregungen",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
+          "vorlage": "",
+          "vorlage_url": "",
+          "dokumente": [],
+          "beratungen": []
+        },
+        {
+          "nr": "Ö 4.2",
+          "titel": "Verschiedenes",
+          "zusatz": "",
+          "antragsteller": "",
+          "nachtrag": "",
+          "oeffentlich": true,
+          "verfahren": true,
           "vorlage": "",
           "vorlage_url": "",
           "dokumente": [],
           "beratungen": []
         }
       ],
-      "quelle": "stadt"
+      "quelle": "bza"
     },
     {
       "id": "13779",
@@ -1255,12 +5351,16 @@
       "raum": "Sitzungssaal im 5. OG des Verwaltungsgebäudes",
       "datum": "2026-11-26",
       "datum_anzeige": "26.11.2026",
-      "zeit": "09:30-11:00 Uhr",
+      "zeit": "09:30-12:57 Uhr",
       "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=5019",
       "dokumente": [
         {
           "titel": "Öffentliche Bekanntmachung",
           "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89638&type=do"
+        },
+        {
+          "titel": "Niederschrift Ö v. 23.04.2026",
+          "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89731&type=do"
         }
       ],
       "tops": [
@@ -1285,10 +5385,29 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "22/BV/209/2026",
+          "vorlage_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/vo0050.asp?__kvonr=14979",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=88403&type=do"
+            },
+            {
+              "titel": "2026.09.07 LH Bayern - Vertretung SozGA",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=88401&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-26",
+              "datum_anzeige": "26.11.2026",
+              "gremium": "Sozial- und Gesundheitsausschuss",
+              "top_nr": "2",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 9 Abs. 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=5019&toselect=28261"
+            }
+          ]
         },
         {
           "nr": "Ö 3",
@@ -1298,10 +5417,25 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "22/BV/235/2026",
+          "vorlage_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/vo0050.asp?__kvonr=15036",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89299&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-26",
+              "datum_anzeige": "26.11.2026",
+              "gremium": "Sozial- und Gesundheitsausschuss",
+              "top_nr": "3",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 9 Abs. 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=5019&toselect=28264"
+            }
+          ]
         },
         {
           "nr": "Ö 4",
@@ -1552,10 +5686,37 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "22/AN/014/2026",
+          "vorlage_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/vo0050.asp?__kvonr=14878",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=86759&type=do"
+            },
+            {
+              "titel": "2026 08 05 Sozialraumorientierung - Sozialraumbudget",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89289&type=do"
+            },
+            {
+              "titel": "AntragSozialraumObb",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=86752&type=do"
+            },
+            {
+              "titel": "Projektdesign Sozialraumbudget",
+              "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=86753&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-11-26",
+              "datum_anzeige": "26.11.2026",
+              "gremium": "Sozial- und Gesundheitsausschuss",
+              "top_nr": "10",
+              "oeffentlich": true,
+              "rolle": "beschließend nach § 9 Abs. 2 GeschO",
+              "sitzung_url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=5019&toselect=28259"
+            }
+          ]
         },
         {
           "nr": "Ö 11",
@@ -1644,7 +5805,7 @@
       "raum": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
       "datum": "2026-11-26",
       "datum_anzeige": "26.11.2026",
-      "zeit": "16:00 Uhr",
+      "zeit": "16:00-18:52 Uhr",
       "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553",
       "dokumente": [
         {
@@ -1694,6 +5855,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91325"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "36",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91713"
             }
           ]
         },
@@ -1730,6 +5900,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91324"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "35",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91712"
             }
           ]
         },
@@ -1774,6 +5953,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91322"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "34",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91710"
             }
           ]
         },
@@ -1811,6 +5999,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91323"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "33",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91711"
             }
           ]
         },
@@ -1878,8 +6075,8 @@
               "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255088&type=do"
             },
             {
-              "titel": "Präsentation-Stadtrat",
-              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255086&type=do"
+              "titel": "LMPI Präsentation",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256048&type=do"
             }
           ],
           "beratungen": [
@@ -2003,10 +6200,10 @@
       "id": "13774",
       "kennung": "IR/01/2026",
       "gremium": "Inklusionsbeirat",
-      "raum": "",
+      "raum": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
       "datum": "2026-11-25",
       "datum_anzeige": "25.11.2026",
-      "zeit": "16:00 Uhr",
+      "zeit": "15:50-17:45 Uhr",
       "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13774",
       "dokumente": [
         {
@@ -2103,12 +6300,24 @@
       "raum": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
       "datum": "2026-11-24",
       "datum_anzeige": "24.11.2026",
-      "zeit": "16:00 Uhr",
+      "zeit": "16:00-17:55 Uhr",
       "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13552",
       "dokumente": [
         {
           "titel": "Öffentliche Bekanntmachung",
           "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255548&type=do"
+        },
+        {
+          "titel": "Präsentation zu TOP 2 öSi",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255950&type=do"
+        },
+        {
+          "titel": "Präsentation zu TOP 5 öSi",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255949&type=do"
+        },
+        {
+          "titel": "Präsentation zu TOP 9 öSi",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255956&type=do"
         },
         {
           "titel": "Livestream",
@@ -2172,6 +6381,10 @@
           "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23402",
           "dokumente": [
             {
+              "titel": "Projektbericht 2026 OnlineGedenkbuch 20261118",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255905&type=do"
+            },
+            {
               "titel": "Vorlage",
               "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255122&type=do"
             }
@@ -2224,6 +6437,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91356"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "25",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91707"
             }
           ]
         },
@@ -2277,6 +6499,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91355"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "27",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91700"
             }
           ]
         },
@@ -2290,7 +6521,12 @@
           "verfahren": false,
           "vorlage": "",
           "vorlage_url": "",
-          "dokumente": [],
+          "dokumente": [
+            {
+              "titel": "Präsentation TOP 5",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255948&type=do"
+            }
+          ],
           "beratungen": []
         },
         {
@@ -2376,6 +6612,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13553&toselect=91323"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "33",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91711"
             }
           ]
         },
@@ -2413,6 +6658,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91364"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "16",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91688"
             }
           ]
         },
@@ -2481,6 +6735,10 @@
         {
           "titel": "Öffentliche Bekanntmachung BV",
           "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255004&type=do"
+        },
+        {
+          "titel": "Präsentation BV Münchener Str. 24-11-2026 Session",
+          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=256093&type=do"
         }
       ],
       "tops": [
@@ -2766,7 +7024,7 @@
       "raum": "Gastwirtschaft Kastaniengarten, Gutsstraße 4, 85055 Ingolstadt",
       "datum": "2026-11-19",
       "datum_anzeige": "19.11.2026",
-      "zeit": "19:00 Uhr",
+      "zeit": "19:00-20:00 Uhr",
       "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14378",
       "dokumente": [
         {
@@ -3571,7 +7829,7 @@
       "raum": "Sportheim Mailing, Am Himmelreich 15, 85055 Ingolstadt",
       "datum": "2026-11-17",
       "datum_anzeige": "17.11.2026",
-      "zeit": "20:00 Uhr",
+      "zeit": "20:00-22:10 Uhr",
       "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14377",
       "dokumente": [
         {
@@ -4410,12 +8668,16 @@
       "raum": "Kultur- und Bildungszentrum Kloster Seeon, Festsaal",
       "datum": "2026-11-10",
       "datum_anzeige": "10.11.2026",
-      "zeit": "09:30-11:00 Uhr",
+      "zeit": "09:30-10:55 Uhr",
       "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/si0056.asp?__ksinr=5017",
       "dokumente": [
         {
           "titel": "Öffentliche Bekanntmachung",
           "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89467&type=do"
+        },
+        {
+          "titel": "Protokoll Ö v. 30.06.2026",
+          "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89469&type=do"
         }
       ],
       "tops": [
@@ -4731,10 +8993,10 @@
       "id": "14371",
       "kennung": "BZA-XII/05/2026",
       "gremium": "Bezirksausschuss XII-Münchener Straße",
-      "raum": "Pfarrsaal St. Salvator, Münchener Straße 244, 85051 Ingolstadt —",
+      "raum": "Pfarrsaal St. Salvator, Münchener Straße 244, 85051 Ingolstadt",
       "datum": "2026-11-10",
       "datum_anzeige": "10.11.2026",
-      "zeit": "19:30 Uhr",
+      "zeit": "19:30-20:45 Uhr",
       "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14371",
       "dokumente": [
         {
@@ -8924,6 +13186,14 @@
             {
               "titel": "Vorlage",
               "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=250925&type=do"
+            },
+            {
+              "titel": "Beschluss BKR",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255026&type=do"
+            },
+            {
+              "titel": "Beschluss StR",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251160&type=do"
             }
           ],
           "beratungen": [
@@ -8952,6 +13222,14 @@
             {
               "titel": "Vorlage",
               "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=249652&type=do"
+            },
+            {
+              "titel": "Beschluss",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255029&type=do"
+            },
+            {
+              "titel": "Beschluss StR",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251165&type=do"
             }
           ],
           "beratungen": [
@@ -9785,10 +14063,47 @@
           "nachtrag": "",
           "oeffentlich": true,
           "verfahren": false,
-          "vorlage": "",
-          "vorlage_url": "",
-          "dokumente": [],
-          "beratungen": []
+          "vorlage": "V0570/26",
+          "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23326",
+          "dokumente": [
+            {
+              "titel": "Vorlage",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=253746&type=do"
+            },
+            {
+              "titel": "Anlagen Bilanz, GuV, Anhang",
+              "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254241&type=do"
+            }
+          ],
+          "beratungen": [
+            {
+              "datum": "2026-10-22",
+              "datum_anzeige": "22.10.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "14",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13545&toselect=90485"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "7",
+              "oeffentlich": true,
+              "rolle": "Vorberatung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91361"
+            },
+            {
+              "datum": "2026-12-10",
+              "datum_anzeige": "10.12.2026",
+              "gremium": "Stadtrat",
+              "top_nr": "15",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557&toselect=91685"
+            }
+          ]
         },
         {
           "nr": "Ö 15",
@@ -9824,6 +14139,15 @@
               "oeffentlich": true,
               "rolle": "Vorberatung",
               "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13551&toselect=91177"
+            },
+            {
+              "datum": "2026-12-03",
+              "datum_anzeige": "03.12.2026",
+              "gremium": "Ausschuss für Finanzen und Personal",
+              "top_nr": "16",
+              "oeffentlich": true,
+              "rolle": "Entscheidung",
+              "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13555&toselect=91357"
             }
           ]
         },
@@ -10169,6 +14493,14 @@
         {
           "titel": "Öffentliche Bekanntmachung",
           "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=88770&type=do"
+        },
+        {
+          "titel": "Niederschrift öffentlich nur Beschluss",
+          "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=89794&type=do"
+        },
+        {
+          "titel": "Niederschrift Ö vom 30.06.2026",
+          "url": "https://buergerinfo-bezirk-obb.digitalfabrix.de/getfile.asp?id=88772&type=do"
         }
       ],
       "tops": [
@@ -179950,66 +184282,21 @@
   ],
   "kommende_termine": [
     {
-      "gremium": "Bezirksausschusses I-Mitte",
-      "artikel": "des",
-      "datum": "2026-12-01",
-      "datum_anzeige": "01.12.2026",
-      "zeit": "17:30 Uhr",
-      "ort": "Gemeindesaal St. Matthäus, Schrannenstraße 7, 85049 Ingolstadt —",
-      "quelle": "bza"
-    },
-    {
-      "gremium": "Bezirksausschusses XI-Friedrichshofen/Hollerstauden",
-      "artikel": "des",
-      "datum": "2026-12-08",
-      "datum_anzeige": "08.12.2026",
-      "zeit": "",
-      "ort": "- geplanter Sitzungstermin -",
-      "quelle": "bza"
-    },
-    {
-      "gremium": "Stadtrates",
-      "artikel": "des",
-      "datum": "2026-12-10",
-      "datum_anzeige": "10.12.2026",
-      "zeit": "10:00 Uhr",
-      "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
-      "quelle": "stadt"
-    },
-    {
-      "gremium": "Bezirkstag",
-      "artikel": "",
-      "datum": "2026-12-10",
-      "datum_anzeige": "10.12.2026",
-      "zeit": "09:30-13:30 Uhr",
-      "ort": "Hybrid (Sitzungssaal 5. OG und Teams)",
-      "quelle": "bezirk_obb"
-    },
-    {
-      "gremium": "Jugendparlamentes",
-      "artikel": "des",
-      "datum": "2026-12-11",
-      "datum_anzeige": "11.12.2026",
-      "zeit": "17:30 Uhr",
-      "ort": "",
-      "quelle": "stadt"
-    },
-    {
-      "gremium": "Bezirksausschusses IV-Südost",
-      "artikel": "des",
-      "datum": "2026-12-17",
-      "datum_anzeige": "17.12.2026",
-      "zeit": "",
-      "ort": "- geplanter Sitzungstermin -",
-      "quelle": "bza"
-    },
-    {
       "gremium": "Jugendhilfeausschusses",
       "artikel": "des",
       "datum": "2027-01-19",
       "datum_anzeige": "19.01.2027",
       "zeit": "16:00 Uhr",
       "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "quelle": "stadt"
+    },
+    {
+      "gremium": "Bürgerversammlung III - Nordost",
+      "artikel": "der",
+      "datum": "2027-01-20",
+      "datum_anzeige": "20.01.2027",
+      "zeit": "18:30 Uhr",
+      "ort": "Sportgaststätte TSV Ingolstadt-Nord, Wirffelstraße 25, 85055 Ingolstadt",
       "quelle": "stadt"
     },
     {
@@ -180027,6 +184314,51 @@
       "datum": "2027-01-28",
       "datum_anzeige": "28.01.2027",
       "zeit": "16:00 Uhr",
+      "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "quelle": "stadt"
+    },
+    {
+      "gremium": "Ausschusses für Kultur und Bildung",
+      "artikel": "des",
+      "datum": "2027-02-02",
+      "datum_anzeige": "02.02.2027",
+      "zeit": "16:00 Uhr",
+      "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "quelle": "stadt"
+    },
+    {
+      "gremium": "Ausschusses für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit",
+      "artikel": "des",
+      "datum": "2027-02-03",
+      "datum_anzeige": "03.02.2027",
+      "zeit": "16:00 Uhr",
+      "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "quelle": "stadt"
+    },
+    {
+      "gremium": "Ausschusses für Finanzen und Personal",
+      "artikel": "des",
+      "datum": "2027-02-17",
+      "datum_anzeige": "17.02.2027",
+      "zeit": "16:00 Uhr",
+      "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "quelle": "stadt"
+    },
+    {
+      "gremium": "Stadtrates",
+      "artikel": "des",
+      "datum": "2027-02-23",
+      "datum_anzeige": "23.02.2027",
+      "zeit": "13:00 Uhr",
+      "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
+      "quelle": "stadt"
+    },
+    {
+      "gremium": "Jugendparlamentes",
+      "artikel": "des",
+      "datum": "2027-02-26",
+      "datum_anzeige": "26.02.2027",
+      "zeit": "17:30 Uhr",
       "ort": "Ingolstadt, Neues Rathaus, Großer Sitzungssaal, II. OG",
       "quelle": "stadt"
     }

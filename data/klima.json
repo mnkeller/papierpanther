@@ -1,6 +1,6 @@
 {
  "erzeugt_von": "scraper/klima_bauen.py",
- "erzeugt_am": "2026-11-23",
+ "erzeugt_am": "2026-12-14",
  "klima": {
   "station": "Kösching",
   "station_id": "02700",
@@ -862,14 +862,14 @@
    {
     "jahr": 2026,
     "vollstaendig": false,
-    "bis": "22.11.2026",
+    "bis": "13.12.2026",
     "mitteltemperatur": null,
     "heisse_tage": 40,
     "sommertage": 84,
     "tropennaechte": 4,
-    "frosttage": 51,
-    "eistage": 11,
-    "niederschlag_mm": 473,
+    "frosttage": 68,
+    "eistage": 20,
+    "niederschlag_mm": 507,
     "abweichung": null
    }
   ],
@@ -2716,12 +2716,12 @@
    {
     "jahr": 2008,
     "zubau_anzahl": 173,
-    "zubau_kw": 2481,
+    "zubau_kw": 2493,
     "bestand_anzahl": 751,
-    "bestand_kw": 8306,
+    "bestand_kw": 8317,
     "bestand_kwh": 0,
-    "zubau_kw_dach": 2481,
-    "bestand_kw_dach": 8298,
+    "zubau_kw_dach": 2493,
+    "bestand_kw_dach": 8309,
     "zubau_anzahl_dach": 173,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 8,
@@ -2735,10 +2735,10 @@
     "zubau_anzahl": 355,
     "zubau_kw": 8283,
     "bestand_anzahl": 1106,
-    "bestand_kw": 16589,
+    "bestand_kw": 16600,
     "bestand_kwh": 0,
     "zubau_kw_dach": 7851,
-    "bestand_kw_dach": 16149,
+    "bestand_kw_dach": 16160,
     "zubau_anzahl_dach": 354,
     "zubau_kw_freiflaeche": 432,
     "bestand_kw_freiflaeche": 440,
@@ -2752,10 +2752,10 @@
     "zubau_anzahl": 296,
     "zubau_kw": 6580,
     "bestand_anzahl": 1402,
-    "bestand_kw": 23169,
+    "bestand_kw": 23180,
     "bestand_kwh": 0,
     "zubau_kw_dach": 6580,
-    "bestand_kw_dach": 22729,
+    "bestand_kw_dach": 22740,
     "zubau_anzahl_dach": 296,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 440,
@@ -2769,10 +2769,10 @@
     "zubau_anzahl": 307,
     "zubau_kw": 8910,
     "bestand_anzahl": 1709,
-    "bestand_kw": 32079,
+    "bestand_kw": 32090,
     "bestand_kwh": 0,
     "zubau_kw_dach": 8910,
-    "bestand_kw_dach": 31639,
+    "bestand_kw_dach": 31650,
     "zubau_anzahl_dach": 307,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 440,
@@ -2786,10 +2786,10 @@
     "zubau_anzahl": 217,
     "zubau_kw": 3942,
     "bestand_anzahl": 1926,
-    "bestand_kw": 36020,
+    "bestand_kw": 36032,
     "bestand_kwh": 0,
     "zubau_kw_dach": 3942,
-    "bestand_kw_dach": 35581,
+    "bestand_kw_dach": 35592,
     "zubau_anzahl_dach": 217,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 440,
@@ -2803,10 +2803,10 @@
     "zubau_anzahl": 121,
     "zubau_kw": 2132,
     "bestand_anzahl": 2047,
-    "bestand_kw": 38152,
+    "bestand_kw": 38163,
     "bestand_kwh": 0,
     "zubau_kw_dach": 2132,
-    "bestand_kw_dach": 37712,
+    "bestand_kw_dach": 37724,
     "zubau_anzahl_dach": 121,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 440,
@@ -2820,10 +2820,10 @@
     "zubau_anzahl": 83,
     "zubau_kw": 723,
     "bestand_anzahl": 2130,
-    "bestand_kw": 38875,
+    "bestand_kw": 38887,
     "bestand_kwh": 0,
     "zubau_kw_dach": 723,
-    "bestand_kw_dach": 38436,
+    "bestand_kw_dach": 38447,
     "zubau_anzahl_dach": 83,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 440,
@@ -2837,10 +2837,10 @@
     "zubau_anzahl": 77,
     "zubau_kw": 979,
     "bestand_anzahl": 2207,
-    "bestand_kw": 39855,
+    "bestand_kw": 39866,
     "bestand_kwh": 0,
     "zubau_kw_dach": 979,
-    "bestand_kw_dach": 39415,
+    "bestand_kw_dach": 39426,
     "zubau_anzahl_dach": 77,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 440,
@@ -2854,10 +2854,10 @@
     "zubau_anzahl": 72,
     "zubau_kw": 805,
     "bestand_anzahl": 2279,
-    "bestand_kw": 40660,
+    "bestand_kw": 40672,
     "bestand_kwh": 0,
     "zubau_kw_dach": 805,
-    "bestand_kw_dach": 40220,
+    "bestand_kw_dach": 40232,
     "zubau_anzahl_dach": 72,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 440,
@@ -2871,10 +2871,10 @@
     "zubau_anzahl": 78,
     "zubau_kw": 4710,
     "bestand_anzahl": 2357,
-    "bestand_kw": 45370,
+    "bestand_kw": 45382,
     "bestand_kwh": 0,
     "zubau_kw_dach": 1852,
-    "bestand_kw_dach": 42073,
+    "bestand_kw_dach": 42084,
     "zubau_anzahl_dach": 76,
     "zubau_kw_freiflaeche": 2858,
     "bestand_kw_freiflaeche": 3298,
@@ -2888,10 +2888,10 @@
     "zubau_anzahl": 108,
     "zubau_kw": 1578,
     "bestand_anzahl": 2465,
-    "bestand_kw": 46948,
+    "bestand_kw": 46960,
     "bestand_kwh": 0,
     "zubau_kw_dach": 1578,
-    "bestand_kw_dach": 43651,
+    "bestand_kw_dach": 43662,
     "zubau_anzahl_dach": 108,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 3298,
@@ -2905,10 +2905,10 @@
     "zubau_anzahl": 159,
     "zubau_kw": 2864,
     "bestand_anzahl": 2624,
-    "bestand_kw": 49813,
+    "bestand_kw": 49824,
     "bestand_kwh": 0,
     "zubau_kw_dach": 2863,
-    "bestand_kw_dach": 46514,
+    "bestand_kw_dach": 46525,
     "zubau_anzahl_dach": 157,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 3298,
@@ -2922,10 +2922,10 @@
     "zubau_anzahl": 291,
     "zubau_kw": 3553,
     "bestand_anzahl": 2914,
-    "bestand_kw": 53363,
+    "bestand_kw": 53375,
     "bestand_kwh": 0,
     "zubau_kw_dach": 3550,
-    "bestand_kw_dach": 50062,
+    "bestand_kw_dach": 50073,
     "zubau_anzahl_dach": 286,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 3298,
@@ -2939,10 +2939,10 @@
     "zubau_anzahl": 348,
     "zubau_kw": 3964,
     "bestand_anzahl": 3256,
-    "bestand_kw": 57314,
+    "bestand_kw": 57325,
     "bestand_kwh": 0,
     "zubau_kw_dach": 3957,
-    "bestand_kw_dach": 54005,
+    "bestand_kw_dach": 54016,
     "zubau_anzahl_dach": 336,
     "zubau_kw_freiflaeche": 0,
     "bestand_kw_freiflaeche": 3298,
@@ -2956,10 +2956,10 @@
     "zubau_anzahl": 506,
     "zubau_kw": 5187,
     "bestand_anzahl": 3755,
-    "bestand_kw": 62475,
+    "bestand_kw": 62487,
     "bestand_kwh": 0,
     "zubau_kw_dach": 5115,
-    "bestand_kw_dach": 59095,
+    "bestand_kw_dach": 59107,
     "zubau_anzahl_dach": 402,
     "zubau_kw_freiflaeche": 1,
     "bestand_kw_freiflaeche": 3299,
@@ -2970,74 +2970,74 @@
    },
    {
     "jahr": 2023,
-    "zubau_anzahl": 1983,
-    "zubau_kw": 13758,
-    "bestand_anzahl": 5717,
-    "bestand_kw": 76197,
+    "zubau_anzahl": 1984,
+    "zubau_kw": 13759,
+    "bestand_anzahl": 5718,
+    "bestand_kw": 76209,
     "bestand_kwh": 0,
     "zubau_kw_dach": 13060,
-    "bestand_kw_dach": 72124,
+    "bestand_kw_dach": 72136,
     "zubau_anzahl_dach": 1139,
     "zubau_kw_freiflaeche": 22,
     "bestand_kw_freiflaeche": 3320,
     "zubau_anzahl_freiflaeche": 1,
-    "zubau_kw_stecker": 677,
-    "bestand_kw_stecker": 752,
-    "zubau_anzahl_stecker": 843
+    "zubau_kw_stecker": 678,
+    "bestand_kw_stecker": 753,
+    "zubau_anzahl_stecker": 844
    },
    {
     "jahr": 2024,
     "zubau_anzahl": 1491,
     "zubau_kw": 14909,
-    "bestand_anzahl": 7165,
-    "bestand_kw": 91021,
+    "bestand_anzahl": 7166,
+    "bestand_kw": 91033,
     "bestand_kwh": 0,
     "zubau_kw_dach": 14071,
-    "bestand_kw_dach": 86133,
+    "bestand_kw_dach": 86145,
     "zubau_anzahl_dach": 916,
     "zubau_kw_freiflaeche": 292,
     "bestand_kw_freiflaeche": 3611,
     "zubau_anzahl_freiflaeche": 1,
     "zubau_kw_stecker": 547,
-    "bestand_kw_stecker": 1277,
+    "bestand_kw_stecker": 1278,
     "zubau_anzahl_stecker": 574
    },
    {
     "jahr": 2025,
-    "zubau_anzahl": 1323,
-    "zubau_kw": 15289,
-    "bestand_anzahl": 8432,
-    "bestand_kw": 106157,
+    "zubau_anzahl": 1324,
+    "zubau_kw": 15336,
+    "bestand_anzahl": 8434,
+    "bestand_kw": 106217,
     "bestand_kwh": 0,
-    "zubau_kw_dach": 9164,
-    "bestand_kw_dach": 95177,
-    "zubau_anzahl_dach": 634,
+    "zubau_kw_dach": 9214,
+    "bestand_kw_dach": 95238,
+    "zubau_anzahl_dach": 636,
     "zubau_kw_freiflaeche": 5292,
     "bestand_kw_freiflaeche": 8903,
     "zubau_anzahl_freiflaeche": 2,
-    "zubau_kw_stecker": 832,
-    "bestand_kw_stecker": 2077,
-    "zubau_anzahl_stecker": 687
+    "zubau_kw_stecker": 830,
+    "bestand_kw_stecker": 2076,
+    "zubau_anzahl_stecker": 686
    },
    {
     "jahr": 2026,
-    "zubau_anzahl": 1404,
-    "zubau_kw": 21710,
-    "bestand_anzahl": 9750,
-    "bestand_kw": 127692,
+    "zubau_anzahl": 1506,
+    "zubau_kw": 22746,
+    "bestand_anzahl": 9850,
+    "bestand_kw": 128781,
     "bestand_kwh": 0,
-    "zubau_kw_dach": 13340,
-    "bestand_kw_dach": 108399,
-    "zubau_anzahl_dach": 731,
+    "zubau_kw_dach": 14354,
+    "bestand_kw_dach": 109473,
+    "zubau_anzahl_dach": 818,
     "zubau_kw_freiflaeche": 7496,
     "bestand_kw_freiflaeche": 16399,
     "zubau_anzahl_freiflaeche": 2,
-    "zubau_kw_stecker": 874,
-    "bestand_kw_stecker": 2894,
-    "zubau_anzahl_stecker": 671
+    "zubau_kw_stecker": 895,
+    "bestand_kw_stecker": 2908,
+    "zubau_anzahl_stecker": 686
    }
   ],
-  "in_planung_kw": 12032,
+  "in_planung_kw": 52864,
   "quelle": "https://www.marktstammdatenregister.de/MaStR/Einheit/Einheiten/ErweiterteOeffentlicheEinheitenuebersicht"
  },
  "speicher": {
@@ -3440,7 +3440,7 @@
     "zubau_kw": 15,
     "bestand_anzahl": 3,
     "bestand_kw": 28,
-    "bestand_kwh": 40
+    "bestand_kwh": 38
    },
    {
     "jahr": 2000,
@@ -3448,7 +3448,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 3,
     "bestand_kw": 28,
-    "bestand_kwh": 40
+    "bestand_kwh": 38
    },
    {
     "jahr": 2001,
@@ -3456,7 +3456,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 3,
     "bestand_kw": 28,
-    "bestand_kwh": 40
+    "bestand_kwh": 38
    },
    {
     "jahr": 2002,
@@ -3464,7 +3464,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 3,
     "bestand_kw": 28,
-    "bestand_kwh": 40
+    "bestand_kwh": 38
    },
    {
     "jahr": 2003,
@@ -3472,7 +3472,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 3,
     "bestand_kw": 28,
-    "bestand_kwh": 40
+    "bestand_kwh": 38
    },
    {
     "jahr": 2004,
@@ -3480,7 +3480,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 3,
     "bestand_kw": 28,
-    "bestand_kwh": 40
+    "bestand_kwh": 38
    },
    {
     "jahr": 2005,
@@ -3488,7 +3488,7 @@
     "zubau_kw": 8,
     "bestand_anzahl": 4,
     "bestand_kw": 36,
-    "bestand_kwh": 48
+    "bestand_kwh": 46
    },
    {
     "jahr": 2006,
@@ -3496,7 +3496,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 4,
     "bestand_kw": 36,
-    "bestand_kwh": 48
+    "bestand_kwh": 46
    },
    {
     "jahr": 2007,
@@ -3504,7 +3504,7 @@
     "zubau_kw": 8,
     "bestand_anzahl": 5,
     "bestand_kw": 44,
-    "bestand_kwh": 56
+    "bestand_kwh": 54
    },
    {
     "jahr": 2008,
@@ -3512,7 +3512,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 5,
     "bestand_kw": 44,
-    "bestand_kwh": 56
+    "bestand_kwh": 54
    },
    {
     "jahr": 2009,
@@ -3520,7 +3520,7 @@
     "zubau_kw": 6,
     "bestand_anzahl": 6,
     "bestand_kw": 50,
-    "bestand_kwh": 62
+    "bestand_kwh": 60
    },
    {
     "jahr": 2010,
@@ -3528,7 +3528,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 6,
     "bestand_kw": 50,
-    "bestand_kwh": 62
+    "bestand_kwh": 60
    },
    {
     "jahr": 2011,
@@ -3536,7 +3536,7 @@
     "zubau_kw": 0,
     "bestand_anzahl": 6,
     "bestand_kw": 50,
-    "bestand_kwh": 62
+    "bestand_kwh": 60
    },
    {
     "jahr": 2012,
@@ -3544,7 +3544,7 @@
     "zubau_kw": 29,
     "bestand_anzahl": 13,
     "bestand_kw": 79,
-    "bestand_kwh": 123
+    "bestand_kwh": 121
    },
    {
     "jahr": 2013,
@@ -3552,7 +3552,7 @@
     "zubau_kw": 31,
     "bestand_anzahl": 19,
     "bestand_kw": 110,
-    "bestand_kwh": 156
+    "bestand_kwh": 154
    },
    {
     "jahr": 2014,
@@ -3560,7 +3560,7 @@
     "zubau_kw": 14,
     "bestand_anzahl": 22,
     "bestand_kw": 124,
-    "bestand_kwh": 180
+    "bestand_kwh": 178
    },
    {
     "jahr": 2015,
@@ -3568,7 +3568,7 @@
     "zubau_kw": 56,
     "bestand_anzahl": 34,
     "bestand_kw": 180,
-    "bestand_kwh": 265
+    "bestand_kwh": 263
    },
    {
     "jahr": 2016,
@@ -3576,7 +3576,7 @@
     "zubau_kw": 108,
     "bestand_anzahl": 55,
     "bestand_kw": 288,
-    "bestand_kwh": 463
+    "bestand_kwh": 461
    },
    {
     "jahr": 2017,
@@ -3584,7 +3584,7 @@
     "zubau_kw": 86,
     "bestand_anzahl": 78,
     "bestand_kw": 374,
-    "bestand_kwh": 635
+    "bestand_kwh": 633
    },
    {
     "jahr": 2018,
@@ -3592,7 +3592,7 @@
     "zubau_kw": 213,
     "bestand_anzahl": 116,
     "bestand_kw": 587,
-    "bestand_kwh": 1006
+    "bestand_kwh": 1004
    },
    {
     "jahr": 2019,
@@ -3600,7 +3600,7 @@
     "zubau_kw": 586,
     "bestand_anzahl": 194,
     "bestand_kw": 1172,
-    "bestand_kwh": 2193
+    "bestand_kwh": 2191
    },
    {
     "jahr": 2020,
@@ -3608,7 +3608,7 @@
     "zubau_kw": 825,
     "bestand_anzahl": 349,
     "bestand_kw": 1997,
-    "bestand_kwh": 3767
+    "bestand_kwh": 3765
    },
    {
     "jahr": 2021,
@@ -3616,57 +3616,57 @@
     "zubau_kw": 1470,
     "bestand_anzahl": 592,
     "bestand_kw": 3443,
-    "bestand_kwh": 6003
+    "bestand_kwh": 6001
    },
    {
     "jahr": 2022,
     "zubau_anzahl": 274,
-    "zubau_kw": 1723,
+    "zubau_kw": 1721,
     "bestand_anzahl": 866,
-    "bestand_kw": 5167,
-    "bestand_kwh": 8490
+    "bestand_kw": 5164,
+    "bestand_kwh": 8488
    },
    {
     "jahr": 2023,
     "zubau_anzahl": 943,
     "zubau_kw": 6861,
     "bestand_anzahl": 1807,
-    "bestand_kw": 12024,
-    "bestand_kwh": 17956
+    "bestand_kw": 12022,
+    "bestand_kwh": 17954
    },
    {
     "jahr": 2024,
     "zubau_anzahl": 900,
     "zubau_kw": 6000,
     "bestand_anzahl": 2705,
-    "bestand_kw": 18020,
-    "bestand_kwh": 26195
+    "bestand_kw": 18018,
+    "bestand_kwh": 26203
    },
    {
     "jahr": 2025,
-    "zubau_anzahl": 855,
-    "zubau_kw": 4675,
-    "bestand_anzahl": 3550,
-    "bestand_kw": 22499,
-    "bestand_kwh": 33190
+    "zubau_anzahl": 856,
+    "zubau_kw": 4698,
+    "bestand_anzahl": 3551,
+    "bestand_kw": 22519,
+    "bestand_kwh": 33237
    },
    {
     "jahr": 2026,
-    "zubau_anzahl": 1037,
-    "zubau_kw": 5597,
-    "bestand_anzahl": 4573,
-    "bestand_kw": 28082,
-    "bestand_kwh": 41774
+    "zubau_anzahl": 1132,
+    "zubau_kw": 6283,
+    "bestand_anzahl": 4668,
+    "bestand_kw": 28787,
+    "bestand_kwh": 42830
    }
   ],
   "quelle": "https://www.marktstammdatenregister.de/MaStR/Einheit/Einheiten/ErweiterteOeffentlicheEinheitenuebersicht"
  },
  "laden": {
-  "stand": "12.11.2026",
-  "quelle": "https://data.bundesnetzagentur.de/Bundesnetzagentur/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenregister_BNetzA_2026-11-12.csv",
-  "einrichtungen": 869,
-  "ladepunkte": 1538,
-  "schnell": 222,
+  "stand": "08.12.2026",
+  "quelle": "https://data.bundesnetzagentur.de/Bundesnetzagentur/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenregister_BNetzA_2026-12-08.csv",
+  "einrichtungen": 866,
+  "ladepunkte": 1544,
+  "schnell": 228,
   "reihe": [
    {
     "jahr": 2011,
@@ -3710,43 +3710,43 @@
    },
    {
     "jahr": 2019,
-    "zubau": 93,
-    "bestand": 157
+    "zubau": 78,
+    "bestand": 142
    },
    {
     "jahr": 2020,
     "zubau": 127,
-    "bestand": 284
+    "bestand": 269
    },
    {
     "jahr": 2021,
     "zubau": 57,
-    "bestand": 341
+    "bestand": 326
    },
    {
     "jahr": 2022,
     "zubau": 175,
-    "bestand": 516
+    "bestand": 501
    },
    {
     "jahr": 2023,
     "zubau": 780,
-    "bestand": 1296
+    "bestand": 1281
    },
    {
     "jahr": 2024,
     "zubau": 106,
-    "bestand": 1402
+    "bestand": 1387
    },
    {
     "jahr": 2025,
-    "zubau": 94,
-    "bestand": 1496
+    "zubau": 106,
+    "bestand": 1493
    },
    {
     "jahr": 2026,
-    "zubau": 42,
-    "bestand": 1538
+    "zubau": 51,
+    "bestand": 1544
    }
   ]
  },

@@ -1,6 +1,6 @@
 # PapierPanther: Inhaltskatalog
 
-Erzeugt von `scraper/inhalte_bauen.py` am 24.11.2026. Nicht von Hand ändern: Texte stehen im Skript (`SEITEN`), Zahlen kommen aus `data/`.
+Erzeugt von `scraper/inhalte_bauen.py` am 14.12.2026. Nicht von Hand ändern: Texte stehen im Skript (`SEITEN`), Zahlen kommen aus `data/`.
 
 Wozu: Wer über PapierPanther schreibt, postet oder vorträgt, findet hier jede Seite mit Kernaussage, Zahlen, Quellen, Lizenz und Fallstricken, ohne das Repository zu durchsuchen. Die Datei lässt sich in andere Projekte kopieren.
 
@@ -23,15 +23,15 @@ Adresse: https://schanzer-papierpanther.de/
 
 **Was man dort tun kann:** Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`?ort=`); „In meiner Nähe“ mit Umkreis; Vorgangsketten der Bezirksausschüsse (`?kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der nächsten 14 Tage; kommende Sitzungstermine.
 
-**Zahlen** (Daten abgerufen 23.11.2026, Feed gebaut 23.11.2026):
+**Zahlen** (Daten abgerufen 14.12.2026, Feed gebaut 14.12.2026):
 
-- 667 Sitzungen und 6.568 Tagesordnungspunkte ausgelesen (2023-11 bis 2027-01), davon 4.303 als Eintrag in Klartext
-- Einträge je Quelle: Stadtrat und Ausschüsse 2.182, Bezirksausschüsse 1.548, Bezirk Oberbayern 573
-- 1.655 Einträge auch in Einfacher Sprache
-- Stand der Einträge: Im Bezirksausschuss behandelt 1.548, Nur besprochen, nichts entschieden 1.266, Beschlossen 631, Bekanntgabe 337, Entscheidung angesetzt 264, Noch nicht terminiert 143, Wird noch beraten 53, Steht auf der Tagesordnung 26, Entscheidung geplant 21, Abgelehnt 13, Teilweise beschlossen 1
-- 875 von 3.730 Einträgen tragen einen Ort (496 verschiedene Orte)
+- 677 Sitzungen und 6.720 Tagesordnungspunkte ausgelesen (2023-11 bis 2027-02), davon 4.374 als Eintrag in Klartext
+- Einträge je Quelle: Stadtrat und Ausschüsse 2.216, Bezirksausschüsse 1.582, Bezirk Oberbayern 576
+- 1.694 Einträge auch in Einfacher Sprache
+- Stand der Einträge: Im Bezirksausschuss behandelt 1.564, Nur besprochen, nichts entschieden 1.302, Beschlossen 633, Bekanntgabe 341, Entscheidung angesetzt 323, Noch nicht terminiert 137, Wird noch beraten 42, Kommt im Bezirksausschuss 18, Abgelehnt 13, Teilweise beschlossen 1
+- 892 von 3.798 Einträgen tragen einen Ort (498 verschiedene Orte)
 - Unfallatlas 2021–2025: 3.326 Unfälle mit Verletzten im Stadtgebiet
-- Einträge je Stadtbezirk: stadtweit 1.011, I-Mitte 343, IV-Südost 196, II-Nordwest 171, V-Südwest 164, VII-Etting 145, III-Nordost 140, XII-Münchener Straße 139, X-Süd 131, XI-Friedrichshofen/Hollerstauden 100, VI-West 96, VIII-Oberhaunstadt 47, IX-Mailing/Feldkirchen 36
+- Einträge je Stadtbezirk: stadtweit 1.049, I-Mitte 352, IV-Südost 209, II-Nordwest 176, V-Südwest 169, VII-Etting 146, XII-Münchener Straße 144, III-Nordost 140, X-Süd 131, XI-Friedrichshofen/Hollerstauden 104, VI-West 96, VIII-Oberhaunstadt 47, IX-Mailing/Feldkirchen 36
 
 **Schaubild:** Schaubild mit Szenen „start“, „orte“ (Stadtkarte mit Orten der Einträge) und „themen“.
 
@@ -45,17 +45,17 @@ Adresse: https://schanzer-papierpanther.de/
 
 Adresse: https://schanzer-papierpanther.de/antraege.html
 
-**Kachel:** 391 Anträge der Stadtratsfraktionen in dieser Wahlperiode – 168 davon noch auf keiner Tagesordnung.  
-*Einfache Sprache:* Das wollen die Parteien im Stadt-Rat. 168 Anträge sind noch nicht besprochen.
+**Kachel:** 391 Anträge der Stadtratsfraktionen in dieser Wahlperiode – 162 davon noch auf keiner Tagesordnung.  
+*Einfache Sprache:* Das wollen die Parteien im Stadt-Rat. 162 Anträge sind noch nicht besprochen.
 
 **Worum es geht:** Alle Anträge der Stadtratsfraktionen in der Wahlperiode, je Fraktion, mit Klartext und Stand: in Beratung oder noch auf keiner Tagesordnung.
 
 **Was man dort tun kann:** Je Partei aufklappbar, Stand je Antrag, Link zum Antrag als PDF.
 
-**Zahlen** (abgerufen 23.11.2026):
+**Zahlen** (abgerufen 14.12.2026):
 
 - 391 Anträge der Stadtratsfraktionen in dieser Wahlperiode
-- 223 davon schon in Beratung, 168 noch auf keiner Tagesordnung
+- 229 davon schon in Beratung, 162 noch auf keiner Tagesordnung
 - Je Fraktion: SPD 77, CSU 69, BÜNDNIS 90/DIE GRÜNEN 44, ÖDP 38, Freie Wähler 35, Gemeinschaftsanträge 35, AfD 29, Die Linke 21, UWG 20, FDP/JU 20, Die Linke/ÖDP 3
 
 **Schaubild:** Szene „antraege“.
@@ -152,19 +152,19 @@ Adresse: https://schanzer-papierpanther.de/beteiligungen.html
 
 Adresse: https://schanzer-papierpanther.de/klima.html
 
-**Kachel:** 9.750 Solaranlagen gibt es in Ingolstadt (2026), dazu 1.538 öffentliche Ladepunkte. Plus: Wetter seit 1961.  
+**Kachel:** 9.850 Solaranlagen gibt es in Ingolstadt (2026), dazu 1.544 öffentliche Ladepunkte. Plus: Wetter seit 1961.  
 *Einfache Sprache:* So viele Anlagen machen in Ingolstadt Strom aus Sonne.
 
 **Worum es geht:** Wetter seit 1961 (heiße Tage, Tropennächte, Frosttage), Solaranlagen und Speicher, öffentliche Ladepunkte, Klimaziele und Treibhausgasbilanz der Stadt.
 
 **Was man dort tun kann:** Zeitreihen je Jahr, Vergleich mit Referenzperiode 1971–2000.
 
-**Zahlen** (erzeugt 23.11.2026):
+**Zahlen** (erzeugt 14.12.2026):
 
-- 9.750 Solaranlagen mit 127,7 MW (2026), Zubau 2026: 1.404 Anlagen, davon 671 Steckersolar
-- 1.538 öffentliche Ladepunkte an 869 Standorten, 222 davon Schnelllader (Stand 12.11.2026)
+- 9.850 Solaranlagen mit 128,8 MW (2026), Zubau 2026: 1.506 Anlagen, davon 686 Steckersolar
+- 1.544 öffentliche Ladepunkte an 866 Standorten, 228 davon Schnelllader (Stand 08.12.2026)
 - Wetter: Station Kösching, Tageswerte seit 1961
-- Heiße Tage (ab 30 °C): Mittel 1971–2000 5,6, 2025: 17, 2026 bis 22.11.2026: 40; Höchstwert 40 (2026). Mitteltemperatur 2025: 10,1 °C (Referenz 8,2 °C)
+- Heiße Tage (ab 30 °C): Mittel 1971–2000 5,6, 2025: 17, 2026 bis 13.12.2026: 40; Höchstwert 40 (2026). Mitteltemperatur 2025: 10,1 °C (Referenz 8,2 °C)
 - Ziel klimaneutral: Stadt 2035, Verwaltung 2030 (Stadtratsbeschluss Juni 2022)
 - CO₂-Minderung nötig 89.500 t/Jahr, erreicht 70.500 t/Jahr (Durchschnitt seit 2019, Bilanzjahr 2023); Industrie-Anteil 2021: 48 %
 
@@ -352,22 +352,21 @@ Adresse: https://schanzer-papierpanther.de/beteiligen.html
 
 ## Aktuell aus dem Rat
 
-Stand 23.11.2026. Veraltet schnell, vor einem Post auf der Seite gegenprüfen.
+Stand 14.12.2026. Veraltet schnell, vor einem Post auf der Seite gegenprüfen.
 
 ### Kommende Sitzungen
 
-- 24.11.2026 16:00 Uhr: Ausschuss für Kultur und Bildung
-- 24.11.2026 18:30 Uhr: Bürgerversammlung XII - Münchener Straße
-- 25.11.2026 16:00 Uhr: Inklusionsbeirat
-- 26.11.2026 16:00 Uhr: Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit
-- 01.12.2026 17:30 Uhr: Bezirksausschusses I-Mitte
-- 03.12.2026 16:00 Uhr: Ausschuss für Finanzen und Personal
-- 08.12.2026: Bezirksausschusses XI-Friedrichshofen/Hollerstauden
-- 10.12.2026 10:00 Uhr: Stadtrates
-- 11.12.2026 17:30 Uhr: Jugendparlamentes
-- 17.12.2026: Bezirksausschusses IV-Südost
+- 17.12.2026 19:00 Uhr: Bezirksausschuss IV-Südost
+- 22.12.2026 19:00 Uhr: Bezirksausschuss V-Südwest
 - 19.01.2027 16:00 Uhr: Jugendhilfeausschusses
+- 20.01.2027 18:30 Uhr: Bürgerversammlung III - Nordost
 - 26.01.2027 16:00 Uhr: Ausschusses für Sport, Veranstaltungen und Freizeit
+- 28.01.2027 16:00 Uhr: Ausschusses für Soziales, Gesundheit, Stiftungen und Familien
+- 02.02.2027 16:00 Uhr: Ausschusses für Kultur und Bildung
+- 03.02.2027 16:00 Uhr: Ausschusses für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit
+- 17.02.2027 16:00 Uhr: Ausschusses für Finanzen und Personal
+- 23.02.2027 13:00 Uhr: Stadtrates
+- 26.02.2027 17:30 Uhr: Jugendparlamentes
 
 ### Zuletzt entschieden
 

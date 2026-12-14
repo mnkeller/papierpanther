@@ -352,6 +352,9 @@ def main():
             "konzept_pdf": url(DOK_IDS["konzept"]),
             "anlagen_pdf": url(DOK_IDS["anlagen"]),
             "praesentation_pdf": url(DOK_IDS["praesentation"]),
+            # Grundsatzbeschluss 10.12.2026: belegt den HSK-Beschluss vom 29.10.
+            # und das Schreiben der Regierung vom 17.11.2026
+            "folge_vorlage": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23588",
         },
         "bericht": {k: v for k, v in bericht.items() if k != "massnahmen_texte"},
         "einzelplaene": EINZELPLAN,

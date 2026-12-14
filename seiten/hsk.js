@@ -280,13 +280,13 @@
           datumDe(sr.datum) + ".");
     } else {
       txt = t(
-        "<strong>Stand:</strong> Der Stadtrat hat am " + datumDe(sr.datum) + " über das HSK beraten (" + vorlage +
-          "). Diese Seite zeigt die Fassung, die dem Stadtrat zur Sitzung vorlag (Stand " + B.stand + "). " +
-          "Gegenüber der ersten Fassung vom " + B.ziel.erste_fassung_stand + " ist das Zieljahr " +
-          B.ziel.erste_fassung_jahr + " gestrichen, die Zahlen sind gleich. Das Protokoll der Sitzung ist im " +
-          "Ratsinfoportal noch nicht veröffentlicht; was der Stadtrat beschlossen hat, steht deshalb hier noch nicht.",
-        "<strong>Wichtig:</strong> Der Stadt-Rat hat am " + datumDe(sr.datum) + " über den Plan gesprochen. " +
-          "Das Protokoll von der Sitzung gibt es noch nicht. " +
+        "<strong>Stand:</strong> Der Stadtrat hat das HSK am " + datumDe(sr.datum) + " beschlossen (" + vorlage +
+          "). Das steht in einer späteren Vorlage der Verwaltung (" + extern(Q.folge_vorlage, "V0823/26") +
+          "); das Protokoll der Sitzung ist im Ratsinfoportal noch nicht veröffentlicht. Diese Seite zeigt die " +
+          "Fassung, die dem Stadtrat zur Sitzung vorlag (Stand " + B.stand + "). Gegenüber der ersten Fassung vom " +
+          B.ziel.erste_fassung_stand + " ist das Zieljahr " + B.ziel.erste_fassung_jahr + " gestrichen, die Zahlen sind gleich.",
+        "<strong>Wichtig:</strong> Der Stadt-Rat hat den Plan am " + datumDe(sr.datum) + " beschlossen. " +
+          "Das steht in einem späteren Papier der Stadt. " +
           "Die Zahlen hier sind aus dem Plan für die Sitzung.");
     }
     document.getElementById("status-hinweis").innerHTML = txt;
@@ -1124,11 +1124,14 @@
     document.getElementById("weiter-inhalt").innerHTML = t(
       "<ul class=\"liste-schlicht\">" +
         "<li><strong>" + datumDe(sr.datum) + ":</strong> " + (heute() <= sr.datum ?
-          "Der Stadtrat entscheidet in öffentlicher Sitzung über das HSK. Danach legt die Stadt es " :
-          "Das HSK stand zur Entscheidung auf der Tagesordnung des Stadtrats; das Protokoll ist noch nicht veröffentlicht. " +
-          "Nach dem Beschluss legt die Stadt das HSK ") +
-        "der Regierung von Oberbayern vor. Erst wenn die Regierung überzeugt ist, kann sie einen " +
-        "Haushalt mit Krediten wieder genehmigen.</li>" +
+          "Der Stadtrat entscheidet in öffentlicher Sitzung über das HSK. Danach legt die Stadt es " +
+          "der Regierung von Oberbayern vor. Erst wenn die Regierung überzeugt ist, kann sie einen " +
+          "Haushalt mit Krediten wieder genehmigen." :
+          "Der Stadtrat hat das HSK beschlossen, die Stadt hat es der Regierung von Oberbayern vorgelegt. Die Regierung " +
+          "hat am 17.11.2026 geantwortet: Weitere Kredite genehmigt sie nur, wenn die Stadt zeigt, wie und bis wann sie " +
+          "wieder dauerhaft leistungsfähig wird. Am 10.12.2026 standen deshalb Obergrenzen für 2027 und eine verschärfte " +
+          "Aufgabenkritik auf der Tagesordnung des Stadtrats (siehe Zeitleiste).") +
+        "</li>" +
         "<li><strong>Fortschreibung:</strong> Der Text des HSK wird mindestens mit jedem neuen Haushalt aktualisiert, der " +
         "Maßnahmenkatalog auch zwischendurch. Das Sparziel wird jedes Jahr an die neue Finanzplanung angepasst.</li>" +
         "<li><strong>Kontrolle in drei Stufen:</strong> beschlossenes Potenzial, Maßnahme in Umsetzung, tatsächlich erreichte " +
@@ -1143,8 +1146,9 @@
       "<ul class=\"liste-schlicht\">" +
         (heute() <= sr.datum ?
           "<li>Am " + datumDe(sr.datum) + " entscheidet der Stadt-Rat. Jeder darf zuschauen.</li>" :
-          "<li>Am " + datumDe(sr.datum) + " hat der Stadt-Rat über den Plan gesprochen.</li>") +
-        "<li>Die Regierung von Ober-Bayern bekommt den Plan.</li>" +
+          "<li>Am " + datumDe(sr.datum) + " hat der Stadt-Rat den Plan beschlossen.</li>") +
+        (heute() <= sr.datum ? "<li>Die Regierung von Ober-Bayern bekommt den Plan.</li>" :
+          "<li>Die Regierung von Ober-Bayern hat den Plan bekommen. Sie will noch mehr wissen: Wann hat die Stadt wieder genug Geld?</li>") +
         "<li>Jedes Jahr prüft die Stadt: Hat das Sparen geklappt?</li></ul>" +
         "<p>Sie wollen mitreden? Auf der Seite <a href=\"beteiligen.html\">Beteiligen</a> steht, wie das geht.</p>");
   }

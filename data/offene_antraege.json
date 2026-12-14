@@ -1,6 +1,6 @@
 {
   "hinweis": "Antraege ohne Sitzungstermin, aus der Liste 'Aktuelle Stadtratsantraege' im Ratsinfoportal der Stadt Ingolstadt. Sobald die Tagesordnung seiner Sitzung veroeffentlicht ist, verschwindet ein Antrag von hier und taucht stattdessen ganz normal ueber ris_ingolstadt.py auf. Bis dahin steht ein schon angesetzter Termin im Feld 'termin'.",
-  "abgerufen_am": "2026-11-23",
+  "abgerufen_am": "2026-12-14",
   "antraege": [
     {
       "quelle": "stadt",
@@ -760,24 +760,6 @@
     },
     {
       "quelle": "stadt",
-      "kvonr": "23119",
-      "titel": "Sicherheit an besonders belasteten öffentlichen Orten stärken – Pilotprojekt für moderne, datenschutzkonforme Video- und Sensortechnik prüfen und umsetzen",
-      "antragsteller": "CSU-Stadtratsfraktion",
-      "antragsdatum": "2026-06-24",
-      "antragsdatum_anzeige": "24.06.2026",
-      "vorlage": "V0366/26",
-      "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23119",
-      "ziel_gremium": "Stadtrat",
-      "termin": "",
-      "dokumente": [
-        {
-          "titel": "Stadtratsantrag CSU",
-          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251201&type=do"
-        }
-      ]
-    },
-    {
-      "quelle": "stadt",
       "kvonr": "23118",
       "titel": "Pilotprojekt „Baggersee-Ranger“ für den Naherholungsraum Baggersee und die Donauuferbereiche",
       "antragsteller": "SPD-Stadtratsfraktion",
@@ -809,42 +791,6 @@
         {
           "titel": "Stadtratsantrag SPD",
           "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251205&type=do"
-        }
-      ]
-    },
-    {
-      "quelle": "stadt",
-      "kvonr": "23117",
-      "titel": "Kommunaler Ordnungsdienst",
-      "antragsteller": "SPD-Stadtratsfraktion",
-      "antragsdatum": "2026-06-23",
-      "antragsdatum_anzeige": "23.06.2026",
-      "vorlage": "V0364/26",
-      "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23117",
-      "ziel_gremium": "Stadtrat",
-      "termin": "",
-      "dokumente": [
-        {
-          "titel": "Stadtratsantrag SPD",
-          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251192&type=do"
-        }
-      ]
-    },
-    {
-      "quelle": "stadt",
-      "kvonr": "23115",
-      "titel": "Aufzeichnung und zeitversetzte Abrufbarkeit öffentlicher Stadtratssitzungen",
-      "antragsteller": "Stadtratsfraktion BÜNDNIS 90/DIE GRÜNEN",
-      "antragsdatum": "2026-06-23",
-      "antragsdatum_anzeige": "23.06.2026",
-      "vorlage": "V0362/26",
-      "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23115",
-      "ziel_gremium": "Stadtrat",
-      "termin": "",
-      "dokumente": [
-        {
-          "titel": "Stadtratsantrag B 90",
-          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=251028&type=do"
         }
       ]
     },
@@ -1267,28 +1213,6 @@
         {
           "titel": "Stadtratsantrag CSU",
           "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=237289&type=do"
-        }
-      ]
-    },
-    {
-      "quelle": "stadt",
-      "kvonr": "20244",
-      "titel": "Konzeptvorstellung kommunaler Ordnungsdienst sowie Einleitung von Maßnahmen gegen Vermüllung und Vandalismus",
-      "antragsteller": "SPD-Stadtratsfraktion",
-      "antragsdatum": "2025-07-01",
-      "antragsdatum_anzeige": "01.07.2025",
-      "vorlage": "V0475/25",
-      "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=20244",
-      "ziel_gremium": "",
-      "termin": "",
-      "dokumente": [
-        {
-          "titel": "Stadtratsantrag SPD",
-          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=237406&type=do"
-        },
-        {
-          "titel": "Anlage 1 Allgemeine Information an die BZAs bezueglich Wertstoffinseln auch Stellungnahme zu AZ 2024 05 1",
-          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=237407&type=do"
         }
       ]
     },
@@ -2043,42 +1967,6 @@
         {
           "titel": "Stadtratsantrag B 90",
           "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220494&type=do"
-        }
-      ]
-    },
-    {
-      "quelle": "stadt",
-      "kvonr": "19248",
-      "titel": "Sicherheitskonzept/Präventionsmaßnahmen gegen Messerstecher, Vergewaltiger und andere Kriminelle in den öffentlichen Bereichen der Stadt Ingolstadt",
-      "antragsteller": "AfD-Stadtratfraktion",
-      "antragsdatum": "2024-06-20",
-      "antragsdatum_anzeige": "20.06.2024",
-      "vorlage": "V0484/24",
-      "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=19248",
-      "ziel_gremium": "Stadtrat",
-      "termin": "",
-      "dokumente": [
-        {
-          "titel": "Stadtratsantrag AfD",
-          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220020&type=do"
-        }
-      ]
-    },
-    {
-      "quelle": "stadt",
-      "kvonr": "19231",
-      "titel": "Installation von Überwachungskameras in öffentlichen Parks",
-      "antragsteller": "CSU-Stadtratsfraktion",
-      "antragsdatum": "2024-06-19",
-      "antragsdatum_anzeige": "19.06.2024",
-      "vorlage": "V0472/24",
-      "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=19231",
-      "ziel_gremium": "Stadtrat",
-      "termin": "",
-      "dokumente": [
-        {
-          "titel": "Stadtratsantrag CSU",
-          "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220024&type=do"
         }
       ]
     },

@@ -76961,18 +76961,20 @@
    "titel_anker": "Kammerphilharmonie Ingolstadt GmbH; — Ausübung der Gesellschafterrechte zum Wirtschaftsplan 2027"
   },
   "stadt:13555#Ö 9": {
-   "klartext_titel": "Verlängerung der Arbeitsmarktzulage für tariflich beschäftigte Ärztinnen und Ärzte (Humanmedizin) im …",
-   "klartext": "",
+   "klartext_titel": "Gesundheitsamt: Zulage für Ärztinnen und Ärzte bis Ende 2028 verlängert",
+   "klartext": "Seit 2019 zahlt die Stadt tariflich beschäftigten Ärztinnen und Ärzten im Gesundheitsamt eine Arbeitsmarktzulage, weil sie sonst kaum Bewerbungen bekommt; Krankenhäuser und private Arbeitgeber zahlen oft mehr. Die Zulage soll vom 1. Januar 2027 bis 31. Dezember 2028 weiterlaufen, in Höhe von 7,5 Prozent der Stufe 2 der jeweiligen Entgeltgruppe, im Einzelfall bis 20 Prozent. Auch der Zuschlag für verbeamtete Ärztinnen und Ärzte im öffentlichen Gesundheitsdienst soll verlängert werden. Derzeit bekommen drei Tarifbeschäftigte und eine Beamtin oder ein Beamter die Leistung; 2 Vollzeitstellen für Ärzte sind unbesetzt. Die Kosten liegen bei rund 29.000 Euro pro Jahr. Der Finanzausschuss sollte am 3. Dezember 2026 selbst entscheiden.",
+   "klartext_titel_leicht": "Ärzte im Gesundheits-Amt bekommen weiter mehr Geld",
+   "klartext_leicht": "Das Gesundheits-Amt der Stadt braucht Ärzte. Es ist schwer, Ärzte zu finden. Kranken-Häuser zahlen oft mehr Geld. Deshalb bekommen Ärzte im Gesundheits-Amt eine Zulage. Eine Zulage ist extra Geld zum Gehalt. Die Zulage soll bis Ende 2028 weiter gezahlt werden. Im Moment bekommen 4 Menschen diese Zulage. 2 Stellen für Ärzte sind noch frei. Das kostet ungefähr 29.000 Euro im Jahr. Ein Ausschuss vom Stadt-Rat wollte am 3. Dezember 2026 darüber entscheiden.",
    "lebenslage": [
     "Gesundheit & Pflege",
     "Arbeit & Beruf"
    ],
-   "bezirk": [],
-   "ort": [],
-   "anlass": [
-    "Gebühren & Preise"
+   "bezirk": [
+    "stadtweit"
    ],
-   "entwurf": true,
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
    "titel_anker": "Verlängerung der Arbeitsmarktzulage für tariflich beschäftigte Ärztinnen und Ärzte (Humanmedizin) im Gesundheitsamt sowie Verlängerung des beamtenrechtlichen Zuschlags nach Art. 60b BayBesG"
   },
   "stadt:13555#Ö 10": {
@@ -77043,15 +77045,21 @@
    "titel_anker": "Änderung der Benutzungs- und Gebührensatzung der Stadtbücherei Ingolstadt — Änderung der Benutzungs- und Gebührensatzung der Schulmedienzentrale"
   },
   "stadt:13555#Ö 15": {
-   "klartext_titel": "Bericht Projektgenehmigungen",
-   "klartext": "",
-   "lebenslage": [],
-   "bezirk": [],
+   "klartext_titel": "Bericht über Förderprojekte im Referat für Kultur und Bildung",
+   "klartext": "Über Beteiligungen der Stadt an Förderprogrammen bis 2 Millionen Euro entscheidet nicht der Stadtrat, sondern der Oberbürgermeister; er hat diese Befugnis für seinen Bereich an den Referenten für Kultur und Bildung übertragen. Projektgenehmigungen zwischen 250.000 und 2 Millionen Euro müssen dem Finanzausschuss danach bekanntgegeben werden. Die Vorlage des Schulverwaltungsamts gibt diese internen Genehmigungen im Referat IV bekannt; welche Projekte es sind, steht in der Anlage. Der Finanzausschuss hat am 3. Dezember 2026 davon Kenntnis genommen, eine Entscheidung war nicht vorgesehen.",
+   "klartext_titel_leicht": "Bericht über Förder-Projekte für Schulen und Kultur",
+   "klartext_leicht": "Manchmal bekommt die Stadt Geld aus Förder-Programmen. Dafür muss sie oft selbst auch Geld bezahlen. Bei Beträgen bis 2 Millionen Euro entscheidet der Referent für Kultur und Bildung. Ein Referent leitet einen großen Bereich der Stadt. Er muss dem Finanz-Ausschuss aber davon berichten. Das hat er am 3. Dezember 2026 gemacht. Die Projekte stehen in einer Anlage.",
+   "lebenslage": [
+    "Eltern & Kinder"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
    "ort": [],
    "anlass": [
-    "Konzept & Planung"
+    "Schulbau"
    ],
-   "entwurf": true,
+   "entwurf": false,
    "titel_anker": "Bericht Projektgenehmigungen"
   },
   "stadt:13555#Ö 16": {
@@ -77387,8 +77395,10 @@
    "titel_anker": "Bekanntgaben und Sonstiges"
   },
   "bezirk_obb:5019#Ö 2": {
-   "klartext_titel": "Vertretung des Lebenshilfe Landesverbands Bayern e. V. als Sachverständiger im Sozial- und …",
-   "klartext": "",
+   "klartext_titel": "Lebenshilfe benennt neuen Sachverständigen für den Sozialausschuss des Bezirks",
+   "klartext": "Im Sozial- und Gesundheitsausschuss des Bezirks Oberbayern sitzen Sachverständige von Wohlfahrts- und Fachverbänden. Der Lebenshilfe Landesverband Bayern hat um eine neue Vertretungsregelung gebeten, weil Johannes Reicheneder, Geschäftsführer der Lebenshilfe Freising, im April 2026 zum ehrenamtlichen Sprecher der oberbayerischen Lebenshilfen gewählt wurde. Er soll die bisherige Sprecherin als Sachverständiger im Ausschuss ablösen. Als Stellvertretung bleibt Sibylle Fuhlbrügge, neu dazu kommt Tobias Häcker. Entscheiden sollte der Ausschuss am 26. November 2026.",
+   "klartext_titel_leicht": "Neuer Fach-Mann von der Lebens-Hilfe im Sozial-Ausschuss",
+   "klartext_leicht": "Der Bezirk Ober-Bayern hat einen Ausschuss für Soziales und Gesundheit. Dort reden auch Fach-Leute von Verbänden mit. Die Lebens-Hilfe ist ein Verband für Menschen mit Behinderung. Die Lebens-Hilfe schickt jetzt einen neuen Fach-Mann. Er heißt Johannes Reicheneder. Der Ausschuss wollte am 26. November 2026 darüber entscheiden.",
    "lebenslage": [
     "Gesundheit & Pflege"
    ],
@@ -77397,21 +77407,24 @@
    ],
    "ort": [],
    "anlass": [],
-   "entwurf": true,
+   "entwurf": false,
    "titel_anker": "Vertretung des Lebenshilfe Landesverbands Bayern e. V. als Sachverständiger im Sozial- und Gesundheitsausschuss des Bezirk Oberbayern"
   },
   "bezirk_obb:5019#Ö 3": {
-   "klartext_titel": "Vertretung des Caritasverbands der Erzdiözese München und Freising e.V.",
-   "klartext": "",
+   "klartext_titel": "Caritas benennt neuen Sachverständigen für den Sozialausschuss des Bezirks",
+   "klartext": "Der Caritasverband der Erzdiözese München und Freising ist mit einer oder einem Sachverständigen im Sozial- und Gesundheitsausschuss des Bezirks Oberbayern vertreten. Die bisherige Vertreterin ist aus dem aktiven Dienst beim Caritasverband ausgeschieden, wie der Verband am 20. Oktober 2026 mitteilte. Künftig soll Maximilian Mayer die Caritas im Ausschuss vertreten. Entscheiden sollte der Ausschuss am 26. November 2026.",
+   "klartext_titel_leicht": "Neuer Fach-Mann von der Caritas im Sozial-Ausschuss",
+   "klartext_leicht": "Der Bezirk Ober-Bayern hat einen Ausschuss für Soziales und Gesundheit. Dort reden auch Fach-Leute von Verbänden mit. Die Caritas ist ein Verband der katholischen Kirche. Sie hilft Menschen in Not. Die Frau von der Caritas arbeitet dort nicht mehr. Jetzt kommt Maximilian Mayer. Der Ausschuss wollte am 26. November 2026 darüber entscheiden.",
    "lebenslage": [
-    "Gesundheit & Pflege"
+    "Gesundheit & Pflege",
+    "Geld & Soziales"
    ],
    "bezirk": [
     "Bezirk Oberbayern"
    ],
    "ort": [],
    "anlass": [],
-   "entwurf": true,
+   "entwurf": false,
    "titel_anker": "Vertretung des Caritasverbands der Erzdiözese München und Freising e.V."
   },
   "bezirk_obb:5019#Ö 4": {
@@ -77527,17 +77540,22 @@
    "titel_anker": "Investitionskostenzuschuss zur Errichtung von stationären Hospizplätzen"
   },
   "bezirk_obb:5019#Ö 10": {
-   "klartext_titel": "Antrag der Ausschussgemeinschaft ÖDP/BP/dieBasis vom 07.05.2026: Schaffung einer Modellregion für …",
-   "klartext": "",
+   "klartext_titel": "Modellregion mit Sozialraumbudget für die Eingliederungshilfe: Verwaltung empfiehlt Ablehnung",
+   "klartext": "Die Ausschussgemeinschaft ÖDP/BP/dieBasis beantragt am 7. Mai 2026, in einer Modellregion des Bezirks Oberbayern eine sozialraumorientierte Eingliederungshilfe für Menschen mit Behinderung einzuführen, nach dem Vorbild des Kreises Nordfriesland. Dabei würde Geld nicht nur pro Person bewilligt, sondern gebündelt für einen Sozialraum bereitgestellt. Die Sozialverwaltung hält Sozialraumorientierung fachlich für wichtig und sieht sie in vielen Leistungen schon umgesetzt, hat aber rechtliche und strukturelle Bedenken gegen ein Sozialraumbudget. Individuelle Rechtsansprüche blieben bestehen, Einsparungen seien nicht verlässlich absehbar, und kleinere Träger könnten benachteiligt werden. Allein für eine mehrjährige Pilotphase schätzt sie rund 1,3 Millionen Euro Projektkosten. Der Beschlussvorschlag lautet, den Antrag abzulehnen; entscheiden sollte der Sozial- und Gesundheitsausschuss am 26. November 2026.",
+   "klartext_titel_leicht": "Antrag für neue Hilfe-Form: Verwaltung ist dagegen",
+   "klartext_leicht": "Der Bezirk Ober-Bayern hilft Menschen mit Behinderung. Das nennt man Eingliederungs-Hilfe. Bisher bekommt jeder Mensch einzeln Hilfe. Eine Gruppe im Bezirks-Tag will etwas Neues testen. Das Geld soll für ein ganzes Gebiet gelten. So machen es andere Orte schon. Die Verwaltung ist dagegen. Sie sagt: Der Test kostet ungefähr 1,3 Millionen Euro. Der Ausschuss wollte am 26. November 2026 darüber entscheiden.",
    "lebenslage": [
-    "Gesundheit & Pflege"
+    "Gesundheit & Pflege",
+    "Geld & Soziales"
    ],
    "bezirk": [
     "Bezirk Oberbayern"
    ],
    "ort": [],
-   "anlass": [],
-   "entwurf": true,
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": false,
    "titel_anker": "Antrag der Ausschussgemeinschaft ÖDP/BP/dieBasis vom 07.05.2026: Schaffung einer Modellregion für sozialraumorientierte Eingliederungshilfe"
   },
   "bezirk_obb:5019#Ö 11": {
@@ -77591,6 +77609,1603 @@
    "anlass": [],
    "entwurf": true,
    "titel_anker": "Bekanntgaben und Sonstiges"
+  },
+  "stadt:13557#Ö 1": {
+   "klartext_titel": "Finanzreferent Franz Fleckinger hört Ende Juli 2027 vorzeitig auf",
+   "klartext": "Franz Fleckinger leitet seit August 2017 das Referat für Finanzen und Liegenschaften; seine zweite Amtszeit als berufsmäßiger Stadtrat liefe bis 31. Juli 2029. Mit Schreiben vom 7. September 2026 hat er aus persönlichen Gründen beantragt, sie auf den 31. Juli 2027 zu verkürzen. Nach dann zehn Jahren im Amt erfüllt er die Voraussetzung für den Ruhestand und tritt am 1. August 2027 in den Ruhestand. Die Vorlage des Oberbürgermeisters schlägt vor, der Verkürzung zuzustimmen. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Der Chef für die Finanzen hört früher auf",
+   "klartext_leicht": "Franz Fleckinger ist bei der Stadt der Chef für Geld und Grundstücke. Er macht diese Arbeit seit dem Jahr 2017. Eigentlich darf er bis zum 31. Juli 2029 bleiben. Er möchte aber früher aufhören. Er nennt persönliche Gründe. Er möchte am 31. Juli 2027 aufhören. Danach geht er in Rente. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Arbeit & Beruf"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Verkürzung der Amtszeit des berufsmäßigen Stadtrates Franz Fleckinger"
+  },
+  "stadt:13557#Ö 2": {
+   "klartext_titel": "Nachfolge im Finanzreferat: Stelle soll nicht ausgeschrieben werden",
+   "klartext": "Weil Franz Fleckinger Ende Juli 2027 ausscheidet, wird die Leitung des Referats für Finanzen und Liegenschaften ab 1. August 2027 frei. Der Oberbürgermeister schlägt die bisherige Leiterin der Kämmerei, Stefanie Wendl, als Nachfolgerin vor; sie vertritt Fleckinger seit August 2022 im Bereich Finanzen. Eine öffentliche Ausschreibung soll es nicht geben. Das Gesetz erlaubt den Verzicht, wenn eine interne Bewerberin so qualifiziert ist, dass keine aussichtsreichere Bewerbung zu erwarten ist. Der Ältestenrat hat sich am 23. Oktober 2026 ebenfalls gegen eine Ausschreibung ausgesprochen. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Neue Chefin für die Finanzen ohne Ausschreibung",
+   "klartext_leicht": "Der Chef für Geld und Grundstücke hört im Juli 2027 auf. Dann braucht die Stadt eine neue Leitung. Der Ober-Bürgermeister schlägt Stefanie Wendl vor. Sie arbeitet schon lange bei der Stadt. Sie leitet die Kämmerei. Die Kämmerei ist das Amt für das Geld der Stadt. Andere Menschen sollen sich nicht bewerben können. Das nennt man: keine Ausschreibung. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Arbeit & Beruf"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Verzicht auf eine öffentliche Ausschreibung der Stelle der Leitung des Referates II – Finanzen und Liegenschaften"
+  },
+  "stadt:13557#Ö 3": {
+   "klartext_titel": "Stefanie Wendl soll ab August 2027 das Finanzreferat leiten",
+   "klartext": "Der Stadtrat soll Stefanie Wendl, bisher Leiterin der Kämmerei, zur berufsmäßigen Stadträtin für das Referat Finanzen und Liegenschaften wählen. Die Amtszeit soll vom 1. August 2027 bis 31. Juli 2033 dauern, also sechs Jahre. Vorgesehen sind Besoldungsgruppe B 3 und eine Dienstaufwandsentschädigung von 1.100 Euro im Monat. Die Stadt rechnet mit Personalkosten von rund 83.300 Euro im Jahr 2027 und rund 200.000 Euro pro Jahr ab 2028. Für die Wahl wird ein Wahlausschuss gebildet. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Stefanie Wendl soll Chefin für die Finanzen werden",
+   "klartext_leicht": "Der Stadt-Rat soll Stefanie Wendl wählen. Sie soll Chefin für Geld und Grundstücke werden. Sie fängt am 1. August 2027 an. Sie bleibt 6 Jahre im Amt. Das ist bis zum 31. Juli 2033. Sie bekommt jeden Monat zusätzlich 1.100 Euro für Ausgaben im Amt. Die Stelle kostet die Stadt ungefähr 200.000 Euro im Jahr. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Arbeit & Beruf"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Besetzung der Stelle der Leitung des Referates II – Finanzen und Liegenschaften"
+  },
+  "stadt:13557#Ö 5.1": {
+   "klartext_titel": "Weiter sparen ab 2027: feste Obergrenzen für Personal, Zuschüsse und Sachkosten",
+   "klartext": "Die Regierung von Oberbayern hat am 17. November 2026 auf den Sparplan der Stadt reagiert: Sie erkennt die bisherigen Einsparungen an, will neue Kredite aber nur genehmigen, wenn die Stadt zeigt, wie und bis wann sie wieder dauerhaft leistungsfähig wird. Die Verwaltung schlägt deshalb Zielgrößen für 2027 vor: Personalkosten 223 statt 233 Millionen Euro, Zuschüsse und Zuweisungen 110 statt 122 Millionen Euro, Sach- und Betriebsausgaben 105 statt 115 Millionen Euro. Sparen sollen Kernverwaltung und städtische Unternehmen; die Vertreter der Stadt in deren Aufsichtsräten sollen auf Einsparungen verpflichtet werden. Die Verwaltung prüft, externe Berater einzubinden. Ein ausgeglichener Haushalt bleibt Ziel, ist laut Vorlage aber absehbar noch nicht erreichbar. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Stadt soll 2027 noch mehr Geld sparen",
+   "klartext_leicht": "Die Stadt hat zu wenig Geld. Sie hat schon einen Spar-Plan. Die Regierung von Ober-Bayern prüft diesen Plan. Die Regierung will wissen: Wann hat die Stadt wieder genug Geld? Erst dann erlaubt sie neue Kredite. Ein Kredit ist geliehenes Geld. Die Stadt soll 2027 deshalb weniger ausgeben. Für Personal sollen es 223 Millionen Euro sein. Das sind 10 Millionen Euro weniger als geplant. Auch bei Zuschüssen will die Stadt ungefähr 10 Millionen Euro sparen. Bei Sach-Kosten sind es auch ungefähr 10 Millionen Euro. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Geld & Soziales"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Grundsatzbeschluss zur weiteren Haushaltskonsolidierung ab 2027"
+  },
+  "stadt:13557#Ö 5.2": {
+   "klartext_titel": "Investitionen bis 2030 und 54 Millionen Euro neue Kredite für 2027",
+   "klartext": "Die Verwaltung legt das Investitionsprogramm für den Haushalt 2027 und die Jahre bis 2030 vor. Es entstand in vier Planungsrunden: Zuerst nur bereits eingegangene Verpflichtungen, dann zusätzliche unabweisbare Projekte, dann pauschal 10 Prozent weniger, zuletzt deutliche Kürzungen, nachdem die Regierung von Oberbayern signalisiert hatte, weitere Kreditpakete nur noch ausnahmsweise zu genehmigen. Die Stadt soll für 2027 bei der Regierung Kreditermächtigungen von 54 Millionen Euro beantragen. Alle Projekte sollen trotz bestehender Genehmigungen noch einmal auf Einsparungen geprüft und auf das absolut Notwendige begrenzt werden; Geld für neue Projekte bekommt einen Sperrvermerk. Nicht genutzte Kreditermächtigungen aus 2026 verfallen zum Jahresende. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Stadt plant ihre Bau-Projekte bis 2030",
+   "klartext_leicht": "Die Stadt baut Schulen, Straßen und andere Dinge. Dafür braucht sie viel Geld. Die Stadt hat jetzt einen Plan bis zum Jahr 2030 gemacht. Sie hat den Plan 4 Mal gekürzt. Für das Jahr 2027 will die Stadt 54 Millionen Euro Kredit aufnehmen. Ein Kredit ist geliehenes Geld. Die Regierung von Ober-Bayern muss das erlauben. Alle Projekte sollen noch einmal geprüft werden. Die Stadt will nur das bauen, was wirklich nötig ist. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Geld & Soziales"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Investitionsprogramm zum Haushalt 2027 mit Finanzplanungszeitraum 2026 - 2030; Umschichtung vorhandener Kreditermächtigungen 2026; Beantragung einer Kreditermächtigung für das Haushaltsjahr 2027 im Rahmen der vorläufigen Haushaltsführung nach Art. 69Abs. 2 und 4 GO"
+  },
+  "stadt:13557#Ö 5.3": {
+   "klartext_titel": "Aufgabenkritik: Ämter sollen Standards senken und Angebote streichen",
+   "klartext": "Damit die Personalkosten 2027 höchstens 223 Millionen Euro betragen, soll die Verwaltung die Aufgabenkritik deutlich verschärfen. Alle Ämter sollen in Pflicht- und freiwilligen Aufgaben ihre Standards auf ein Mindestmaß senken; auch der vollständige Wegfall von Angeboten ist zu prüfen. Frei werdende Stellen durch Ruhestand, Kündigung oder auslaufende Verträge sollen möglichst nicht nachbesetzt werden; die Ämter sollen dazu im ersten Quartal 2027 Vorschläge machen. Ein Team aus Organisationsentwicklung und Kämmerei unterstützt sie. Der Prozess soll bis Ende 2028 laufen; zum Stellenplan 2026 wurden bereits 59 Vollzeitstellen eingezogen, für 2027 sind 33,5 weitere vorgeschlagen. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Stadt-Verwaltung soll weniger machen und Personal sparen",
+   "klartext_leicht": "Die Stadt muss Geld sparen. Am meisten kostet das Personal. Die Ämter sollen deshalb prüfen: Was können wir weglassen? Manche Angebote der Stadt könnten ganz wegfallen. Andere Angebote werden vielleicht schlechter. Wenn jemand in Rente geht, soll die Stelle oft leer bleiben. Die Ämter sollen bis März 2027 Vorschläge machen. Die Prüfung dauert bis Ende 2028. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Arbeit & Beruf",
+    "Geld & Soziales"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Weiteres Vorgehen bei der Aufgabenkritik"
+  },
+  "stadt:13557#Ö 8": {
+   "klartext_titel": "Jahresrechnung 2025 der Stadt geprüft: Feststellung und Entlastung",
+   "klartext": "Das Rechnungsprüfungsamt hat die Jahresrechnung 2025 der Stadt vorgeprüft und das Ergebnis im Bericht Nr. 30/2026 vom 20. Oktober 2026 zusammengefasst. Der Rechnungsprüfungsausschuss hat diesen Bericht am 13. November 2026 als Prüfungsergebnis übernommen. Der Stadtrat soll die Jahresrechnung nun feststellen und in getrennter Abstimmung die Entlastung für das Haushaltsjahr 2025 beschließen. Das ist eine gesetzliche Pflichtaufgabe nach der Gemeindeordnung. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Stadt hat ihre Rechnung für 2025 prüfen lassen",
+   "klartext_leicht": "Die Stadt muss jedes Jahr zeigen: So haben wir das Geld ausgegeben. Das nennt man Jahres-Rechnung. Ein Amt der Stadt hat die Rechnung für 2025 geprüft. Ein Ausschuss vom Stadt-Rat hat das Ergebnis übernommen. Jetzt soll der Stadt-Rat die Rechnung bestätigen. Er soll auch sagen: Die Verwaltung hat ordentlich gearbeitet. Das ist Pflicht nach dem Gesetz. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Geld & Soziales"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Örtliche Rechnungsprüfung der Jahresrechnung 2025 der Stadt Ingolstadt"
+  },
+  "stadt:13557#Ö 9": {
+   "klartext_titel": "Kongresszentrum: Jahresabschluss 2025 der Bauherren-Gesellschaft",
+   "klartext": "Die Hotel-Kongress Ingolstadt GbR wurde 2015 von der städtischen IFG und der KHI Immobilien gegründet, um auf dem ehemaligen Gießereigelände Hotel und Kongresszentrum zu bauen; beide sind seit Juni 2023 geöffnet und werden von der Maritim-Gruppe betrieben. Die Gesellschaft besteht bis zum Ende der Gewährleistung weiter. 2025 hatte sie einen Fehlbetrag von rund 16.150 Euro, auf die IFG entfallen rund 7.270 Euro. Für noch strittige Forderungen von Baufirmen sind 854.000 Euro zurückgestellt, davon 425.000 Euro bei der IFG. Der Stadtrat soll dem Jahresabschluss, der Entlastung der Geschäftsführung und der Wahl des Abschlussprüfers für 2026 zustimmen; der Verwaltungsrat der IFG hat dem am 30. November 2026 unter Vorbehalt zugestimmt. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Abschluss für das Kongress-Zentrum für 2025",
+   "klartext_leicht": "Am alten Gießerei-Gelände gibt es ein Hotel und ein Kongress-Zentrum. Ein Kongress-Zentrum ist ein Haus für große Tagungen. Die Stadt hat dafür eine Firma mit gegründet. Diese Firma hat das Haus gebaut. Die Firma hat 2025 ungefähr 16.000 Euro Verlust gemacht. Mit manchen Bau-Firmen gibt es noch Streit um Geld. Dafür legt die Firma ungefähr 850.000 Euro zur Seite. Der Stadt-Rat soll den Abschluss für 2025 bestätigen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Gewerbe & Gastro"
+   ],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "IFG Ingolstadt AöR: — Ausübung der Gesellschafterrechte bei der Hotel-Kongress Ingolstadt GbR mit beschränkter Haftung zum Jahresabschluss 2025"
+  },
+  "stadt:13557#Ö 10": {
+   "klartext_titel": "Existenzgründerzentrum aufgelöst: Schlussbilanz und Restvermögen an die IFG",
+   "klartext": "Die Existenzgründerzentrum Ingolstadt GmbH wurde zum 30. Juni 2025 aufgelöst; ihr Geschäft ging auf die Vermietung der städtischen IFG über, das China-Zentrum in deren Grundstücks- und Gewerbeflächenbereich. Im Liquidationsjahr bis 30. Juni 2026 entstand ein Verlust von rund 28.800 Euro, vor allem für Buchhaltung, Prüfung und Steuererklärungen; er wird mit dem Gewinnvortrag verrechnet. Nach Ablauf des Sperrjahres soll das verbleibende Vermögen von rund 262.500 Euro an die IFG als Alleingesellschafterin gehen. Der Stadtrat soll den Jahresabschluss, die Liquidationsschlussbilanz zum 19. November 2026 und die Entlastung der Liquidatoren genehmigen. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Das Gründer-Zentrum der Stadt ist jetzt ganz aufgelöst",
+   "klartext_leicht": "Die Stadt hatte eine Firma für Menschen, die eine Firma gründen. Das war das Existenz-Gründer-Zentrum. Diese Firma gibt es seit Juli 2025 nicht mehr. Ihre Arbeit macht jetzt eine andere Firma der Stadt. Das ist die IFG. Jetzt ist die Abwicklung fertig. Es bleiben ungefähr 262.000 Euro übrig. Dieses Geld bekommt die IFG. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Gewerbe & Gastro"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "IFG Ingolstadt AöR; — Ausübung der Gesellschafterrechte bei der Existenzgründerzentrum Ingolstadt GmbH i. L. — Jahresabschluss zum 30.06.2026 und Liquidationsschlussbilanz zum 19.11.2026"
+  },
+  "stadt:13557#Ö 11": {
+   "klartext_titel": "IFG-Wirtschaftsplan 2027: Grundstücksverkäufe und jährlich teurere Parkhäuser",
+   "klartext": "Die IFG, das Kommunalunternehmen der Stadt für Wirtschaftsförderung, Gewerbeflächen, Vermietung und Parkhäuser, legt ihren Wirtschaftsplan 2027 vor. Für 2026 erwartet sie einen Fehlbetrag von 7,7 Millionen Euro, 7 Millionen mehr als geplant, vor allem weil ein Grundstücksgeschäft im Güterverkehrszentrum GVZ II Süd später kommt. Für 2027 plant sie einen Überschuss von 0,6 Millionen Euro, sofern alle Grundstücksverkäufe in GVZ II Süd und Weiherfeld Süd gelingen. Die Parkgebühren in den IFG-Parkeinrichtungen sollen jedes Jahr zum 1. September um etwa 3 Prozent steigen. Die Kredite sollen 2027 um rund 19,2 auf 212,9 Millionen Euro wachsen, vorbehaltlich der Genehmigung durch die Regierung von Oberbayern. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Parken in Park-Häusern der Stadt wird jedes Jahr teurer",
+   "klartext_leicht": "Die IFG ist eine Firma der Stadt. Sie verkauft Grundstücke für Firmen. Sie betreibt auch Park-Häuser. Die IFG hat jetzt ihren Plan für 2027 gemacht. Für 2026 erwartet sie ungefähr 7,7 Millionen Euro Verlust. 2027 will sie wieder etwas Gewinn machen. Dafür muss sie Grundstücke verkaufen. Das Parken soll jedes Jahr am 1. September teurer werden. Es wird dann ungefähr 3 Prozent teurer. Das heißt: Bei 1 Euro sind es 3 Cent mehr. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Unterwegs",
+    "Gewerbe & Gastro"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise"
+   ],
+   "entwurf": false,
+   "titel_anker": "IFG Ingolstadt AöR; — Wirtschaftsplan 2027 einschließlich Mittelfristplanung 2028 bis 2030"
+  },
+  "stadt:13557#Ö 12": {
+   "klartext_titel": "Klinikum: Sanierung für 1,2 Milliarden Euro und 26 Millionen Euro Betriebszuschuss 2027",
+   "klartext": "Die Generalsanierung des Klinikums mit Teilneubauten ist jetzt auf 1.231 Millionen Euro veranschlagt. Davon muss die Stadt die nicht geförderten Kosten von 327 Millionen Euro tragen; gezahlt hat sie bisher 57 Millionen, geplant sind 15 Millionen Euro 2027, 15 Millionen 2028, je 10 Millionen 2029 und 2030 und 215 Millionen ab 2031. Die Klinikum Ingolstadt GmbH erwartet für 2026 einen Verlust von 16,5 Millionen und für 2027 von 29,7 Millionen Euro. Davon soll das Klinikum 3,2 Millionen Euro selbst einsparen oder aus Rücklagen decken; die Stadt soll 2027 eine Betriebsumlage von 26 Millionen Euro zahlen. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Stadt zahlt viel Geld für das Klinikum",
+   "klartext_leicht": "Das Klinikum ist das große Kranken-Haus in Ingolstadt. Es wird saniert und teilweise neu gebaut. Das kostet ungefähr 1,2 Milliarden Euro. Ein Teil davon kommt vom Staat. Die Stadt muss 327 Millionen Euro selbst bezahlen. Das Klinikum macht auch Verluste im Betrieb. Für 2027 sind es ungefähr 30 Millionen Euro. Die Stadt soll 2027 dafür 26 Millionen Euro zahlen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Gesundheit & Pflege"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Krankenhauszweckverband Ingolstadt; — Betriebs- und Investumlagen für Klinikum"
+  },
+  "stadt:13557#Ö 13": {
+   "klartext_titel": "Kommunalbetriebe: 12,2 Millionen Euro Verlustausgleich aus dem Stadthaushalt, Bäder mit 11,2 Millionen Defizit",
+   "klartext": "Die Ingolstädter Kommunalbetriebe (INKB) legen ihren Jahresabschluss für Oktober 2025 bis September 2026 vor. Der Bilanzverlust beträgt knapp 17 Millionen Euro; davon gleicht die Stadt rund 12,2 Millionen Euro aus ihrem Haushalt aus, 11,1 Millionen sind als Abschläge schon gezahlt. Die Tochter Stadtwerke Ingolstadt Freizeitanlagen, die Bäder und Saturn-Arena betreibt, hat einen Jahresverlust von rund 11,2 Millionen Euro, davon knapp 9 Millionen für die Bäder. Für Straßenentwässerung, Winterdienst, Stadtreinigung und weitere übertragene Aufgaben erstattet die Stadt insgesamt rund 6,3 Millionen Euro, rund 0,7 Millionen mehr als geplant. Nicht ausgegebene Investitionsmittel von 11,3 Millionen Euro werden ins nächste Wirtschaftsjahr übertragen. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Kommunal-Betriebe und die Bäder machen Verlust",
+   "klartext_leicht": "Die Kommunal-Betriebe sind eine Firma der Stadt. Sie kümmern sich zum Beispiel um Wasser, Müll und Winter-Dienst. Zu ihnen gehören auch die Schwimm-Bäder. Die Firma hat ungefähr 17 Millionen Euro Verlust gemacht. Die Stadt bezahlt davon ungefähr 12 Millionen Euro. Die Schwimm-Bäder allein haben ungefähr 9 Millionen Euro Verlust gemacht. Die Stadt bezahlt der Firma auch Geld für Straßen-Reinigung und Winter-Dienst. Das sind ungefähr 6 Millionen Euro. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Ingolstädter Kommunalbetriebe AöR (INKB): — - Jahresabschluss und Lagebericht 2025/26; — - Ausübung der Gesellschafterrechte bei den Tochtergesellschaften zur Feststellung der Jahresabschlüsse 2025/26; — - Kostenersatz nicht gebührenfinanzierter Teilder Innenstadtreinigung, 10%iger Anteil der Kosten der gebührenpflichtigen Straßenreinigung, Straßenentwässerung, Winterdienst — - Bekanntgabe einer Mittelumsetzung für Mehrausgaben bzw. zusätzliche Ausgaben in der haushaltslosen Zeit für das Haushaltsjahr 2026"
+  },
+  "stadt:13557#Ö 14": {
+   "klartext_titel": "Winterdienst, Stadtreinigung, Straßenentwässerung: was die Stadt den Kommunalbetrieben 2027 zahlt",
+   "klartext": "Die Ingolstädter Kommunalbetriebe (INKB) erledigen für die Stadt Aufgaben, die nicht über Gebühren bezahlt werden. Für 2027 sind dafür aus dem städtischen Verwaltungshaushalt vorgesehen: rund 1,71 Millionen Euro für den Winterdienst, 1,70 Millionen für die Stadtreinigung, 1,65 Millionen für den Betrieb der Straßenentwässerung, 0,5 Millionen für Entwässerung und Sinkkästen, 228.000 Euro als 10-Prozent-Anteil der Stadt an der gebührenfinanzierten Straßenreinigung sowie kleinere Beträge für Abfallwirtschaft und Wasser. Für Investitionen in die Straßenentwässerung stellt die Stadt 2,56 Millionen Euro bereit, vorbehaltlich der Kreditgenehmigung durch die Regierung von Oberbayern. Für die Folgelasten der früheren Deponie Fort Hartmann zahlt das Umweltamt 30.000 Euro. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "So viel zahlt die Stadt 2027 für Winter-Dienst und Reinigung",
+   "klartext_leicht": "Die Kommunal-Betriebe sind eine Firma der Stadt. Sie räumen im Winter die Straßen. Sie machen die Stadt sauber. Sie sorgen dafür, dass Regen-Wasser von der Straße abfließt. Dafür zahlt die Stadt 2027 Geld. Für den Winter-Dienst sind es ungefähr 1,7 Millionen Euro. Für die Reinigung sind es auch ungefähr 1,7 Millionen Euro. Für das Regen-Wasser auf Straßen sind es ungefähr 1,6 Millionen Euro. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": false,
+   "titel_anker": "Kostenersatz für die nicht gebührenfinanzierte Aufgabenübertragung der Stadt Ingolstadt an die Ingolstädter Kommunalbetriebe AöR für das Jahr 2027"
+  },
+  "stadt:13557#Ö 15": {
+   "klartext_titel": "Kammerphilharmonie: Jahresabschluss 2025 mit mehr Abonnenten",
+   "klartext": "Die Kammerphilharmonie Ingolstadt GmbH legt ihren Jahresabschluss 2025 vor; er kam verspätet, weil Versorgungsansprüche der Musiker erst im Oktober 2026 geklärt waren. Die Stadt zahlte für die Konzerte in Ingolstadt einen Ausgleich von rund 1,29 Millionen Euro; den Aufwendungen von 2,73 Millionen standen Erträge von 1,44 Millionen Euro gegenüber. Es bleibt ein kleiner Fehlbetrag von rund 4.100 Euro, der mit dem Gewinnvortrag verrechnet wird. Die Zahl der Abonnenten stieg von 550 auf 614, die Kinder- und Jugendkonzerte hatten rund 7.600 Besucher. Das Rechnungsprüfungsamt hat den Abschluss geprüft, der Rechnungsprüfungsausschuss hatte keine Einwände. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Das Orchester der Stadt hat mehr Abo-Gäste",
+   "klartext_leicht": "Die Kammer-Philharmonie ist ein Orchester in Ingolstadt. Es gehört zur Stadt. Die Stadt gibt jedes Jahr Geld für die Konzerte. 2025 waren es ungefähr 1,3 Millionen Euro. 2025 hatte das Orchester 614 Abo-Gäste. Das sind mehr als vorher. Bei Konzerten für Kinder waren ungefähr 7.600 Gäste. Der Stadt-Rat soll den Abschluss für 2025 bestätigen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Kultur & Bildung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Kammerphilharmonie Ingolstadt GmbH; — Ausübung der Gesellschafterrechte zum Jahresabschluss 2025"
+  },
+  "stadt:13557#Ö 18": {
+   "klartext_titel": "Stellenplan 2027: 92,5 Stellen weniger in der Stadtverwaltung",
+   "klartext": "Der Stellenplan 2026 umfasste 2.427,5 Vollzeitstellen. Für 2027 sieht der Stellenplan 92,5 Vollzeitstellen weniger vor; neue Planstellen wurden 2026 nicht beschlossen. Gestrichen werden unter anderem 24 Stellen aus der Aufgabenkritik, etwa in Stadtbücherei, Gartenamt, Kulturamt, Zentrum Stadtgeschichte, Gesundheitsamt und bei der Stabsstelle Klima, dazu 4,5 Stellen des aufgelösten Wirtschaftsreferats und 5 Vorratsstellen. Weil der Haushalt 2026 nicht genehmigt ist, gilt rechtlich weiter der Stellenplan 2025; die Verwaltung will sich trotzdem schon nach dem kleineren Plan 2027 richten. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Stadt-Verwaltung hat 2027 weniger Stellen",
+   "klartext_leicht": "Die Stadt-Verwaltung hat viele Mitarbeiter. 2026 waren es ungefähr 2.400 volle Stellen. 2027 sollen es ungefähr 92 Stellen weniger sein. Die Stadt muss Geld sparen. Stellen fallen zum Beispiel in der Stadt-Bücherei weg. Auch im Garten-Amt und im Kultur-Amt fallen Stellen weg. Neue Stellen gibt es 2026 nicht. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Arbeit & Beruf"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Stellenplan 2027 für die Stadtverwaltung"
+  },
+  "stadt:13557#Ö 19": {
+   "klartext_titel": "Keine persönlichen Dienstwagen mehr für Bürgermeister und Referenten",
+   "klartext": "Seit einem Stadtratsbeschluss von 2009 dürfen kommunale Wahlbeamte ihre Dienstwagen auch privat nutzen, für Urlaubsreisen gegen Erstattung der vollen Kosten. Der Bayerische Kommunale Prüfungsverband hat festgestellt, dass die private Nutzung grundsätzlich nur dem Oberbürgermeister als Behördenleiter zusteht; für alle anderen ist sie eine freiwillige Leistung der Stadt. Der Ältestenrat hat sich am 23. Oktober 2026 dafür ausgesprochen, diese Praxis sofort zu beenden. Weitere Bürgermeister und berufsmäßige Stadträte sollen keinen persönlich zugeordneten Dienstwagen mehr haben und für Dienstfahrten den städtischen Fahrzeugpool nutzen. Für den Oberbürgermeister bleibt die bisherige Regelung. Der Finanzausschuss hat am 3. Dezember vorberaten. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Bürgermeister sollen keinen eigenen Dienst-Wagen mehr haben",
+   "klartext_leicht": "Bürgermeister und Referenten arbeiten an der Spitze der Stadt. Ein Referent leitet einen großen Bereich der Stadt. Sie haben bisher einen eigenen Dienst-Wagen. Sie dürfen damit auch privat fahren. Ein Prüf-Amt sagt: Das muss nicht sein. Nur der Ober-Bürgermeister soll das dürfen. Die anderen sollen Autos aus einem gemeinsamen Pool nehmen. Das spart der Stadt Geld. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": false,
+   "titel_anker": "Persönlich zugeordnete Dienstfahrzeuge für kommunale Wahlbeamte"
+  },
+  "stadt:13557#Ö 26": {
+   "klartext_titel": "Kita-Satzung wird für die Gemeinnützigkeit angepasst",
+   "klartext": "Die Kämmerei will beim Finanzamt beantragen, dass die städtischen Kindertageseinrichtungen als gemeinnützig anerkannt werden. In einer Abstimmung mit dem Finanzamt Ingolstadt hat sich gezeigt, dass die Kita-Satzung dafür geändert werden muss. Betroffen ist § 1 Absatz 4 der Satzung; den genauen Wortlaut enthält die Anlage zur Vorlage. Zu Gebühren oder Betreuungszeiten macht die Vorlage keine Angaben. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Kleine Änderung an der Regel für Kitas der Stadt",
+   "klartext_leicht": "Die Stadt hat eigene Kitas. Für die Kitas gibt es eine Satzung. Eine Satzung ist eine Regel von der Stadt. Die Stadt möchte, dass die Kitas als gemeinnützig gelten. Gemeinnützig heißt: Die Kitas arbeiten für alle Menschen und nicht für Gewinn. Dafür muss die Stadt einen Satz in der Satzung ändern. Das Finanz-Amt hat das so gesagt. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Eltern & Kinder"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Kinderbetreuung",
+    "Satzung & Regeln"
+   ],
+   "entwurf": false,
+   "titel_anker": "Änderung der Satzung für die Benutzung einer Kindertageseinrichtung der Stadt Ingolstadt (Kindertageseinrichtung-Satzung)"
+  },
+  "stadt:13557#Ö 28": {
+   "klartext_titel": "Musikschule: Satzungen wegen neuer Umsatzsteuer-Regeln angepasst",
+   "klartext": "Ab 1. Januar 2027 gelten für Kommunen neue Umsatzsteuer-Regeln (§ 2b Umsatzsteuergesetz). Die Umsätze öffentlicher Musikschulen bleiben laut Vorlage auch künftig umsatzsteuerfrei. Damit Benutzungs- und Gebührensatzung der Simon-Mayr-Sing- und Musikschule rechtssicher bleiben, wird die steuerliche Bewertung der Gebühren in die Satzungen aufgenommen. Außerdem werden zwei Formulierungen klargestellt: zur Familienermäßigung und zur Probezeit für neue Schülerinnen und Schüler. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Neue Regeln für die Musik-Schule wegen einer Steuer",
+   "klartext_leicht": "Die Simon-Mayr-Sing- und Musik-Schule gehört zur Stadt. Dort lernen Kinder und Erwachsene Musik. Ab dem 1. Januar 2027 gibt es neue Regeln für eine Steuer. Für die Musik-Schule muss man diese Steuer aber weiter nicht bezahlen. Die Stadt schreibt das jetzt in ihre Regeln. Sie macht auch 2 Sätze klarer. Es geht um weniger Geld für Familien. Und es geht um die Probe-Zeit für neue Schüler. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Eltern & Kinder",
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln",
+    "Kultur & Bildung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Änderung der Benutzungs- und Gebührensatzung der Simon-Mayr-Sing- und Musikschule — hinsichtlich der Einführung des § 2b UStG zum 01.01.2027"
+  },
+  "stadt:13557#Ö 37.1": {
+   "klartext_titel": "Grüne beantragen Rettung der Kunst- und Kultur-Bastei",
+   "klartext": "Die Stadtratsfraktion Bündnis 90/Die Grünen beantragt per Dringlichkeitsantrag vom 9. Dezember 2026, dass sich der Stadtrat für den Erhalt der Kunst- und Kultur-Bastei ausspricht. Laut Antrag reicht das Geld der Einrichtung nur noch bis Mai 2027; die städtische Förderung sei von 150.000 Euro im Jahr 2023 auf zuletzt 49.400 Euro gesunken, nachdem 2025 die Förderung aus der Jugendhilfe ganz gestrichen und der Kulturetat pauschal gekürzt wurde. Die Bastei ist seit 2017 anerkannter Träger der freien Jugendhilfe und macht außerschulische kulturelle Bildung. Die Verwaltung soll sofort mit der Einrichtungsleitung ein Finanzierungskonzept erarbeiten, das den Betrieb über das Frühjahr 2027 hinaus sichert, etwa anteilig aus Kultur- und Sozialetat. Behandelt werden sollte der Antrag im Stadtrat am 10. Dezember 2026.",
+   "klartext_titel_leicht": "Grüne wollen die Kunst- und Kultur-Bastei retten",
+   "klartext_leicht": "Die Kunst- und Kultur-Bastei ist ein Ort für Kunst. Dort machen vor allem junge Menschen Kunst und Kultur. Die Bastei hat nur noch bis Mai 2027 Geld. Die Stadt hat ihr Geld stark gekürzt. 2023 bekam die Bastei 150.000 Euro. Zuletzt waren es nur noch ungefähr 49.000 Euro. Die Grünen im Stadt-Rat wollen die Bastei erhalten. Die Stadt soll schnell einen Plan für das Geld machen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber sprechen.",
+   "lebenslage": [
+    "Jugend",
+    "Freizeit & Sport",
+    "Ehrenamt & Vereine"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Kultur & Bildung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Sicherung des Fortbestands der Kunst- und Kultur-Bastei als Einrichtung der kulturellen Bildung und freien Jugendhilfe — -Dringlichkeitsantrag der Stadtratsfraktion BÜNDNIS 90/DIE GRÜNEN vom 09.12.2026-"
+  },
+  "stadt:13557#Ö 40": {
+   "klartext_titel": "Neue Satzung für den Gleichstellungsbeirat mit 20 Mitgliedern",
+   "klartext": "Die Satzung des Beirats für Gleichstellungsfragen stammt von 1990 und wurde zuletzt 2014 geändert. Sie soll durch eine neue Satzung ersetzt werden, die ab 14. Dezember 2026 gilt; der Beirat heißt dann Gleichstellungsbeirat. Er soll 20 Mitglieder haben: Vorsitz, Gleichstellungsbeauftragte, 9 Stadtratsmitglieder, 1 Mitglied des Jugendparlaments, 4 Vertretungen von Fachstellen und Vereinen, 1 Behördenvertretung und 3 aus der Verwaltung. Die Geschäftsordnungskommission wollte den Beirat eigentlich verkleinern, um Kosten zu sparen; das wird nicht umgesetzt. Stattdessen entsenden die Organisationen Vertretungen im Rahmen ihrer Arbeit, sodass außer für Stadtrat und Jugendparlament keine Ehrenamtsentschädigungen anfallen. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Der Beirat für Gleich-Stellung bekommt neue Regeln",
+   "klartext_leicht": "Gleich-Stellung heißt: Frauen und Männer haben die gleichen Rechte. Die Stadt hat dafür einen Beirat. Ein Beirat gibt dem Stadt-Rat Rat. Der Beirat bekommt jetzt neue Regeln. Er heißt dann Gleichstellungs-Beirat. Er hat 20 Mitglieder. 9 davon sind aus dem Stadt-Rat. Andere kommen von Vereinen und Ämtern. Die neuen Mitglieder bekommen kein extra Geld von der Stadt. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": false,
+   "titel_anker": "Novelle Satzung Gleichstellungsbeirat (bisher: Beirat für Gleichstellungsfragen)"
+  },
+  "stadt:13555#Ö 2.2": {
+   "klartext_titel": "Kein vorgezogener Stufenaufstieg mehr für besonders gute Tarifbeschäftigte",
+   "klartext": "Seit 2011 belohnt die Stadt erheblich überdurchschnittliche Leistungen von Tarifbeschäftigten in den Entgeltstufen 3 bis 5, indem sie früher in die nächste Gehaltsstufe aufsteigen (§ 17 Absatz 2 TVöD). Das ist eine freiwillige Leistung ohne Rechtsanspruch und betraf jährlich etwa 9 bis 11 Beschäftigte. Ab 1. Januar 2027 soll es diesen vorgezogenen Stufenaufstieg nicht mehr geben; schon gewährte bleiben bestehen. Die Stadt rechnet mit Einsparungen von rund 115.000 Euro pro Jahr. Die leistungsorientierte Bezahlung bleibt, seit 2026 allerdings auf das tarifliche Minimum von 2 Prozent gesenkt. Die Maßnahme soll in den Sparplan aufgenommen werden. Der Finanzausschuss sollte am 3. Dezember 2026 selbst entscheiden.",
+   "klartext_titel_leicht": "Weniger Belohnung für gute Arbeit bei der Stadt",
+   "klartext_leicht": "Manche Mitarbeiter der Stadt arbeiten besonders gut. Sie konnten bisher früher mehr Geld bekommen. Das betraf jedes Jahr ungefähr 10 Menschen. Ab dem 1. Januar 2027 soll es das nicht mehr geben. Die Stadt will so ungefähr 115.000 Euro im Jahr sparen. Wer schon mehr Geld bekommt, behält es. Es gibt weiter eine kleine Prämie für gute Arbeit. Ein Ausschuss vom Stadt-Rat wollte am 3. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Arbeit & Beruf"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Entfall des vorgezogenen Stufenaufstiegs nach § 17 Abs. 2 TVöD"
+  },
+  "stadt:13555#Ö 2.3": {
+   "klartext_titel": "Beamte der Stadt sollen länger auf Beförderungen warten",
+   "klartext": "Die Beförderungsrichtlinien für die Beamtinnen und Beamten der Stadt und der Berufsfeuerwehr sollen geändert werden, um Personalkosten zu sparen. Jede Beförderungswartezeit soll um 6 Monate länger werden; eine gute Beurteilung führt weiterhin schneller zur Beförderung. Für Beförderungen bis Besoldungsgruppe A 11 sollen mindestens 9 Punkte in der Beurteilung nötig sein (bisher 7), für A 12 bis A 16 mindestens 10 Punkte (bisher 7 bzw. 9). Die Stadt rechnet mit rund 80.000 bis 90.000 Euro Einsparung pro Jahr. Personalrat und Gleichstellungsstelle sollen beteiligt werden, die geänderten Richtlinien soll der Stadtrat in seiner ersten Sitzung 2027 beschließen. Der Finanzausschuss sollte am 3. Dezember 2026 selbst entscheiden.",
+   "klartext_titel_leicht": "Beamte der Stadt werden später befördert",
+   "klartext_leicht": "Beamte arbeiten für die Stadt. Nach einiger Zeit können sie befördert werden. Dann bekommen sie mehr Geld. Die Stadt will die Warte-Zeit verlängern. Sie soll jeweils 6 Monate länger sein. Beamte brauchen auch eine bessere Bewertung für die Beförderung. Das gilt auch für die Berufs-Feuerwehr. Die Stadt will so ungefähr 85.000 Euro im Jahr sparen. Ein Ausschuss vom Stadt-Rat wollte am 3. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Arbeit & Beruf"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": false,
+   "titel_anker": "Anpassung der Beförderungsrichtlinien"
+  },
+  "stadt:13557#Ö3": {
+   "klartext_titel": "Neue Besetzungen in Ausschüssen und Beiräten",
+   "klartext": "Der Stadtrat soll mehrere Gremien neu oder anders besetzen; die überarbeitete Vorlage vom 8. Dezember 2026 ergänzt die ursprüngliche Fassung. Im Jugendhilfeausschuss wird eine Stellvertretung berufen. In den Kulturbeirat sollen Vertretungen der Ingolstädter Chöre, der Blaskapellen und Volksmusikgruppen, mehrere Vertretungen der Freien Kulturszene sowie eine Vertreterin des Integrationsbeirats kommen. Außerdem ändert sich die Besetzung im Planungsausschuss des Planungsverbands Region Ingolstadt. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Neue Mitglieder in Ausschüssen und Beiräten",
+   "klartext_leicht": "Der Stadt-Rat hat viele kleine Gruppen. Manche heißen Ausschuss, manche heißen Beirat. Dort arbeiten Menschen zu einem Thema. Jetzt kommen neue Mitglieder dazu. Im Kultur-Beirat sind neue Menschen aus Chören und aus der Kultur-Szene. Auch im Jugend-Hilfe-Ausschuss gibt es eine Änderung. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Ehrenamt & Vereine"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Hierzu liegt eine überarbeitete Beschlussvorlage vor."
+  },
+  "stadt:13557#Ö 5.4": {
+   "klartext_titel": "Sparplan: Bericht zum Defizit des Stadttheaters",
+   "klartext": "Der Stadtrat hatte mit der Vorlage V0888/25 verlangt, für das Stadttheater ein klares Ziel zur weiteren Senkung seines Defizits zu erarbeiten. Das Kulturreferat gibt nun die Ergebnisse bekannt; sie stehen im Bericht in der Anlage, nicht im Vorlagentext selbst. Der Punkt gehört zu den weiteren Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung. Der Finanzausschuss hat am 3. Dezember davon Kenntnis genommen. Der Bericht war für den Stadtrat am 10. Dezember 2026 als Bekanntgabe angesetzt, eine Entscheidung ist nicht vorgesehen.",
+   "klartext_titel_leicht": "Bericht: Wie das Stadt-Theater sparen soll",
+   "klartext_leicht": "Die Stadt hat zu wenig Geld. Sie hat einen Spar-Plan. Auch das Stadt-Theater soll weniger Geld kosten. Der Stadt-Rat wollte dafür ein klares Ziel. Das Kultur-Referat hat dazu einen Bericht geschrieben. Die Ergebnisse stehen in einer Anlage. Der Stadt-Rat sollte am 10. Dezember 2026 davon hören. Er entscheidet dabei nichts.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Kultur & Bildung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und -stabilisierung; — Stadttheater"
+  },
+  "stadt:13557#Ö 5.5": {
+   "klartext_titel": "Sparplan: neue Struktur für die städtischen Museen und den Kulturbereich",
+   "klartext": "Mit der Vorlage V0888/25 hatte der Stadtrat einen Auftrag zur Neuaufstellung und Umstrukturierung der städtischen Museen erteilt, um Geld zu sparen. Das Kulturreferat hat diesen Auftrag auf den gesamten Kulturbereich ausgeweitet und gibt nun die Ergebnisse zur neuen Struktur bekannt. Die Einzelheiten stehen im Bericht in der Anlage, nicht im Vorlagentext. Der Finanzausschuss hat am 3. Dezember davon Kenntnis genommen. Der Bericht war für den Stadtrat am 10. Dezember 2026 als Bekanntgabe angesetzt, eine Entscheidung ist nicht vorgesehen.",
+   "klartext_titel_leicht": "Die Museen der Stadt sollen neu geordnet werden",
+   "klartext_leicht": "Die Stadt hat mehrere Museen. Die Stadt muss Geld sparen. Deshalb sollen die Museen neu geordnet werden. Die Stadt schaut auch auf andere Bereiche der Kultur. Das Kultur-Referat hat dazu einen Bericht geschrieben. Die Ergebnisse stehen in einer Anlage. Der Stadt-Rat sollte am 10. Dezember 2026 davon hören. Er entscheidet dabei nichts.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Kultur & Bildung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und -stabilisierung; — Neuaufstellung und Umstrukturierung städtischer Museen"
+  },
+  "stadt:13557#Ö6": {
+   "klartext_titel": "Grüne beantragen Mediathek für Stadtratssitzungen",
+   "klartext": "Der Stadtrat überträgt seine öffentlichen Sitzungen bereits im Livestream, später ansehen kann man sie aber nicht. Die Stadtratsfraktion Bündnis 90/Die Grünen beantragt am 23. Juni 2026, die Sitzungen aufzuzeichnen und sechs Wochen lang in einer Mediathek für alle abrufbar zu machen; danach sollen die Aufnahmen gelöscht werden. Als Vorbild nennt der Antrag Augsburg, das 2024 einstimmig eine solche Mediathek beschlossen hat, sowie München und Würzburg. Die Verwaltung soll die technische und organisatorische Umsetzung prüfen. Die Verwaltung empfiehlt in ihrer Stellungnahme, den Antrag nicht weiterzuverfolgen. Behandelt werden sollte er im Stadtrat am 10. Dezember 2026.",
+   "klartext_titel_leicht": "Stadt-Rats-Sitzungen später im Internet ansehen",
+   "klartext_leicht": "Die Sitzungen vom Stadt-Rat kann man live im Internet sehen. Später kann man sie nicht mehr ansehen. Die Grünen im Stadt-Rat wollen das ändern. Die Sitzungen sollen aufgenommen werden. Man soll sie 6 Wochen lang im Internet ansehen können. Danach werden sie gelöscht. Andere Städte machen das schon, zum Beispiel Augsburg. Die Verwaltung ist dagegen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber sprechen.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "-Antrag der Stadtratsfraktion BÜNDNIS 90/DIE GRÜNEN vom 23.06.2026-"
+  },
+  "stadt:13557#Ö7": {
+   "klartext_titel": "Verwaltung rät von Mediathek für Stadtratssitzungen ab",
+   "klartext": "Zum Antrag der Grünen auf eine Mediathek für Stadtratssitzungen schlägt die Verwaltung vor, ihn nicht weiterzuverfolgen. Sie erkennt einen Mehrwert an, verweist aber auf den Aufwand: Aufzeichnungen dürfen nach der Gemeindeordnung in der Regel nur sechs Wochen online stehen, müssen mit Kapitelmarken und Untertiteln aufbereitet und dann wieder gelöscht werden. Die Kosten schätzt sie auf etwa 5.000 Euro netto pro Jahr. Entscheidend ist laut Vorlage die haushaltslose Zeit: Erlaubt sind nur zwingend nötige Ausgaben, eine Mediathek wäre aber ein freiwilliges neues Angebot. Livestream, Sitzungsunterlagen und Beschlüsse stünden ohnehin zur Verfügung. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Die Verwaltung will keine Mediathek für den Stadt-Rat",
+   "klartext_leicht": "Die Grünen wollen Sitzungen vom Stadt-Rat später im Internet zeigen. Die Verwaltung sagt: Das ist eine gute Idee. Aber sie ist trotzdem dagegen. Die Videos müssen bearbeitet werden. Sie brauchen zum Beispiel Unter-Titel. Das kostet ungefähr 5.000 Euro im Jahr. Die Stadt hat im Moment keinen gültigen Haushalt. Dann darf sie nur Geld für nötige Dinge ausgeben. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": false,
+   "titel_anker": "Stellungnahme der Verwaltung"
+  },
+  "stadt:13557#Ö 17": {
+   "klartext_titel": "Digitalisierungsbericht: 2.366 Online-Dienste und Zwischenbilanz der Pilotstellen",
+   "klartext": "Die Verwaltung legt ihren Digitalisierungsbericht vom Oktober 2026 vor. Danach bietet die Stadt 2.366 digitale Verwaltungsleistungen an, seit Oktober 2025 kamen 38 neue Online-Dienste hinzu. Briefwahl wird inzwischen zu 78 Prozent digital beantragt (bei der vorletzten Wahl 35 Prozent), Bürgergeld zu 64 Prozent (zuvor 10 Prozent). Im Smart-City-Index 2026 des Branchenverbands Bitkom steht Ingolstadt auf Platz 25 der deutschen Großstädte. Im Mittelpunkt steht die Zwischenbilanz von zwölf seit 2023 geschaffenen Pilotstellen für Künstliche Intelligenz, Datenmanagement, Informationssicherheit und Prozessdigitalisierung; laut Bericht spart KI-Unterstützung bis zu 20 Prozent Zeit. Eine abschließende Bewertung soll 2027 folgen. Der Bericht war für den Stadtrat am 10. Dezember 2026 als Bekanntgabe angesetzt, eine Entscheidung ist nicht vorgesehen.",
+   "klartext_titel_leicht": "Immer mehr Dinge bei der Stadt gehen online",
+   "klartext_leicht": "Viele Dinge kann man bei der Stadt im Internet erledigen. Es gibt jetzt ungefähr 2.400 solche Angebote. Seit Oktober 2025 sind 38 neue dazu gekommen. Die Brief-Wahl beantragen jetzt fast 8 von 10 Menschen im Internet. Die Stadt hat seit 2023 auch 12 Stellen für neue Technik. Dazu gehört auch Künstliche Intelligenz. Das sind Computer-Programme, die bei der Arbeit helfen. 2027 kommt ein Abschluss-Bericht. Der Stadt-Rat sollte am 10. Dezember 2026 davon hören. Er entscheidet dabei nichts.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Bericht zur Umsetzung der Digitalisierungsstrategie"
+  },
+  "stadt:13557#Ö8": {
+   "klartext_titel": "CSU will Pilotprojekt für Video- und Sensortechnik an belasteten Orten",
+   "klartext": "Die CSU-Stadtratsfraktion beantragt am 24. Juni 2026 ein Konzept für ein Pilotprojekt, das die Sicherheit an besonders belasteten öffentlichen Orten erhöhen soll. Geprüft werden sollen datenschutzkonforme Videoüberwachung und ergänzende Radar- oder Sensortechnik, zuerst etwa im Piuspark sowie an weiteren auffälligen Plätzen, Unterführungen und Haltestellenbereichen. Die Orte sollen nach objektiven Kriterien wie Polizeierkenntnissen, Vandalismusschäden und Beschwerden ausgewählt werden. Außerdem soll die Verwaltung prüfen, wie Bußgelder für Vandalismus, Schmierereien und illegalen Müll stärker ausgeschöpft werden können, und die Kosten solcher Schäden der letzten drei Jahre aufschlüsseln. Innerhalb von sechs Monaten soll ein umsetzungsreifer Vorschlag vorliegen. Behandelt werden sollte der Antrag im Stadtrat am 10. Dezember 2026.",
+   "klartext_titel_leicht": "CSU will Kameras an Orten mit vielen Problemen",
+   "klartext_leicht": "An manchen Orten in Ingolstadt gibt es viele Probleme. Zum Beispiel wird dort etwas kaputt gemacht. Oder Menschen werfen Müll weg. Ein Beispiel ist der Pius-Park. Die CSU im Stadt-Rat will dort mehr Sicherheit. Die Stadt soll Kameras und andere Technik prüfen. Der Daten-Schutz soll beachtet werden. Wer etwas kaputt macht, soll mehr Strafe zahlen. Der Stadt-Rat wollte am 10. Dezember 2026 darüber sprechen.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit",
+    "II-Nordwest"
+   ],
+   "ort": [
+    "Piuspark"
+   ],
+   "anlass": [
+    "Sicherheit"
+   ],
+   "entwurf": false,
+   "titel_anker": "-Antrag der CSU-Stadtratsfraktion vom 24.06.2026-"
+  },
+  "stadt:13557#Ö9": {
+   "klartext_titel": "Videoschutz: Stadt hat sich als Modellregion beim Freistaat beworben",
+   "klartext": "Zum CSU-Antrag für Video- und Sensortechnik an belasteten Orten berichtet die Verwaltung, dass sie Anfang August 2026 beim Innenministerium einen Modellversuch nach dem Bayerischen Modellregionengesetz angemeldet hat. Ziel ist, bei KI-gestützter Videoüberwachung von Nachweis- und Dokumentationspflichten nach Art. 24 des Bayerischen Datenschutzgesetzes entlastet zu werden; der Freistaat will dieses Gesetz außerdem ändern. Parallel entwickeln die städtische IFG und ein Fraunhofer-Anwendungszentrum im Forschungsprojekt OBACHT ein datensparsames, sensorbasiertes Videosystem, das der Stadtrat am 29. Oktober 2026 beauftragt hat. Erst mit dokumentierten Ergebnissen sei eine Übertragung auf weitere Orte wie den Piuspark möglich. Die übrigen Punkte des Antrags sollen nach Projektbeginn aufgegriffen werden. Der Bericht war für den Stadtrat am 10. Dezember 2026 als Bekanntgabe angesetzt, eine Entscheidung ist nicht vorgesehen.",
+   "klartext_titel_leicht": "Die Stadt testet neue Kameras mit Forschern",
+   "klartext_leicht": "Die CSU will Kameras an Orten mit vielen Problemen. Die Verwaltung sagt dazu: Wir arbeiten schon daran. Die Stadt will ein Test-Gebiet für neue Regeln sein. Das hat sie beim Land Bayern beantragt. Für Kameras gibt es strenge Regeln zum Daten-Schutz. Diese Regeln sollen leichter werden. Forscher entwickeln mit der Stadt eine neue Kamera-Technik. Später könnte es solche Kameras auch im Pius-Park geben. Der Stadt-Rat sollte am 10. Dezember 2026 davon hören. Er entscheidet dabei nichts.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit",
+    "II-Nordwest"
+   ],
+   "ort": [
+    "Piuspark"
+   ],
+   "anlass": [
+    "Sicherheit"
+   ],
+   "entwurf": false,
+   "titel_anker": "Stellungnahme der Verwaltung"
+  },
+  "stadt:13557#Ö10": {
+   "klartext_titel": "SPD-Antrag von 2023: Maßnahmen gegen Vandalismus und Verschmutzung",
+   "klartext": "Die SPD-Stadtratsfraktion hat am 17. Juli 2023 beantragt, dass die Verwaltung darstellt, was sie gegen Vandalismus und Verschmutzung im Stadtgebiet unternimmt, etwa im Piuspark. Sie soll zusätzliche Maßnahmen vorschlagen und dabei den städtischen Bußgeldkatalog überprüfen. Außerdem soll sie ein Musikvideo zum Thema in Auftrag geben und verbreiten, nach dem Vorbild eines Raps der Stadt Heidenheim an der Brenz, gern in Zusammenarbeit mit Schulen. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+   "klartext_titel_leicht": "SPD will weniger Müll und Zerstörung in der Stadt",
+   "klartext_leicht": "In Ingolstadt machen Menschen manchmal Dinge kaputt. Manche lassen auch Müll liegen. Zum Beispiel im Pius-Park. Die SPD im Stadt-Rat hat 2023 dazu einen Antrag gestellt. Die Stadt soll sagen, was sie dagegen tut. Sie soll die Strafen prüfen. Die Stadt soll auch ein Musik-Video dazu machen lassen. Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit",
+    "II-Nordwest"
+   ],
+   "ort": [
+    "Piuspark"
+   ],
+   "anlass": [
+    "Grün & Sauberkeit",
+    "Sicherheit"
+   ],
+   "entwurf": false,
+   "titel_anker": "-Antrag der SPD-Stadtratsfraktion vom 17.07.2023 zum Thema Maßnahmen gegen Vandalismus und Verunreinigung im Stadtgebiet"
+  },
+  "stadt:13557#Ö11": {
+   "klartext_titel": "CSU-Antrag von 2024: Überwachungskameras in Piuspark und Klenzepark",
+   "klartext": "Die CSU-Stadtratsfraktion hat am 19. Juni 2024 beantragt, dass die Verwaltung Überwachungskameras an zentralen Punkten im Piuspark, im Klenzepark und an weiteren öffentlichen Orten rechtlich und praktisch prüft und die Umsetzung einleitet. Begründet wird das mit wiederholtem Vandalismus und Graffiti im Piuspark sowie einer Messerattacke im Klenzepark. Rechtsgrundlage soll Art. 24 des Bayerischen Datenschutzgesetzes sein, der Videoüberwachung zum Objektschutz erlaubt. Falls der Datenschutz eine Umsetzung verhindert, soll die Verwaltung die rechtlichen Risiken auflisten. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+   "klartext_titel_leicht": "CSU wollte 2024 Kameras in 2 Parks",
+   "klartext_leicht": "Die CSU im Stadt-Rat hat 2024 einen Antrag gestellt. Sie will Kameras im Pius-Park und im Klenze-Park. Dort wurden Dinge beschmiert und kaputt gemacht. Im Klenze-Park wurde ein Mann mit einem Messer verletzt. Die Stadt soll prüfen: Sind Kameras erlaubt? Und wie kann man sie aufstellen? Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "stadtweit",
+    "II-Nordwest"
+   ],
+   "ort": [
+    "Piuspark",
+    "Klenzepark"
+   ],
+   "anlass": [
+    "Sicherheit"
+   ],
+   "entwurf": false,
+   "titel_anker": "-Antrag der CSU-Stadtratsfraktion vom 19.06.2024 zum Thema Installation von Überwachungskameras in öffentlichen Parks"
+  },
+  "stadt:13557#Ö12": {
+   "klartext_titel": "AfD-Antrag von 2024: Sicherheitskonzept für öffentliche Orte",
+   "klartext": "Die AfD-Stadtratsfraktion hat am 20. Juni 2024 beantragt, dass die Stadtverwaltung ein Sicherheitskonzept für den öffentlichen Raum entwickelt. Sie begründet das mit bundesweiten Zahlen zu Messerangriffen aus der Polizeilichen Kriminalstatistik sowie mit Vorfällen im Klenzepark, am Westfriedhof, im Piuspark und an Badeseen. Als Sofortmaßnahme fordert der Antrag mehr Polizeipräsenz in öffentlichen Anlagen; eine stärkere Videoüberwachung von Brennpunkten soll geprüft werden. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+   "klartext_titel_leicht": "AfD wollte 2024 einen Plan für mehr Sicherheit",
+   "klartext_leicht": "Die AfD im Stadt-Rat hat 2024 einen Antrag gestellt. Die Stadt soll einen Plan für mehr Sicherheit machen. Es geht um Parks und andere öffentliche Orte. Die AfD will mehr Polizei in Parks. Die Stadt soll auch mehr Kameras prüfen. Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Sicherheit"
+   ],
+   "entwurf": false,
+   "titel_anker": "-Antrag der AfD-Stadtratsfraktion vom 20.06.2024 zum Thema Sicherheitskonzept/Präventionsmaßnahmen gegen Messerstecher, Vergewaltiger und andere Kriminelle in den öffentlichen Bereichen der Stadt Ingolstadt"
+  },
+  "stadt:13557#Ö13": {
+   "klartext_titel": "SPD-Antrag von 2025: Kosten von Vandalismus beziffern, Ordnungsdienst-Konzept vorlegen",
+   "klartext": "Nach dem Sommerfest des Freundeskreises Piuspark im Juni 2025 hat die SPD-Stadtratsfraktion am 1. Juli 2025 auf Schäden im Park hingewiesen: Die Toilettenanlage war wegen Vandalismus wochenlang geschlossen, Parkelemente beschmiert und Bänke angekohlt. Die Verwaltung soll die jährlichen Kosten von Vandalismus und Vermüllung im Stadtgebiet beziffern. Sie soll das im Mai 2024 angekündigte Konzept für einen besseren kommunalen Ordnungsdienst vorstellen und Maßnahmen sofort umsetzen. Als mögliche Maßnahmen nennt der Antrag Kameras, höhere Bußgelder und mehr Präsenz des Ordnungsdienstes in Abstimmung mit der Polizei. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+   "klartext_titel_leicht": "SPD wollte 2025 einen Plan gegen Müll und Zerstörung",
+   "klartext_leicht": "Im Pius-Park wurde viel kaputt gemacht. Die Toiletten waren wochenlang geschlossen. Bänke wurden angezündet. Die SPD im Stadt-Rat hat 2025 einen Antrag gestellt. Die Stadt soll sagen: Wie viel Geld kostet das jedes Jahr? Die Stadt soll einen Plan für einen Ordnungs-Dienst zeigen. Ein Ordnungs-Dienst sind Mitarbeiter der Stadt, die auf Regeln achten. Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat.",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "II-Nordwest"
+   ],
+   "ort": [
+    "Piuspark"
+   ],
+   "anlass": [
+    "Grün & Sauberkeit",
+    "Sicherheit"
+   ],
+   "entwurf": false,
+   "titel_anker": "-Antrag der SPD-Stadtratsfraktion vom 01.07.2025 zum Thema Konzeptvorstellung kommunaler Ordnungsdienst sowie Einleitung von Maßnahmen gegen Vermüllung und Vandalismus"
+  },
+  "stadt:13557#Ö14": {
+   "klartext_titel": "SPD-Antrag von 2026: Pilotprojekt für einen Kommunalen Ordnungsdienst",
+   "klartext": "Die SPD-Stadtratsfraktion beantragt am 23. Juni 2026 ein Konzept für einen wirtschaftlich und wirksam arbeitenden Kommunalen Ordnungsdienst. Die Verwaltung soll darstellen, wie er sich refinanzieren ließe, etwa über höhere Ordnungsgelder, und welche Einsparungen er bringen könnte. Wegen der Haushaltslage soll zunächst ein befristetes Pilotprojekt laufen, das Erfahrungen zu Organisation, Personalbedarf, Aufgaben und Kosten liefert. Als Anlass nennt der Antrag mehr illegale Müllablagerungen, Vermüllung und Vandalismus, etwa im Piuspark oder Schmierereien am Stadttheater. Der Antrag wurde zusammen mit weiteren Anträgen zum Kommunalen Ordnungsdienst im Stadtrat am 10. Dezember 2026 als Bekanntgabe aufgerufen.",
+   "klartext_titel_leicht": "SPD will einen Ordnungs-Dienst zum Ausprobieren",
+   "klartext_leicht": "Ein Ordnungs-Dienst sind Mitarbeiter der Stadt. Sie achten auf Regeln in der Stadt. Zum Beispiel: Niemand soll Müll einfach liegen lassen. Die SPD im Stadt-Rat will so einen Dienst. Die Stadt hat aber wenig Geld. Deshalb soll es zuerst einen Test geben. Der Test soll zeigen: Was kostet das? Und was bringt das? Der Antrag kam am 10. Dezember 2026 in den Stadt-Rat.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Sicherheit",
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": false,
+   "titel_anker": "-Antrag der SPD-Stadtratsfraktion vom 23.06.2026 zum Thema Kommunaler Ordnungsdienst"
+  },
+  "stadt:13557#Ö15": {
+   "klartext_titel": "Kommunaler Ordnungsdienst: einjähriges Pilotprojekt 2027 mit drei Stellen",
+   "klartext": "Die Verwaltung antwortet gemeinsam auf fünf Anträge von SPD, CSU und AfD aus den Jahren 2023 bis 2026 zu Vandalismus, Sicherheit und einem Kommunalen Ordnungsdienst. Sie gibt bekannt, dass die Stadt 2027 ein einjähriges Pilotprojekt mit eigenem Personal startet: Der Ordnungsdienst soll das Ingolstädter Stadtrecht durchsetzen und die Polizeiinspektion bei Sicherheit und Ordnung im öffentlichen Raum unterstützen. Vorgesehen sind drei Personen in Entgeltgruppe 9a mit Personalkosten von 237.000 Euro, dazu 25.400 Euro für die Erstausstattung aus Mitteln von 2026. Die Verwaltung rechnet mit rund 30.000 Euro mehr Buß- und Verwarnungsgeldern, aber rund 200.000 Euro weniger Einnahmen beim Verkehrsüberwachungsdienst. Im Herbst 2027 soll ein Erfahrungsbericht folgen, danach wird über eine Fortführung beraten. Der Bericht war für den Stadtrat am 10. Dezember 2026 als Bekanntgabe angesetzt, eine Entscheidung ist nicht vorgesehen.",
+   "klartext_titel_leicht": "Die Stadt testet 2027 einen Ordnungs-Dienst",
+   "klartext_leicht": "Ein Ordnungs-Dienst sind Mitarbeiter der Stadt. Sie achten auf die Regeln der Stadt. Sie helfen auch der Polizei. Die Stadt testet so einen Dienst im Jahr 2027. Der Test dauert 1 Jahr. 3 Mitarbeiter machen mit. Das kostet ungefähr 237.000 Euro. Im Herbst 2027 schreibt die Stadt einen Bericht. Dann entscheidet der Stadt-Rat: Geht es weiter? Der Stadt-Rat sollte am 10. Dezember 2026 davon hören. Er entscheidet dabei nichts.",
+   "lebenslage": [],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Sicherheit",
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": false,
+   "titel_anker": "Stellungnahme der Verwaltung"
+  },
+  "stadt:13557#Ö20": {
+   "klartext_titel": "Mobilitätsplan 2040+: überarbeitete Vorlage mit angepasstem Zielkonzept",
+   "klartext": "Die Stadt arbeitet an einem neuen Mobilitätsplan bis 2040, der den bisherigen Verkehrsentwicklungsplan ablöst; die EU verlangt so einen Plan von Ingolstadt bis Ende 2027. Die Vorlage gibt den Endbericht der Befragung „Mobilität in Deutschland 2023“ mit 4.224 Personen aus 2.196 Ingolstädter Haushalten und den Analysebericht bekannt. Beschlossen werden sollen das Leitbild mit Zielkonzept sowie beispielhafte Maßnahmen aus einem Stadtratsworkshop vom 22. September 2026 als Grundlage für die weitere Planung. Gegenüber der ersten Fassung wurde das Zielkonzept nach der Diskussion im Bauausschuss am 26. November 2026 angepasst und die Maßnahmenliste in Anlage 4 ergänzt. Die Entscheidung war für den Stadtrat am 10. Dezember 2026 angesetzt.",
+   "klartext_titel_leicht": "Neuer Verkehrs-Plan: die Ziele wurden noch einmal geändert",
+   "klartext_leicht": "Die Stadt macht einen neuen Plan für den Verkehr. Der Plan soll bis zum Jahr 2040 gelten. Die EU verlangt so einen Plan bis Ende 2027. Die Stadt hat dafür ungefähr 4.200 Menschen befragt. Der Stadt-Rat hat in einer Werk-Statt über Ideen gesprochen. Danach hat die Stadt die Ziele für den Plan geändert. Der Stadt-Rat wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Verkehrsplanung",
+    "Konzept & Planung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Hierzu liegt eine überarbeitete Beschlussvorlage vor."
+  },
+  "stadt:13557#Ö 41": {
+   "klartext_titel": "Medizinverbund Region 10: Klinikum Ingolstadt als Zentrum für sechs Standorte",
+   "klartext": "Im Stadtrat wurde die Ausgestaltung eines Medizinverbunds für die Region 10 vorgestellt; als Unterlage liegt eine Präsentation des Beratungsunternehmens WMC Healthcare vom Dezember 2026 vor, keine Beschlussvorlage. Zum Verbund sollen die Kliniken in Ingolstadt, Kösching, Eichstätt, Schrobenhausen, Pfaffenhofen und Mainburg gehören. Das Klinikum Ingolstadt soll als Schwerpunktversorger komplexe Fälle bündeln, die übrigen Häuser die wohnortnahe Grund- und Regelversorgung sichern; Kösching soll ambulanter Standort werden, Mainburg eine sektorenübergreifende Versorgungseinrichtung, beide mit Notfallanlaufstelle rund um die Uhr. Verwaltung und Service wie Reinigung, Speisen und Wäsche sollen in einer gemeinsamen Servicegesellschaft gebündelt werden. Laut Präsentation sinkt das durchschnittliche jährliche Defizit der Häuser mit Verbund auf 45,0 statt 72,4 Millionen Euro. Begründet wird der Verbund mit Krankenhausreform, Kostendruck und Fachkräftemangel.",
+   "klartext_titel_leicht": "6 Kliniken in der Region sollen zusammen-arbeiten",
+   "klartext_leicht": "In der Region gibt es 6 Kranken-Häuser. Das größte ist das Klinikum Ingolstadt. Die Kranken-Häuser sollen einen Verbund bilden. Verbund heißt: Sie arbeiten eng zusammen. Schwere Fälle kommen dann nach Ingolstadt. Die anderen Häuser kümmern sich um die Menschen in ihrer Nähe. In Kösching und Mainburg gibt es weiter Hilfe im Notfall. Die Kranken-Häuser machen viel Verlust. Mit dem Verbund soll der Verlust kleiner werden. Der Stadt-Rat hat am 10. Dezember 2026 davon gehört.",
+   "lebenslage": [
+    "Gesundheit & Pflege"
+   ],
+   "bezirk": [
+    "stadtweit"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Ausgestaltung Medizinverbund für die Region"
+  },
+  "stadt:13555#Ö 19": {
+   "klartext_titel": "931.000 Euro mehr für Erschließung der Baugebiete Etting Steinbuckl und Unsernherrn Nord",
+   "klartext": "Das Tiefbauamt hat am 6. November 2026 Vorauszahlungen auf Erschließungskosten für die Baugebiete Unsernherrn Nord und Etting Steinbuckl von zusammen rund 1,44 Millionen Euro angefordert, die bis 3. Dezember fällig waren. Davon sind rund 505.000 Euro im Ansatz für Erschließungskosten gedeckt. Die fehlenden rund 931.000 Euro nimmt die Kämmerei aus nicht verbrauchten Mitteln für Grundstückskäufe; dort waren von 3,66 Millionen Euro erst rund 94.000 Euro ausgegeben. Weil die Stadt keinen genehmigten Haushalt hat, sind über- und außerplanmäßige Ausgaben eigentlich ausgeschlossen; die Umbuchung wird dem Finanzausschuss daher nur zur Kenntnis gegeben. Die Erschließungskosten sind eine Pflicht nach dem Baugesetzbuch. Der Finanzausschuss hat am 3. Dezember 2026 davon Kenntnis genommen.",
+   "klartext_titel_leicht": "Mehr Geld für 2 neue Bau-Gebiete",
+   "klartext_leicht": "In Etting und Unsernherrn entstehen neue Bau-Gebiete. Dort braucht man Straßen und Leitungen. Das nennt man Erschließung. Die Stadt besitzt dort Grundstücke. Deshalb muss sie dafür ungefähr 1,4 Millionen Euro bezahlen. Ungefähr 931.000 Euro fehlen dafür im Plan. Die Stadt nimmt das Geld aus einem anderen Topf. Dort war Geld für Grundstücks-Käufe übrig.",
+   "lebenslage": [
+    "Wohnen & Miete"
+   ],
+   "bezirk": [
+    "VII-Etting",
+    "XII-Münchener Straße"
+   ],
+   "ort": [
+    "Etting Steinbuckl",
+    "Unsernherrn Nord"
+   ],
+   "anlass": [
+    "Bauleitplanung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Bekanntgabe einer Mittelumsetzung für Mehrausgaben bzw. zusätzliche Ausgaben in der haushaltslosen Zeit für das Haushaltsjahr 2026"
+  },
+  "bezirk_obb:4984#Ö 4": {
+   "klartext_titel": "Neue Vertreterin der Grünen im Stiftungsrat der Kulturstiftung Oberbayern",
+   "klartext": "Der Bezirk Oberbayern entsendet vier Mitglieder in den Stiftungsrat der Kulturstiftung Oberbayern: den Bezirkstagspräsidenten kraft Amtes und drei weitere Bezirkstagsmitglieder. Für die Fraktion Bündnis 90/Die Grünen saß dort seit November 2023 Florina Vilgertshofer. Sie hat am 20. November 2026 mitgeteilt, dass sie ihren Sitz an Erika Sturm abgeben möchte. Der Bezirkstag soll Vilgertshofer abberufen und Sturm entsenden. Kosten oder Personalbedarf entstehen laut Vorlage nicht. Entscheiden sollte der Bezirkstag am 10. Dezember 2026.",
+   "klartext_titel_leicht": "Wechsel im Rat der Kultur-Stiftung Ober-Bayern",
+   "klartext_leicht": "Der Bezirk Ober-Bayern hat eine Kultur-Stiftung. Die Stiftung hat einen Rat. Der Bezirk schickt 4 Mitglieder in diesen Rat. Eine Frau von den Grünen will dort aufhören. Eine andere Frau von den Grünen soll ihren Platz bekommen. Der Bezirks-Tag wollte am 10. Dezember 2026 darüber entscheiden.",
+   "lebenslage": [
+    "Ehrenamt & Vereine"
+   ],
+   "bezirk": [
+    "Bezirk Oberbayern"
+   ],
+   "ort": [],
+   "anlass": [
+    "Kultur & Bildung"
+   ],
+   "entwurf": false,
+   "titel_anker": "Bestellung der Vertretungen des Bezirks Oberbayern im Stiftungsrat der Kulturstiftung Oberbayern"
+  },
+  "bza:14531#Ö 1": {
+   "klartext_titel": "Niederschrift vom 27.10.2026",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "V-Südwest"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Niederschrift vom 27.10.2026"
+  },
+  "bza:14531#Ö 2": {
+   "klartext_titel": "Änderung der Ziffer 31 der Anlage zur Geschäftsordnung für die Bezirksausschüsse",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "V-Südwest"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "Änderung der Ziffer 31 der Anlage zur Geschäftsordnung für die Bezirksausschüsse (AZ: 2026-00-001)"
+  },
+  "bza:14531#Ö 3": {
+   "klartext_titel": "Transparenz und Nachvollziehbarkeit der Arbeit in den Bezirksausschüssen",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "V-Südwest"
+   ],
+   "ort": [],
+   "anlass": [
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Transparenz und Nachvollziehbarkeit der Arbeit in den Bezirksausschüssen – Antrag der Stadtratsfraktion BÜNDNIS 90/DIE GRÜNEN vom 06.10.2026 (V640/26) sowie Einsichtnahme der Niederschriften der Sitzungen der Bezirksausschüsse durch Bürgerinnen und Bürger (Stellungnahme der Verwaltung vom 20.01.2025)"
+  },
+  "bza:14531#Ö 4": {
+   "klartext_titel": "Information zur Weihnachtsbeleuchtung in Hundszell",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "V-Südwest"
+   ],
+   "ort": [],
+   "anlass": [
+    "Sicherheit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Information zur Weihnachtsbeleuchtung in Hundszell"
+  },
+  "bza:14531#Ö 6.1": {
+   "klartext_titel": "Themen für die Bürgerversammlung",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "V-Südwest"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Themen für die Bürgerversammlung"
+  },
+  "bza:14154#Ö 3.1": {
+   "klartext_titel": "Carl-Benz-Straße - Amazon - Verkehrskonzept",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Verkehrsplanung",
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Carl-Benz-Straße - Amazon - Verkehrskonzept"
+  },
+  "bza:14154#Ö 3.2": {
+   "klartext_titel": "Königsberger Str. - GWG-Neubau - Statusbericht",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Königsberger Str. - GWG-Neubau - Statusbericht"
+  },
+  "bza:14154#Ö 4.1": {
+   "klartext_titel": "Feselenstr. – Wilhelm-Ernst-Grundschule - Verkehrssituation",
+   "klartext": "",
+   "lebenslage": [
+    "Eltern & Kinder",
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Verkehrsplanung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Feselenstr. – Wilhelm-Ernst-Grundschule - Verkehrssituation"
+  },
+  "bza:14154#Ö 4.2": {
+   "klartext_titel": "Schillerbrücke – Verkehrsführung für Radfahrer und Fußgänger",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Verkehrsplanung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Schillerbrücke – Verkehrsführung für Radfahrer und Fußgänger"
+  },
+  "bza:14154#Ö 4.3": {
+   "klartext_titel": "Inge-Meysel-Str. - Mäuseplage",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Inge-Meysel-Str. - Mäuseplage"
+  },
+  "bza:14154#Ö 4.4": {
+   "klartext_titel": "Rothenturm – Umsetzung Wertstoffinsel",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Rothenturm – Umsetzung Wertstoffinsel"
+  },
+  "bza:14154#Ö 4.5": {
+   "klartext_titel": "Inge-Meysel-Str. – Lärmbelästigung",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Klima & Umwelt"
+   ],
+   "entwurf": true,
+   "titel_anker": "Inge-Meysel-Str. – Lärmbelästigung"
+  },
+  "bza:14154#Ö 5": {
+   "klartext_titel": "Geschwindigkeitsmessungen",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Geschwindigkeitsmessungen"
+  },
+  "bza:14154#Ö 6": {
+   "klartext_titel": "Bürgerhaushalt (BHH) - Projektliste",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise"
+   ],
+   "entwurf": true,
+   "titel_anker": "Bürgerhaushalt (BHH) - Projektliste"
+  },
+  "bza:14154#Ö 7.1": {
+   "klartext_titel": "Bericht aus der Kommissionssitzung Quartiersentwicklung",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Bericht aus der Kommissionssitzung Quartiersentwicklung"
+  },
+  "bza:14154#Ö 7.3": {
+   "klartext_titel": "Jugendbeauftrage – Einladung SJR",
+   "klartext": "",
+   "lebenslage": [
+    "Jugend"
+   ],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Jugendbeauftrage – Einladung SJR"
+  },
+  "bza:14154#Ö 7.4": {
+   "klartext_titel": "BZA Geschäftsordnung – Umwidmung von Wegen",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "BZA Geschäftsordnung – Umwidmung von Wegen"
+  },
+  "bza:14154#Ö 7.6": {
+   "klartext_titel": "Transparenz und Nachvollziehbarkeit BZA",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "IV-Südost"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Transparenz und Nachvollziehbarkeit BZA"
+  },
+  "stadt:13557#Ö1": {
+   "klartext_titel": "Bildung des Wahlausschusses",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Bildung des Wahlausschusses"
+  },
+  "stadt:13557#Ö2": {
+   "klartext_titel": "Wahl des berufsmäßigen Stadtratsmitgliedes für die Leitung des Referates II",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Wahl des berufsmäßigen Stadtratsmitgliedes für die Leitung des Referates II"
+  },
+  "stadt:13557#Ö 5": {
+   "klartext_titel": "Maßnahmen zur Fortschreibung des Haushaltssicherungskonzepts",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise",
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Maßnahmen zur Fortschreibung des Haushaltssicherungskonzepts"
+  },
+  "stadt:13557#Ö 6": {
+   "klartext_titel": "Aufzeichnung und zeitversetzte Abrufbarkeit öffentlicher Stadtratssitzung",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Aufzeichnung und zeitversetzte Abrufbarkeit öffentlicher Stadtratssitzung"
+  },
+  "stadt:13557#Ö 7": {
+   "klartext_titel": "Prüfung und Feststellung der Jahresabschlüsse 2025 der Waisenhausstiftung Ingolstadt und des …",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Prüfung und Feststellung der Jahresabschlüsse 2025 der Waisenhausstiftung Ingolstadt und des Peter-Steuart-Hauses"
+  },
+  "stadt:13557#Ö 16": {
+   "klartext_titel": "Kammerphilharmonie Ingolstadt GmbH",
+   "klartext": "",
+   "lebenslage": [
+    "Gewerbe & Gastro"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Kammerphilharmonie Ingolstadt GmbH; — Ausübung der Gesellschafterrechte zum Wirtschaftsplan 2027"
+  },
+  "stadt:13557#Ö 20": {
+   "klartext_titel": "Sicherheit an besonders belasteten öffentlichen Orten stärken - Pilotprojekt für moderne datenschutzkonforme …",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Sicherheit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Sicherheit an besonders belasteten öffentlichen Orten stärken - Pilotprojekt für moderne datenschutzkonforme Video- und Sensorentechnik prüfen und umsetzen"
+  },
+  "stadt:13557#Ö 21": {
+   "klartext_titel": "Kommunaler Ordnungsdienst in Ingolstadt - Ein Konzept für mehr Sicherheit, Ordnung und Sauberkeit in der Stadt",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Sicherheit",
+    "Konzept & Planung",
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Kommunaler Ordnungsdienst in Ingolstadt - Ein Konzept für mehr Sicherheit, Ordnung und Sauberkeit in der Stadt"
+  },
+  "stadt:13557#Ö 22": {
+   "klartext_titel": "Haushaltspläne des Peter-Steuart-Hauses und der Waisenhausstiftung für das Jahr 2027",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise"
+   ],
+   "entwurf": true,
+   "titel_anker": "Haushaltspläne des Peter-Steuart-Hauses und der Waisenhausstiftung für das Jahr 2027"
+  },
+  "stadt:13557#Ö 24": {
+   "klartext_titel": "Forschungsprojekt „Opfer des Nationalsozialismus in Ingolstadt“ inkl. Veröffentlichung des Online-Gedenkbuches",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Forschungsprojekt „Opfer des Nationalsozialismus in Ingolstadt“ inkl. Veröffentlichung des Online-Gedenkbuches"
+  },
+  "stadt:13557#Ö16": {
+   "klartext_titel": "Antrag der SPD-Stadtratsfraktion vom 24.07.2026",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "- Antrag der SPD-Stadtratsfraktion vom 24.07.2026 -"
+  },
+  "stadt:13557#Ö17": {
+   "klartext_titel": "Stellungnahme der Verwaltung",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Stellungnahme der Verwaltung"
+  },
+  "stadt:13557#Ö 25": {
+   "klartext_titel": "Aufhebung der Satzung über die Gebühren für die Benutzung der Museen der Stadt Ingolstadt …",
+   "klartext": "",
+   "lebenslage": [
+    "Wohnen & Miete"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise",
+    "Satzung & Regeln",
+    "Kultur & Bildung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Aufhebung der Satzung über die Gebühren für die Benutzung der Museen der Stadt Ingolstadt (Museumsgebührensatzung) und Aufhebung der Satzung über die Benutzung der Museen der Stadt Ingolstadt (Museumssatzung) — Neufassung der Allgemeinen Geschäftsbedingungen für die Nutzung der Museen der Stadt Ingolstadt"
+  },
+  "stadt:13557#Ö 27": {
+   "klartext_titel": "Änderung der Benutzungs- und Gebührensatzung der Stadtbücherei Ingolstadt",
+   "klartext": "",
+   "lebenslage": [
+    "Eltern & Kinder",
+    "Wohnen & Miete"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise",
+    "Satzung & Regeln",
+    "Kultur & Bildung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Änderung der Benutzungs- und Gebührensatzung der Stadtbücherei Ingolstadt — Änderung der Benutzungs- und Gebührensatzung der Schulmedienzentrale"
+  },
+  "stadt:13557#Ö 29": {
+   "klartext_titel": "Eine Schule in unserem Kaufhof?",
+   "klartext": "",
+   "lebenslage": [
+    "Eltern & Kinder"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Eine Schule in unserem Kaufhof?"
+  },
+  "stadt:13557#Ö18": {
+   "klartext_titel": "Prüfantrag der ödp-Stadtratsgruppe vom 27.05.2026",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "-Prüfantrag der ödp-Stadtratsgruppe vom 27.05.2026-"
+  },
+  "stadt:13557#Ö19": {
+   "klartext_titel": "Stellungnahme der Verwaltung",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "-Stellungnahme der Verwaltung-"
+  },
+  "stadt:13557#Ö 31": {
+   "klartext_titel": "Neufassung der Geschäftsordnung des Jugendparlamentes Ingolstadt",
+   "klartext": "",
+   "lebenslage": [
+    "Jugend"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "Neufassung der Geschäftsordnung des Jugendparlamentes Ingolstadt"
+  },
+  "stadt:13557#Ö 32": {
+   "klartext_titel": "Änderung der Satzung über das Bürgerhaus Ingolstadt im Zusammenhang mit der verpflichtenden Anwendung des § …",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise",
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "Änderung der Satzung über das Bürgerhaus Ingolstadt im Zusammenhang mit der verpflichtenden Anwendung des § 2b Umsatzsteuergesetz (UStG) zum 01.01.2027"
+  },
+  "stadt:13557#Ö 33": {
+   "klartext_titel": "Wiederbestellung des Stadtheimatpflegers",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Wiederbestellung des Stadtheimatpflegers"
+  },
+  "stadt:13557#Ö 34": {
+   "klartext_titel": "Bebauungs- und Grünordnungsplan Nr. 930 Ä III \"3. Änderung Weiherfeld\"",
+   "klartext": "",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Bauleitplanung",
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Bebauungs- und Grünordnungsplan Nr. 930 Ä III \"3. Änderung Weiherfeld\" — - Änderungsbeschluss / Entwurfsgenehmigung -"
+  },
+  "stadt:13557#Ö 35": {
+   "klartext_titel": "Neuaufstellung des Flächennutzungsplanes mit integriertem Landschaftsplan",
+   "klartext": "",
+   "lebenslage": [
+    "Wohnen & Miete"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Bauleitplanung",
+    "Konzept & Planung",
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Neuaufstellung des Flächennutzungsplanes mit integriertem Landschaftsplan — Zwischenbericht und Abwägungsbeschluss, Rahmenplan 2. Grünring"
+  },
+  "stadt:13557#Ö 36": {
+   "klartext_titel": "Zwischenbericht zum Mobilitätsplan Ingolstadt 2040+ und Endbericht zur Erhebung „Mobilität in Deutschland",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Zwischenbericht zum Mobilitätsplan Ingolstadt 2040+ und Endbericht zur Erhebung „Mobilität in Deutschland – MiD 2023“"
+  },
+  "bezirk_obb:4984#Ö 2": {
+   "klartext_titel": "Haushaltssatzung 2027 und Haushaltsplan mit Anlagen",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "Bezirk Oberbayern"
+   ],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise",
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "Haushaltssatzung 2027 und Haushaltsplan mit Anlagen"
+  },
+  "bezirk_obb:4984#Ö 3": {
+   "klartext_titel": "Beratung und Beschluss über die Geschäftsordnung des Bezirkstags von Oberbayern vom 10.12.2026",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "Bezirk Oberbayern"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "Beratung und Beschluss über die Geschäftsordnung des Bezirkstags von Oberbayern vom 10.12.2026"
+  },
+  "bezirk_obb:4984#Ö 5": {
+   "klartext_titel": "Beteiligungsbericht Klinische Beteiligungen",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "Bezirk Oberbayern"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Beteiligungsbericht Klinische Beteiligungen; Geschäftsjahr 2025"
+  },
+  "bezirk_obb:4984#Ö 6": {
+   "klartext_titel": "Bericht über den Inklusionsbeirat des Bezirks Oberbayern",
+   "klartext": "",
+   "lebenslage": [
+    "Gesundheit & Pflege"
+   ],
+   "bezirk": [
+    "Bezirk Oberbayern"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Bericht über den Inklusionsbeirat des Bezirks Oberbayern"
+  },
+  "bezirk_obb:4984#Ö 7": {
+   "klartext_titel": "Bekanntgaben und Sonstiges",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "Bezirk Oberbayern"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Bekanntgaben und Sonstiges"
+  },
+  "bza:14416#Ö 3": {
+   "klartext_titel": "Fahrbahnmarkierung Münchener Straße",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "XII-Münchener Straße"
+   ],
+   "ort": [],
+   "anlass": [
+    "Verkehrsplanung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Fahrbahnmarkierung Münchener Straße — Gast: Herr Schäpe, Leiter des Amtes für Verkehrsmanagement und Geoinformation"
+  },
+  "bza:14416#Ö 3.2": {
+   "klartext_titel": "geplanter Abschnitt Ostern 2027",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "XII-Münchener Straße"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "geplanter Abschnitt Ostern 2027"
+  },
+  "bza:14416#Ö 4": {
+   "klartext_titel": "Auswertung der Geschwindigkeitsmessanlage Haunwöhrer Straße",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "XII-Münchener Straße"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Auswertung der Geschwindigkeitsmessanlage Haunwöhrer Straße"
+  },
+  "bza:14416#Ö 5": {
+   "klartext_titel": "Jugendtreff — Weiteres Vorgehen, Grobkonzept",
+   "klartext": "",
+   "lebenslage": [
+    "Jugend",
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "XII-Münchener Straße"
+   ],
+   "ort": [],
+   "anlass": [
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Jugendtreff — Weiteres Vorgehen, Grobkonzept"
+  },
+  "bza:14210#Ö 3": {
+   "klartext_titel": "Vorstellung des Bauvorhabens am Audi Kreisel (ehem. Baumschule König) durch Herrn Bendzko von der …",
+   "klartext": "",
+   "lebenslage": [
+    "Arbeit & Beruf",
+    "Wohnen & Miete"
+   ],
+   "bezirk": [
+    "XI-Friedrichshofen/Hollerstauden"
+   ],
+   "ort": [],
+   "anlass": [
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Vorstellung des Bauvorhabens am Audi Kreisel (ehem. Baumschule König) durch Herrn Bendzko von der Gemeinnützigen Wohnungsbaugesellschaft"
+  },
+  "bza:14210#Ö 4.2": {
+   "klartext_titel": "Bürgerversammlung 2027",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "XI-Friedrichshofen/Hollerstauden"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Bürgerversammlung 2027"
+  },
+  "bza:14210#Ö 4.3": {
+   "klartext_titel": "Albertus-Magnus-Straße – provisorische Rampe",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "XI-Friedrichshofen/Hollerstauden"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Albertus-Magnus-Straße – provisorische Rampe"
+  },
+  "bza:14210#Ö 4.4": {
+   "klartext_titel": "Änderung der BZA-Geschäftsordnung (2026-00-001)",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "XI-Friedrichshofen/Hollerstauden"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "Änderung der BZA-Geschäftsordnung (2026-00-001)"
+  },
+  "stadt:13555#Ö 2.1": {
+   "klartext_titel": "Investitionsprogramm zum Haushalt 2027 mit Finanzplanungszeitraum 2026 - 2030",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise",
+    "Konzept & Planung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Investitionsprogramm zum Haushalt 2027 mit Finanzplanungszeitraum 2026 - 2030; Umschichtung vorhandener Kreditermächtigungen 2026; Beantragung einer Kreditermächtigung für das Haushaltsjahr 2027 im Rahmen der vorläufigen Haushaltsführung nach Art. 69Abs. 2 und 4 GO"
+  },
+  "stadt:13555#Ö 2.4": {
+   "klartext_titel": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und -stabilisierung",
+   "klartext": "",
+   "lebenslage": [
+    "Freizeit & Sport"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise",
+    "Kultur & Bildung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und -stabilisierung; — Stadttheater"
+  },
+  "stadt:13555#Ö 2.5": {
+   "klartext_titel": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [
+    "Gebühren & Preise"
+   ],
+   "entwurf": true,
+   "titel_anker": "Weitere Umsetzungsmaßnahmen des Dachbeschlusses zur Haushaltssicherung und - — stabilisierung; — Neuaufstellung und Umstrukturierung städtischer Museen"
+  },
+  "stadt:13555#Ö 20": {
+   "klartext_titel": "Stellenplan 2027 für die Stadtverwaltung",
+   "klartext": "",
+   "lebenslage": [
+    "Arbeit & Beruf"
+   ],
+   "bezirk": [],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Stellenplan 2027 für die Stadtverwaltung"
+  },
+  "bza:14389#Ö 2.1": {
+   "klartext_titel": "Unterrichtung aus BZA-Workshop",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [
+    "Satzung & Regeln"
+   ],
+   "entwurf": true,
+   "titel_anker": "Unterrichtung aus BZA-Workshop – Änderung der Geschäftsordnung für die BZAs"
+  },
+  "bza:14389#Ö 2.2": {
+   "klartext_titel": "Antrag Bündnis 90 DIE GRÜNEN „Transparenz und Nachvollziehbarkeit der Arbeit in den Bezirksausschüssen - …",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [
+    "Grün & Sauberkeit"
+   ],
+   "entwurf": true,
+   "titel_anker": "Antrag Bündnis 90 DIE GRÜNEN „Transparenz und Nachvollziehbarkeit der Arbeit in den Bezirksausschüssen - Stimmungsbild und Diskussion um „Pilot“-Projekt"
+  },
+  "bza:14389#Ö 2.3": {
+   "klartext_titel": "Schliffelmarkt-Container",
+   "klartext": "",
+   "lebenslage": [],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Schliffelmarkt-Container"
+  },
+  "bza:14389#Ö 2.4": {
+   "klartext_titel": "Austausch mit Vertreterinnen und Vertretern des Jugendparlaments und Stadtjugendrings",
+   "klartext": "",
+   "lebenslage": [
+    "Jugend"
+   ],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Austausch mit Vertreterinnen und Vertretern des Jugendparlaments und Stadtjugendrings"
+  },
+  "bza:14389#Ö 3.1": {
+   "klartext_titel": "Barrierefreiheit Rudolf-Koller-Saal und Stadttheater Foyer-Podium",
+   "klartext": "",
+   "lebenslage": [
+    "Gesundheit & Pflege",
+    "Freizeit & Sport"
+   ],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [
+    "Kultur & Bildung"
+   ],
+   "entwurf": true,
+   "titel_anker": "Barrierefreiheit Rudolf-Koller-Saal und Stadttheater Foyer-Podium"
+  },
+  "bza:14389#Ö 3.3": {
+   "klartext_titel": "Entfernung der Kettenglieder an der Ecke Roseneck-, Sauer-, Kanalstraße",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Entfernung der Kettenglieder an der Ecke Roseneck-, Sauer-, Kanalstraße"
+  },
+  "bza:14389#Ö 3.4": {
+   "klartext_titel": "Zeitlich begrenzter Bring- und Abholbereich Anatomiestraße",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Zeitlich begrenzter Bring- und Abholbereich Anatomiestraße – Umwandlung Parkplätze"
+  },
+  "bza:14389#Ö 3.5": {
+   "klartext_titel": "Antrag auf die Beibehaltung der Halteverbotsregeln in der Taschenturmstraße",
+   "klartext": "",
+   "lebenslage": [
+    "Unterwegs"
+   ],
+   "bezirk": [
+    "I-Mitte"
+   ],
+   "ort": [],
+   "anlass": [],
+   "entwurf": true,
+   "titel_anker": "Antrag auf die Beibehaltung der Halteverbotsregeln in der Taschenturmstraße"
   }
  }
 }
