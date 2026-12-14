@@ -15,13 +15,37 @@ Wozu: Wer über PapierPanther schreibt, postet oder vorträgt, findet hier jede 
 
 ## Seiten
 
-### Startseite: alle Einträge aus Stadtrat und Bezirksausschüssen
+### Startseite: das Wichtigste aus dem Rathaus
 
 Adresse: https://schanzer-papierpanther.de/
 
+**Worum es geht:** Titelseite mit vier Fragen: Was ist gerade los (Titelgeschichten der letzten Stadtratssitzung, redaktionell ausgewählt und zu Geschichten gebündelt)? Was passiert in meinem Viertel? Worum geht es bei den großen Themen? Was steht als Nächstes an?
+
+**Was man dort tun kann:** Adresse oder Stadtbezirk wählen: nächster Termin des Bezirksausschusses, Bürgerversammlung, neueste Themen im Bezirk, Wege zu Wärmeplan, 15 Minuten, Miete und Beteiligen; der Bezirk wird im Browser gemerkt, die Adresse nicht. Karten zu den acht Kurz-erklärt-Seiten; nächste Sitzungen; Suche im Archiv. Alte Links mit Filtern (`?bezirk=`, `?q=` …) leiten auf beratungen.html weiter.
+
+**Zahlen** (2026-12-14):
+
+- Titelgeschichten aus der Sitzung Stadtrat am 10.12.2026 (60 Themen auf der Tagesordnung)
+- Titelgeschichte: Die Stadt soll weiter sparen: Obergrenzen, weniger Stellen, 54 Millionen neue Kredite (6 Punkte)
+- Titelgeschichte: Klinikum: Die Sanierung soll jetzt 1,23 Milliarden Euro kosten (2 Punkte)
+- Titelgeschichte: Ordnungsdienst: Die Verwaltung plant ein Probejahr 2027 mit drei Stellen (8 Punkte)
+- Titelgeschichte: Mobilitätsplan 2040+: Fast jeder zweite Weg geht mit dem Auto (2 Punkte)
+
+**Schaubild:** Kein Schaubild; die Seite ist selbst die Übersicht.
+
+**Quellen und Lizenz:** Auswahl der Titelgeschichten: `data/titelseite.json`, von Hand beim Daten-Update; alles andere aus feed.json über `scraper/titelseite_bauen.py`. Lizenz der kuratierten Ratsdaten: CC BY 4.0, Namensnennung: „PapierPanther, Michael Keller, schanzer-papierpanther.de, CC BY 4.0“.
+
+**Vorsicht:** Die Titelgeschichten fassen Vorlagen zusammen, keine Ergebnisse: wie abgestimmt wurde, steht erst im Protokoll. Die Auswahl ist eine redaktionelle Gewichtung.
+
+**Ideen für Posts:** Titelgeschichten auch für Bezirksausschüsse; nach dem Protokoll ein „So ging es aus“.
+
+### Alle Beratungen aus Stadtrat und Bezirksausschüssen
+
+Adresse: https://schanzer-papierpanther.de/beratungen.html
+
 **Worum es geht:** Jeder öffentliche Tagesordnungspunkt von Stadtrat, Ausschüssen, den zwölf Bezirksausschüssen und dem Bezirk Oberbayern in Klartext und Einfacher Sprache, sortiert nach Lebenslage, Stadtbezirk und Anlass. Jeder Eintrag verlinkt Sitzung, Vorlage und Dokumente der Stadt.
 
-**Was man dort tun kann:** Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`?ort=`); „In meiner Nähe“ mit Umkreis; Vorgangsketten der Bezirksausschüsse (`?kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der nächsten 14 Tage; kommende Sitzungstermine.
+**Was man dort tun kann:** Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`?ort=`); „In meiner Nähe“ mit Umkreis; Vorgangsketten der Bezirksausschüsse (`?kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der nächsten 14 Tage. Bis Dezember 2026 war das die Startseite.
 
 **Zahlen** (Daten abgerufen 14.12.2026, Feed gebaut 14.12.2026):
 
@@ -397,7 +421,7 @@ Ein Ergebnis steht erst fest, wenn die Niederschrift erschienen ist; das dauert 
 - 01.07.2026, Ausschuss für Sport, Veranstaltungen und Freizeit: Außenbestuhlung für zwei Lokale in der Altstadt (Gegen 1 Stimme) – [Quelle](https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22916)
 - 16.06.2026, Ausschuss für Finanzen und Personal: Container-Krippe „Schatztruhe“ bleibt bis 2027 (Mit allen Stimmen) – [Quelle](https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22922)
 - 11.06.2026, Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit: Neue Straße im Gewerbegebiet südlich der Manchinger Straße wird gewidmet (Mit allen Stimmen) – [Quelle](https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22930)
-- … und 411 ältere, siehe Startseite
+- … und 411 ältere, siehe beratungen.html
 
 ## Weiterlesen im Repository
 

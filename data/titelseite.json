@@ -1,0 +1,44 @@
+{
+ "_hinweis": "Redaktionelle Auswahl fuer die Startseite. Beim Daten-Update pflegen (KURATION.md, Abschnitt Titelseite). scraper/titelseite_bauen.py macht daraus data/titelseite.js.",
+ "sitzung_kennung": "StR/07/2026",
+ "titel": "Sparen, Klinikum, Ordnungsdienst: Darüber hat der Stadtrat vor Weihnachten beraten",
+ "titel_leicht": "Darüber hat der Stadt-Rat im Dezember gesprochen",
+ "geschichten": [
+  {
+   "titel": "Die Stadt soll weiter sparen: Obergrenzen, weniger Stellen, 54 Millionen neue Kredite",
+   "text": "Die Regierung von Oberbayern genehmigt neue Kredite nur, wenn Ingolstadt zeigt, wie es wieder dauerhaft leistungsfähig wird. Die Verwaltung schlägt deshalb feste Obergrenzen für 2027 vor, einen Stellenplan mit 92,5 Stellen weniger und ein gekürztes Investitionsprogramm bis 2030.",
+   "titel_leicht": "Die Stadt muss weiter sparen",
+   "text_leicht": "Die Stadt hat zu wenig Geld. Sie will neue Schulden machen. Das muss die Regierung von Ober-Bayern erlauben. Die Regierung will dafür einen Spar-Plan sehen. Die Stadt-Verwaltung schlägt Grenzen für 2027 vor. Es soll weniger Geld für Personal geben. In der Verwaltung sollen 92 Stellen weg-fallen.",
+   "zahlen": [
+    ["223 Mio. €", "Obergrenze Personalkosten 2027, statt 233", "Geld für Personal 2027"],
+    ["−92,5", "Stellen in der Verwaltung", "Stellen weniger"],
+    ["54 Mio. €", "neue Kredite 2027", "neue Schulden 2027"]
+   ],
+   "refs": ["stadt:13557#Ö 5.1", "stadt:13557#Ö 5.2", "stadt:13557#Ö 5.3", "stadt:13557#Ö 18", "stadt:13557#Ö 5.4", "stadt:13557#Ö 5.5"],
+   "faden": "hsk"
+  },
+  {
+   "titel": "Klinikum: Die Sanierung soll jetzt 1,23 Milliarden Euro kosten",
+   "text": "327 Millionen Euro davon muss die Stadt selbst tragen. Für den laufenden Betrieb soll sie 2027 außerdem 26 Millionen Euro zuschießen. Dazu lag ein Konzept für einen Verbund von sechs Kliniken in der Region vor.",
+   "titel_leicht": "Das Klinikum wird saniert",
+   "text_leicht": "Das Klinikum ist das große Kranken-Haus in Ingolstadt. Es wird saniert und zum Teil neu gebaut. Das soll 1,23 Milliarden Euro kosten. Einen großen Teil bekommt die Stadt als Förderung. 327 Millionen Euro muss die Stadt selbst zahlen. Das Klinikum macht auch Verlust. Dafür soll die Stadt 2027 noch 26 Millionen Euro geben.",
+   "refs": ["stadt:13557#Ö 12", "stadt:13557#Ö 41"],
+   "faden": "beteiligungen"
+  },
+  {
+   "titel": "Ordnungsdienst: Die Verwaltung plant ein Probejahr 2027 mit drei Stellen",
+   "text": "Damit antwortet sie auf fünf Anträge von SPD, CSU und AfD zu Vandalismus und Sicherheit. Auch Kameras im Piuspark und die Bewerbung als Modellregion für Videoschutz waren Thema.",
+   "titel_leicht": "Ein Ordnungs-Dienst für Ingolstadt?",
+   "text_leicht": "Ein Ordnungs-Dienst achtet auf Regeln in der Stadt. Zum Beispiel bei Müll und kaputten Sachen. Mehrere Parteien wollten so einen Dienst. Die Verwaltung plant nun einen Test für 2027. Dafür soll es 3 Stellen geben. Der Test dauert 1 Jahr.",
+   "refs": ["stadt:13557#Ö15", "stadt:13557#Ö14", "stadt:13557#Ö13", "stadt:13557#Ö12", "stadt:13557#Ö11", "stadt:13557#Ö10", "stadt:13557#Ö9", "stadt:13557#Ö8"]
+  },
+  {
+   "titel": "Mobilitätsplan 2040+: Fast jeder zweite Weg geht mit dem Auto",
+   "text": "Eine Befragung von 4.224 Menschen zeigt, wie Ingolstadt unterwegs ist. Darauf baut das Zielkonzept für den neuen Verkehrsplan auf. Die EU verlangt ihn bis Ende 2027.",
+   "titel_leicht": "Wie sind die Menschen in Ingolstadt unterwegs?",
+   "text_leicht": "Die Stadt macht einen neuen Verkehrs-Plan. Er gilt bis zum Jahr 2040. Vorher wurden über 4.000 Menschen befragt. Fast die Hälfte der Wege machen sie mit dem Auto. Jeder vierte Weg geht zu Fuß. Bus und Bahn nutzen nur wenige.",
+   "refs": ["stadt:13553#Ö 1", "stadt:13557#Ö20"],
+   "faden": "mobilitaet"
+  }
+ ]
+}

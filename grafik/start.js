@@ -2,7 +2,7 @@
 (function (el, NF, bewegungAus, SK) {
   'use strict';
 GRAFIK.szene({
-  id: 'start', reiter: 'Start', form: 'Punkteschwarm', farbe: '#003e59', seite: 'index.html',
+  id: 'start', reiter: 'Start', form: 'Punkteschwarm', farbe: '#003e59', seite: 'beratungen.html',
   titel: 'Die Stadt in Punkten',
   idee: 'Jeder Punkt ist ein Tagesordnungspunkt aus Stadtrat, Ausschüssen und Bezirksausschüssen. Ein Klick sortiert alle Punkte neu: nach Stadtbezirk, Lebenslage oder Stand.',
   notizen: [

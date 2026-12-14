@@ -47,7 +47,7 @@
   }
 
   /* Verfahrensstaende aus data/antraege.json in kurze Hinweise uebersetzen.
-     Dieselben Farben wie auf der Startseite (index.html::statusHinweis). */
+     Dieselben Farben wie auf der Startseite (beratungen.html::statusHinweis). */
   var STATUS_TEXT = {
     offen:       { n: 'Noch offen – Sie können mitreden', l: 'Noch nicht entschieden. Sie können mitreden.' },
     beraten:     { n: 'Beraten, noch nicht entschieden', l: 'Darüber wurde geredet. Entschieden ist noch nichts.' },

@@ -43,10 +43,11 @@ Beratungswege laufender Vorlagen. Alles Ältere kommt aus `scraper/.cache/`.
 ## Aufbau
 
 ```
-index.html            Startseite: Auf einen Blick, Themen-Kacheln, alle Einträge
+index.html            Startseite: Titelgeschichten, Ihr Viertel, die großen Fragen, Termine
+beratungen.html       alle Einträge mit Filtern, Suche und „In meiner Nähe“ (bis 12/2026 die Startseite)
 basis.css             Farben, Schriften, Kopf- und Fußzeile für alle Seiten
 themenseite.css       Bausteine der Zahlen-Themenseiten (Legende, Kacheln, Quellen)
-seiten/               das Skript jeder Seite (seiten/index.js gehört zu index.html)
+seiten/               das Skript jeder Seite (seiten/start.js gehört zu index.html, seiten/beratungen.js zu beratungen.html)
 seiten/hilfen.js      gemeinsame Hilfsfunktionen (esc, zahl, datum, el, svgEl), lädt vor dem Seitenskript
 *-faden.html          „Kurz erklärt“: Kurzfassung einer Themenseite in Schritten, mit einem Diagramm, das sich beim Scrollen umbaut
 faden.css             Stil der „Kurz erklärt“-Seiten
@@ -87,7 +88,7 @@ data/
   feed.js             dasselbe als window.FEED, das lädt die Seite
 ```
 
-`feed_bauen.py` schreibt `data/feed.json` und `data/feed.js`. `index.html` wird
+`feed_bauen.py` schreibt `data/feed.json` und `data/feed.js`. `beratungen.html` wird
 dabei **nicht** verändert — Gestaltung und Logik der Seite gehören dir allein.
 
 Die Trennung von `rohdaten.json` und `kuration.json` ist bewusst: Neu-Scrapen
@@ -142,11 +143,36 @@ stehen in [KURATION.md](KURATION.md).
 Hintergrund zur Datenlage, zum Beratungsstand und zu den offenen Fragen:
 [PROTOTYP-INGOLSTADT.md](PROTOTYP-INGOLSTADT.md).
 
+### Startseite (`index.html`)
+
+Die Startseite ist eine Titelseite, keine Liste. Sie lädt nicht die ganze
+`feed.js` (mehrere MB), sondern `data/titelseite.js` (rund 90 KB), die
+`scraper/titelseite_bauen.py` am Ende von `feed_bauen.py` mitbaut:
+
+- **Titelgeschichten:** drei bis vier Geschichten aus der letzten Stadtratssitzung.
+  Die Auswahl steht von Hand in `data/titelseite.json` (Sitzungskennung, Titel,
+  Teaser, Einfache Sprache, Kennzahlen, die zugehörigen `refs`, optional die
+  passende Kurz-erklärt-Seite). Mehrere Tagesordnungspunkte zu einem Thema
+  werden eine Geschichte. Regeln in `KURATION.md`, Abschnitt „Titelseite“.
+- **Ihr Viertel:** Adresse (Punkt-in-Polygon auf `data/bezirke.js`) oder
+  Bezirksknopf; zeigt nächsten BZA-Termin, Bürgerversammlung, die vier neuesten
+  Themen. Gemerkt wird nur der Bezirk (`localStorage`), nicht die Adresse.
+- **Die großen Fragen:** die acht Kurz-erklärt-Seiten mit Kennzahl aus `data/themen.js`.
+
+`seiten/start-weiter.js` leitet alte Links mit Filtern (`index.html?bezirk=IV`,
+`?q=`, `#filter` …) auf `beratungen.html` weiter. `pruefen.py` (`p_titelseite`)
+meldet fehlende Einträge, veraltete `titelseite.js`, behauptete Ergebnisse und
+warnt, sobald eine neuere Stadtratssitzung im Feed steht als die gezeigte.
+
+```bash
+cd scraper && python3 titelseite_bauen.py   # nach Änderungen an data/titelseite.json
+```
+
 ### Navigation und Themen-Kacheln
 
 Alle Seiten laden `kopf.js`, das die Navigation in die Kopfzeile setzt; neue
 Themenseiten dort in `THEMEN` eintragen (und in `scraper/themen_bauen.py`,
-falls sie eine Kachel bekommen). Die Kacheln auf der Startseite und auf
+falls sie eine Kachel bekommen). Die Kacheln auf
 `themen.html` zeigen je eine Zahl aus den Datendateien der Themenseiten:
 
 ```bash
@@ -162,7 +188,7 @@ einer neuen Themenseite dort einen Eintrag und eine Zahlenfunktion ergänzen.
 
 ### Grafische Fassung (`grafik/`)
 
-Jede Themenseite und die Startseite hat unter der Hauptüberschrift den Schalter
+Jede Themenseite und `beratungen.html` hat unter der Hauptüberschrift den Schalter
 „Text | Schaubild“. Bei „Schaubild“ blendet `grafik/kern.js` den Inhalt aus und lädt erst jetzt die
 Szenen aus `grafik/<name>.js`, dazu `vendor/d3/` und `data/grafik.js`. Welche
 Seite welche Szenen zeigt, steht oben in `grafik/kern.js` (`SEITEN`). Die Wahl
@@ -356,7 +382,7 @@ Lizenzangabe (siehe NOTICE). Die grafische Fassung ist `grafik/waerme.js`
 übergibt die Adresse dorthin. `pruefen.py` wacht über Flächenzahl, Summen und
 Links. Wärmebedarf, Baualter oder Heizung je Gebäude gibt es nicht als offene Daten.
 
-### Orte, Vorgänge und Unfälle (Startseite)
+### Orte, Vorgänge und Unfälle (`beratungen.html`)
 
 ```bash
 cd scraper && python3 feed_bauen.py && python3 orte_bauen.py && python3 pruefen.py
@@ -383,7 +409,7 @@ Seite auch.
   die Einträge, deren Ort in diesem Umkreis liegt; bei Straßen zählt der
   Abstand zum Verlauf, bei Bebauungsplänen der Umgriff aus
   `data/plangebiete.js`. Die Adresse bleibt im Browser und steht nicht in der
-  Adresszeile. Im Schaubild der Startseite zeigt `grafik/orte.js` dieselben
+  Adresszeile. Im Schaubild von `beratungen.html` zeigt `grafik/orte.js` dieselben
   Orte auf der Stadtkarte.
 - **Vorgänge** (`feed_bauen.py::ketten_setzen` → Feld `kette`): Punkte der
   Bezirksausschüsse haben keine Vorlage, über die der Feed sie bündeln könnte.

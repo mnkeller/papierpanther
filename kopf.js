@@ -7,6 +7,7 @@
   'use strict';
 
   var THEMEN = [
+    ['beratungen.html', 'Alle Beratungen', 'Jedes Thema aus Stadtrat und Bezirksausschüssen', 'Alle Themen aus dem Rat-Haus', 'Alles, was besprochen wird'],
     ['antraege.html', 'Anträge der Parteien', 'Was die Fraktionen beantragen', 'Anträge der Parteien', 'Was die Parteien wollen'],
     ['haushalt.html', 'Haushalt', 'Woher das Geld kommt und wohin es geht', 'Das Geld der Stadt', 'Wie viel Geld die Stadt hat'],
     ['hsk.html', 'Sparplan', 'Wo die Stadt sparen will', 'Spar-Plan', 'Wo die Stadt sparen will'],

@@ -911,6 +911,52 @@ def p_oberflaeche(feed):
         fehlt(f"{len(ohne)} Eintraege ohne 'ebene'/'duenn': {ohne[:3]}")
 
 
+def p_titelseite(feed):
+    """Die Startseite (index.html) zeigt eine redaktionelle Auswahl aus
+    data/titelseite.json. Zusicherungen:
+
+    - Die Auswahl zeigt nur auf Eintraege, die es gibt und die Text haben.
+    - Kein Text behauptet ein Ergebnis, die Einfache Sprache bleibt kurz.
+    - Jeder "kurz erklaert"-Verweis zeigt auf eine vorhandene Seite.
+    - data/titelseite.js passt zu feed.json (sonst: titelseite_bauen.py).
+    - Warnung, wenn seit der gezeigten Sitzung ein neuerer Stadtrat tagte.
+    """
+    from titelseite_bauen import als_js, bauen, lade_eingabe
+    wurzel = os.path.dirname(DATEN_VZ)
+    eingabe = lade_eingabe()
+    try:
+        erwartet = als_js(bauen(feed, eingabe))
+    except ValueError as err:
+        fehlt(f"Titelseite: {err}")
+        return
+    pfad = os.path.join(DATEN_VZ, "titelseite.js")
+    if not os.path.exists(pfad) or open(pfad, encoding="utf-8").read() != erwartet:
+        fehlt("data/titelseite.js ist veraltet: python3 scraper/titelseite_bauen.py")
+    nach_ref = {e["ref"]: e for e in feed["eintraege"]}
+    for g in eingabe["geschichten"]:
+        duenn = [r for r in g["refs"] if nach_ref[r]["duenn"]]
+        if duenn:
+            warnt(f"Titelseite {g['titel'][:40]!r}: Eintraege ohne Zusammenfassung {duenn}")
+        for feld in ("titel", "text", "titel_leicht", "text_leicht"):
+            if not g.get(feld):
+                fehlt(f"Titelseite {g['titel'][:40]!r}: Feld {feld} fehlt")
+            treffer = BEHAUPTET_BESCHLUSS.search(g.get(feld) or "")
+            if treffer:
+                fehlt(f"Titelseite {g['titel'][:40]!r}: {feld} behauptet ein Ergebnis ({treffer.group(0)!r})")
+        for satz in filter(None, (x.strip() for x in re.split(r"[.!?]", g.get("text_leicht") or ""))):
+            if len(satz.split()) > 14:
+                warnt(f"Titelseite Einfache Sprache: Satz mit {len(satz.split())} Woertern: {satz[:50]!r}")
+        if g.get("faden") and not os.path.exists(os.path.join(wurzel, g["faden"] + "-faden.html")):
+            fehlt(f"Titelseite: {g['faden']}-faden.html gibt es nicht")
+    gezeigt = next(e["datum"] for e in feed["eintraege"] if e.get("sitzung_kennung") == eingabe["sitzung_kennung"])
+    neuer = sorted({e["datum"] for e in feed["eintraege"]
+                    if e["gremium"] == "Stadtrat" and e["quelle"] == "stadt"
+                    and gezeigt < e["datum"] <= feed["feed_gebaut_am"] and not e["duenn"]})
+    if neuer:
+        warnt(f"Titelseite zeigt den Stadtrat vom {gezeigt}, es gibt neuere Sitzungen {neuer}: "
+              "data/titelseite.json nachziehen")
+
+
 def p_abdeckung(roh, feed):
     """
     Jeder Sachpunkt ist entweder im Feed oder aus einem benannten Grund
@@ -994,6 +1040,7 @@ def main():
     p_ketten(feed)
     p_orte(feed)
     p_oberflaeche(feed)
+    p_titelseite(feed)
     gruende = p_abdeckung(roh, feed["eintraege"])
 
     print("Abdeckung aller Tagesordnungspunkte")

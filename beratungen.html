@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Erzwingt technisch, was Datenschutz und Impressum versprechen: keine
+     Drittressourcen, kein Nachladen von fremden Servern. Deckt auch den Fall
+     ab, dass ein kuenftiger Datenfehler eine externe URL in href/src schleust
+     — 'self' laesst nur Ressourcen von dieser Seite selbst zu. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://mnkeller.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Alle Beratungen aus dem Rathaus — PapierPanther Ingolstadt</title>
+<meta name="description" content="Alle Themen aus Stadtrat, Ausschüssen und Bezirksausschüssen in Ingolstadt seit November 2023: verständlich zusammengefasst, filterbar nach Bezirk, Lebenslage und Stand.">
+<link rel="canonical" href="https://schanzer-papierpanther.de/beratungen.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PapierPanther Ingolstadt">
+<meta property="og:url" content="https://schanzer-papierpanther.de/beratungen.html">
+<meta property="og:title" content="Alle Beratungen aus dem Rathaus — PapierPanther Ingolstadt">
+<meta property="og:description" content="Alle Themen aus Stadtrat, Ausschüssen und Bezirksausschüssen in Ingolstadt seit November 2023: verständlich zusammengefasst, filterbar nach Bezirk, Lebenslage und Stand.">
+<meta property="og:image" content="https://schanzer-papierpanther.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alle Beratungen aus dem Rathaus — PapierPanther Ingolstadt">
+<meta name="twitter:description" content="Alle Themen aus Stadtrat, Ausschüssen und Bezirksausschüssen in Ingolstadt seit November 2023: verständlich zusammengefasst, filterbar nach Bezirk, Lebenslage und Stand.">
+<meta name="twitter:image" content="https://schanzer-papierpanther.de/vorschau.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003E59'/%3E%3Cg transform='translate%286 8%29 scale%281.3%29'%3E%3Cpath d='M12.6 15 L9 4.5 L18.2 10.4 Z' fill='%23fff'/%3E%3Cpath d='M27.4 15 L31 4.5 L21.8 10.4 Z' fill='%23fff'/%3E%3Cellipse cx='20' cy='21' rx='11.5' ry='11' fill='%23fff'/%3E%3Ccircle cx='16' cy='19.5' r='2' fill='%23003E59'/%3E%3Ccircle cx='24' cy='19.5' r='2' fill='%23003E59'/%3E%3Cpath d='M18.4 24.2l1.6 2.2 1.6-2.2z' fill='%23B00E2B'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="schrift/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="schrift.css">
+<link rel="stylesheet" href="basis.css">
+<style>
+  /* Die Startseite hat ein eigenes Layout: Abschnitte laufen ueber die volle
+     Breite und setzen ihre Abstaende selbst, die Fusszeile ist ein Textblock.
+     Deshalb hier die beiden Vorgaben aus basis.css zurueckgenommen. */
+  main { padding: 0; }
+  .site-footer .container { display: block; }
+  :root {
+    /* War #7e8f98 (3.1:1), dann #63737b (4.28:1 auf --bg-warm — verfehlte AA
+       knapp auf dem waermeren Hintergrund). Jetzt auf 4.86:1 gegen --bg-warm
+       gedunkelt, WCAG 2.1 AA (4.5:1) mit Marge auf allen drei Hintergruenden. */
+    /* War #cfc9be (nur ~1.6:1 als UI-Rahmen) — auf 3:1 gedunkelt, das
+       WCAG-Minimum fuer sichtbare Bedienelement-Grenzen (1.4.11). */
+    --chip-lebenslage-bg: #e3f0f2;
+    --chip-lebenslage-tx: #14505c;
+    --chip-ort-bg: #e9eef5;
+    --chip-ort-tx: #2f5480;
+    --chip-anlass-bg: #f9efe2;
+    --chip-anlass-tx: #96551f;
+    --max: 1180px;   /* breiter als einspaltig: Filterspalte plus Feed */
+    --max-text: 780px;
+    --shadow-hover: 0 6px 20px rgba(22,35,43,.09), 0 0 0 1px rgba(22,35,43,.05);
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+  a { color: var(--primary-dark); }
+
+  /* ---------- Header ---------- */
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 1.28rem; font-weight: 700; letter-spacing: -.01em;
+    color: #fff;
+  }
+  .wordmark span { color: #a9c7d6; font-weight: 400; }
+  .header-tag {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .09em;
+    color: #cfe0e8; border: 1px solid rgba(255,255,255,.35);
+    padding: .15rem .45rem; border-radius: 4px;
+  }
+  .header-spacer { margin-left: auto; }
+  .header-link { font-size: .82rem; color: #cfe0e8; text-decoration: none; }
+  .header-link:hover { color: #fff; text-decoration: underline; }
+
+  /* ---------- Prototyp-Banner ---------- */
+  .disclaimer {
+    background: var(--warn-bg);
+    border-bottom: 1px solid var(--warn-border);
+    color: var(--warn-tx);
+    font-size: .74rem;
+    padding: .5rem 0;
+  }
+  /* Lesbare Zeilenlaenge, obwohl der Rahmen jetzt breiter ist */
+  .disclaimer p { max-width: var(--max-text); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 3.5rem 0 2.5rem; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+    line-height: 1.22; font-weight: 700; letter-spacing: -.02em;
+    max-width: 24ch;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-mascot {
+    float: right; width: 108px; height: 108px; margin: -1.5rem 0 1rem 1.5rem;
+    opacity: .92;
+  }
+  @media (max-width: 620px) { .hero-mascot { display: none; } }
+  .hero p {
+    margin-top: 1.1rem; font-size: 1.05rem; color: var(--text-muted);
+    max-width: 62ch;
+  }
+  .hero-stats {
+    margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0 2.25rem;
+    border-top: 1px solid var(--border); padding-top: 1.25rem;
+  }
+  .stat { padding: .2rem 0; }
+  .stat-num {
+    font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+    color: var(--primary); line-height: 1.1;
+  }
+  .stat-label { font-size: .68rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ---------- Arbeitsflaeche: Filterspalte neben dem Feed ----------
+     Bewusst zweispaltig statt Filterband ueber der Liste: bei 880 Eintraegen
+     will man beim Blaettern nachjustieren, ohne nach oben zu springen. */
+  .arbeitsflaeche { padding: 2.25rem 0 3.5rem; }
+  .arbeitsflaeche .container {
+    display: grid; gap: 2.5rem;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+  }
+  .filter-spalte {
+    position: sticky; top: 5rem;
+    max-height: calc(100vh - 7rem); overflow-y: auto;
+    padding-right: .5rem;
+  }
+  .filters-head { margin-bottom: 1.25rem; }
+  .filters-head h2 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+  .filters-hint { display: block; font-size: .8rem; color: var(--text-faint); margin-top: .15rem; }
+  .btn-reset {
+    margin-top: .6rem; background: none; border: 1px solid var(--border-strong);
+    color: var(--text-muted); font: inherit; font-size: .78rem;
+    padding: .28rem .7rem; border-radius: 999px; cursor: pointer;
+  }
+  .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-grid { display: flex; flex-direction: column; gap: 1.35rem; }
+  .filter-group h3 {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--text-faint); margin-bottom: .5rem; font-weight: 600;
+    padding-bottom: .3rem; border-bottom: 1px solid var(--border);
+  }
+
+  /* Toggle fuer die Filterliste: nur auf schmalen Breiten sichtbar. Auf dem
+     Desktop bleibt die Filterspalte immer offen, dafuer existiert der Knopf
+     dort gar nicht im Layout. */
+  .filter-toggle-row { display: none; }
+
+  @media (max-width: 900px) {
+    .arbeitsflaeche .container { grid-template-columns: 1fr; gap: 1.75rem; }
+    .filter-spalte {
+      position: static; max-height: none; overflow: visible;
+      background: var(--bg-warm); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.1rem 1.2rem;
+    }
+    .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    /* Eingeklappt beginnt die Seite: bei 42 Chips sonst drei Bildschirmhoehen
+       Scrollen, bevor der erste Eintrag zu sehen ist. */
+    .filter-toggle-row { display: block; margin-top: .9rem; }
+    .btn-filter-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: .5rem; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+      background: #fff; border: 1px solid var(--border-strong); border-radius: 8px;
+      padding: .65rem .9rem; color: var(--text);
+    }
+    .btn-filter-toggle:hover { border-color: var(--primary); }
+    .btn-filter-toggle .chevron { transition: transform .15s ease; font-size: .8em; }
+    .btn-filter-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .filter-aktiv-zusammenfassung {
+      margin-top: .5rem; font-size: .82rem; color: var(--text-muted);
+    }
+    .filter-aktiv-zusammenfassung:empty { display: none; }
+    .filter-spalte:not(.offen) .filter-grid { display: none; }
+  }
+  .filter-opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip-btn {
+    font: inherit; font-size: .84rem; cursor: pointer;
+    border-radius: 999px; padding: .28rem .7rem;
+    border: 1px solid transparent; background: #fff;
+    border-color: var(--border-strong); color: var(--text-muted);
+    transition: all .12s ease;
+  }
+  .chip-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+  .chip-btn[aria-pressed="true"] {
+    background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 500;
+  }
+  /* Volltonfarbe statt opacity: die alte .55-Deckkraft druckte die Zahl
+     unter 4.5:1 Kontrast (Fund aus der Barrierefreiheits-Pruefung). */
+  .chip-btn .count { font-size: .78em; margin-left: .3em; color: var(--text-muted); }
+  .chip-btn[aria-pressed="true"] .count { color: rgba(255,255,255,.85); }
+
+  /* ---------- Feed ---------- */
+  .feed-count { font-size: .88rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .feed { display: flex; flex-direction: column; gap: 1rem; }
+  /* Farbige Kante statt gleichfoermiger Karten: Stadtrat und Bezirks-
+     ausschuss sind so schon beim Ueberfliegen auseinanderzuhalten. */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 3px var(--radius) var(--radius) 3px; box-shadow: var(--shadow);
+    padding: 1.4rem 1.5rem;
+    transition: box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+  .card.quelle-bza { border-left-color: #2c6146; }
+  .card.quelle-bezirk_obb { border-left-color: #5a3d99; }
+  .card-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
+  .card-date { font-size: .78rem; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+  .card-gremium {
+    font-size: .78rem; color: var(--text-muted);
+    padding-left: .6rem; border-left: 1px solid var(--border-strong);
+  }
+  .card h3 {
+    font-family: var(--font-display); font-size: 1.22rem; line-height: 1.32;
+    font-weight: 700; letter-spacing: -.01em; margin-bottom: .5rem;
+  }
+  .card-text { color: var(--text-muted); font-size: .96rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
+  .chip {
+    font-size: .76rem; padding: .18rem .55rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .chip.lebenslage { background: var(--chip-lebenslage-bg); color: var(--chip-lebenslage-tx); }
+  .chip.bezirk { background: var(--chip-ort-bg); color: var(--chip-ort-tx); }
+  .chip.anlass { background: var(--chip-anlass-bg); color: var(--chip-anlass-tx); }
+
+  .card-orig { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: .8rem; }
+  .card-orig summary {
+    cursor: pointer; font-size: .8rem; color: var(--text-faint);
+    list-style: none; display: flex; align-items: center; gap: .35rem;
+  }
+  .card-orig summary::-webkit-details-marker { display: none; }
+  .card-orig summary::before { content: '▸'; font-size: .75em; transition: transform .15s; }
+  .card-orig[open] summary::before { transform: rotate(90deg); }
+  .card-orig summary:hover { color: var(--primary); }
+  .orig-body { margin-top: .7rem; font-size: .86rem; color: var(--text-muted); }
+  .orig-label {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--text-faint); display: block; margin-bottom: .15rem;
+  }
+  .orig-title { font-style: italic; margin-bottom: .8rem; }
+  .quellen { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .quelle-link {
+    font-size: .78rem; text-decoration: none; color: var(--primary-dark);
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    padding: .22rem .55rem; background: var(--bg);
+  }
+  .quelle-link:hover { border-color: var(--primary); background: #fff; }
+  .quelle-link::after { content: ' ↗'; opacity: .5; font-size: .9em; }
+
+  /* Herkunft und Entwurfsmarkierung im Kartenkopf */
+  .herkunft {
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .06em;
+    padding: .1rem .4rem; border-radius: 4px; white-space: nowrap;
+  }
+  .herkunft.stadt { background: #eef1f6; color: #2f4a70; }
+  .herkunft.bza { background: #e6f0ea; color: #2c6146; }
+  .herkunft.bezirk_obb { background: #ece6f7; color: #5a3d99; }
+  .herkunft.entwurf { background: var(--warn-bg); color: var(--warn-tx); }
+
+  /* Stand der Beratung */
+  .stand {
+    display: inline-block; margin-top: .8rem;
+    font-size: .8rem; font-weight: 500;
+    padding: .2rem .6rem; border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  /* Vier Hinweise statt sieben Verfahrensstaende (feed_bauen.py::STATUS_*).
+     Farbe nach Handlungsrelevanz: offen = warm (man kann noch mitreden),
+     entschieden = gruen/rot, Protokoll = blau, Information = grau. */
+  .status-offen { background: #fdf3e0; color: #8a4a12; border-color: #96551f50; font-weight: 600; }
+  .status-entschieden { background: #eaf4ec; color: #1e6b3a; border-color: #1e6b3a30; }
+  .status-entschieden.abgelehnt { background: #fbeaec; color: var(--accent); border-color: #b00e2b30; }
+  .status-protokoll { background: #eef1f6; color: #2f4a70; border-color: #2f4a7030; }
+  .status-info { background: #f3f1ec; color: #4a4a4a; border-color: #4a4a4a40; }
+
+  /* Woertlicher Beschlusstext aus der Niederschrift — bewusst optisch von
+     der redaktionellen Zusammenfassung (.card-text) abgesetzt, damit klar
+     bleibt: das ist Originalzitat, nicht unsere Formulierung. */
+  .beschluss-original {
+    margin-top: .6rem; padding: .7rem .9rem; border-radius: 8px;
+    background: var(--bg-warm); border-left: 3px solid var(--border-strong);
+    font-size: .86rem; color: var(--text-muted);
+  }
+  .beschluss-original summary {
+    cursor: pointer; font-size: .78rem; font-weight: 600;
+    color: var(--text-faint); text-transform: uppercase; letter-spacing: .03em;
+  }
+  .beschluss-original p { margin-top: .5rem; }
+
+  .ortsvermerk { margin-top: .6rem; font-size: .84rem; color: var(--text-muted); }
+  /* Orte aus data/orte.js: jeder Name ist ein Knopf und zeigt, was sonst noch dort war */
+  .ort-knopf, .sammel-liste .verlauf-knopf, .vorgang button {
+    font: inherit; font-size: .82rem; cursor: pointer; background: #fff; color: var(--primary-dark);
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: .12rem .6rem; margin: .1rem .25rem .1rem 0;
+  }
+  .ort-knopf:hover, .sammel-liste .verlauf-knopf:hover, .vorgang button:hover { border-color: var(--primary); background: var(--bg-warm); }
+  .ort-knopf:focus-visible, .verlauf-knopf:focus-visible, .vorgang button:focus-visible,
+  .bezirk-kopf-aktionen button:focus-visible, #naehe-vorschlaege button:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .ort-weit { font-size: .78rem; color: var(--text-faint); }
+  .sammel-text { min-width: 0; }
+  .sammel-text .ortsvermerk { margin-top: .15rem; font-size: .8rem; }
+  /* Zahlen zum Ort (Unfallatlas) und Verlauf eines Vorgangs: abgesetzt wie der Beschlusstext */
+  .kontext, .vorgang {
+    margin-top: .8rem; padding: .6rem .9rem; font-size: .86rem; color: var(--text-muted);
+    background: var(--bg-warm); border-left: 3px solid var(--border-strong); border-radius: 0 6px 6px 0;
+  }
+  .kontext strong, .vorgang strong { color: var(--text); font-weight: 600; }
+  .kontext ul, .vorgang ol { margin: .3rem 0 .2rem 1.1rem; }
+  .kontext li, .vorgang li { margin-bottom: .15rem; }
+  .kontext .quelle, .vorgang .quelle { font-size: .78rem; color: var(--text-faint); margin-top: .3rem; }
+  .vorgang li.hier { color: var(--text); font-weight: 600; }
+  .orts-kopf ul { margin: .4rem 0 0 1.1rem; font-size: .88rem; color: var(--text-muted); }
+  .orts-kopf li { margin-bottom: .2rem; }
+  .orts-kopf .klein { font-size: .78rem; color: var(--text-faint); }
+  .orts-kopf h3 { font-size: .95rem; margin-top: .9rem; }
+
+  /* ---------- In meiner Naehe ---------- */
+  .naehe-box { margin-bottom: 1.25rem; }
+  .naehe-box[hidden] { display: none; }
+  .naehe-box label, #naehe-radius-label {
+    display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--text-faint); margin-bottom: .4rem; font-weight: 600;
+  }
+  .naehe-feld { position: relative; }
+  #naehe-vorschlaege {
+    list-style: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #fff;
+    border: 1px solid var(--border-strong); border-top: 0; border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 20px rgba(22,35,43,.14);
+  }
+  #naehe-vorschlaege button {
+    display: block; width: 100%; text-align: left; font: inherit; font-size: .9rem;
+    background: none; border: 0; padding: .5rem .7rem; cursor: pointer; color: var(--text);
+  }
+  #naehe-vorschlaege button:hover, #naehe-vorschlaege button:focus-visible { background: var(--bg-warm); }
+  .naehe-radius { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .6rem; }
+  #naehe-radius-label { margin: 0 .3rem 0 0; }
+  .naehe-klein { font-size: .76rem; color: var(--text-faint); margin-top: .45rem; }
+
+  /* Beratungsweg im aufgeklappten Bereich */
+  .weg { margin: .5rem 0 .3rem 1.1rem; font-size: .84rem; }
+  .weg li { margin-bottom: .3rem; }
+  .weg-rolle { font-weight: 600; color: var(--text); }
+  .weg-link { font-size: .95em; }
+  .weg-hinweis {
+    font-size: .78rem; color: var(--text-faint);
+    margin: .3rem 0 .9rem; padding-left: .6rem;
+    border-left: 2px solid var(--border-strong);
+  }
+
+  .pruefen { margin-top: .9rem; }
+  .pruef-link {
+    display: inline-block; font-size: .82rem; font-weight: 500;
+    text-decoration: none; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 6px;
+    padding: .3rem .7rem; background: #fbe9ec;
+  }
+  .pruef-link:hover { background: var(--accent); color: #fff; }
+  .pruef-link::after { content: ' ↗'; opacity: .6; font-size: .9em; }
+
+  /* Beschlussergebnis: Die Niederschrift ist der einzige Beleg dafuer, wie
+     tatsaechlich abgestimmt wurde. Liegt sie noch nicht vor, steht dort der
+     Grund statt gar nichts. */
+  .beschluss {
+    display: inline-block; margin: .9rem .5rem 0 0; font-size: .82rem;
+    font-weight: 500; text-decoration: none; color: #2c6146;
+    border: 1px solid #2c6146; border-radius: 6px;
+    padding: .3rem .7rem; background: #eef4f0;
+  }
+  .beschluss:hover { background: #2c6146; color: #fff; }
+  .beschluss::after { content: ' ↗'; opacity: .6; font-size: .9em; }
+  .beschluss-offen {
+    display: block; margin-top: .7rem; font-size: .8rem; color: var(--text-faint);
+  }
+
+  .leer { text-align: center; padding: 3rem 1rem; color: var(--text-faint); }
+  .leer code { background: var(--bg-warm); padding: .1rem .35rem; border-radius: 4px; font-size: .92em; }
+
+  .btn-mehr {
+    font: inherit; font-size: .9rem; cursor: pointer; align-self: center;
+    margin-top: .75rem; padding: .6rem 1.4rem; border-radius: 999px;
+    background: #fff; border: 1px solid var(--border-strong); color: var(--primary-dark);
+    transition: all .12s ease;
+  }
+  .btn-mehr:hover { border-color: var(--primary); background: var(--bg-warm); }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    border-top: 1px solid var(--border); background: var(--bg-warm);
+    padding: 2.5rem 0; font-size: .85rem; color: var(--text-muted);
+  }
+  .site-footer h2 { font-family: var(--font-display); font-size: 1rem; color: var(--text); margin-bottom: .6rem; }
+  .site-footer p { max-width: 68ch; margin-bottom: .8rem; }
+  .footer-meta { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); font-size: .8rem; color: var(--text-faint); }
+  .footer-recht {
+    margin-top: 1.25rem; padding-top: 1.25rem;
+    border-top: 1px solid var(--border-strong);
+    display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .85rem;
+  }
+  .footer-recht a { color: var(--primary-dark); }
+  .footer-dank {
+    margin-top: 1.25rem; font-size: .82rem; color: var(--text-faint);
+    max-width: 68ch;
+  }
+  .footer-dank a { color: var(--primary-dark); }
+
+  @media (max-width: 620px) {
+    .hero { padding: 2.5rem 0 1.75rem; }
+    .hero-stats { gap: 0 1.5rem; }
+    .card { padding: 1.2rem 1.15rem; }
+  }
+
+  /* ---------- Freitextsuche ---------- */
+  .search-box { margin-bottom: 1.25rem; }
+  .search-box label {
+    display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--text-faint); margin-bottom: .4rem; font-weight: 600;
+  }
+  .search-input {
+    width: 100%; font: inherit; font-size: .92rem; padding: .55rem .7rem;
+    border: 1px solid var(--border-strong); border-radius: 8px;
+    background: #fff; color: var(--text);
+  }
+  .search-input::placeholder { color: var(--text-faint); }
+
+  /* Sichtbarer Fokusring auf allen interaktiven Elementen — wichtig fuer
+     Tastaturbedienung, siehe Barrierefreiheits-Hinweise im Toolkit. */
+  .btn-leicht:focus-visible,
+  .search-input:focus-visible,
+  .chip-btn:focus-visible,
+  .btn-reset:focus-visible,
+  .btn-mehr:focus-visible,
+  .btn-filter-toggle:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  .card h3:focus-visible,
+  .skip-link:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  /* Nach "Weitere anzeigen" bekommt die naechste neue Karte programmatisch
+     den Fokus (siehe fokusNachRender) — auch ohne :focus-visible-Heuristik
+     soll sie erkennbar markiert sein. */
+  .card h3:focus {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .header-link:focus-visible, .btn-leicht:focus-visible { outline-color: #fff; }
+
+  /* ---------- Bezirksansicht: Kopf ueber dem Feed ---------- */
+  .bezirk-kopf {
+    background: var(--card); border: 1px solid var(--border);
+    border-top: 4px solid var(--primary); border-radius: var(--radius);
+    padding: 1.2rem 1.4rem; margin-bottom: 1.25rem; box-shadow: var(--shadow);
+  }
+  .bezirk-kopf h2 {
+    font-family: var(--font-display); font-size: 1.45rem; line-height: 1.25;
+    font-weight: 700; margin-bottom: .35rem;
+  }
+  .bezirk-kopf h2:focus { outline: none; }
+  .bezirk-kopf p { color: var(--text-muted); font-size: .92rem; margin-top: .35rem; }
+  .bezirk-kopf .termin { color: var(--text); }
+  .bezirk-kopf-aktionen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+  .bezirk-kopf-aktionen button, .bezirk-kopf-aktionen a {
+    font: inherit; font-size: .82rem; cursor: pointer; text-decoration: none;
+    background: #fff; color: var(--primary-dark);
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: .3rem .8rem;
+  }
+  .bezirk-kopf-aktionen button:hover, .bezirk-kopf-aktionen a:hover { border-color: var(--primary); }
+
+  /* ---------- Gebuendelte Titel-Eintraege ----------
+     Punkte, zu denen es nur den Titel aus der Tagesordnung gibt, stehen
+     nicht als volle Karte da (die versprach mehr, als sie hielt), sondern
+     als kompakte Liste je Sitzung. */
+  .card-sammel { padding: 1.1rem 1.5rem; }
+  .card-sammel h3 { font-size: 1.02rem; margin-bottom: .4rem; }
+  .sammel-liste { list-style: none; margin: .2rem 0 0; }
+  .sammel-liste li {
+    padding: .35rem 0; border-bottom: 1px solid var(--border);
+    font-size: .92rem; display: flex; justify-content: space-between; gap: .8rem;
+  }
+  .sammel-liste li:last-child { border-bottom: none; }
+  .sammel-liste a { color: var(--primary-dark); text-decoration: none; font-size: .8rem; white-space: nowrap; }
+  .sammel-liste a:hover { text-decoration: underline; }
+  .sammel-liste a::after { content: ' ↗'; opacity: .5; }
+  .sammel-hinweis { font-size: .78rem; color: var(--text-faint); margin-top: .6rem; }
+
+  .leicht-hinweis {
+    font-size: .78rem; color: var(--text-faint); font-style: italic;
+    margin-top: .35rem;
+  }
+
+  /* Skip-Link: unsichtbar, bis er per Tab fokussiert wird. Ohne ihn muessten
+     Tastaturnutzer:innen erst durch alle 42 Filter-Chips, bevor sie am Inhalt
+     sind (WCAG 2.4.1). */
+
+  /* ---------- Auf einen Blick, Themen, Liste ---------- */
+  .hero { padding: 2.6rem 0 1.6rem; }
+  .hero p { font-size: 1.08rem; }
+  .site-footer .hero-stats { margin: 1rem 0 1.5rem; }
+  /* Ebenen-Schalter direkt unter dem Seitenkopf */
+  .ebenen { padding: 0 0 1.6rem; }
+  .ebenen .container { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+  .ebenen-titel { font-family: var(--font-body); font-size: .9rem; font-weight: 600; color: var(--text-muted); margin: 0; }
+  .ebenen-hinweis { flex-basis: 100%; font-size: .82rem; color: var(--text-faint); margin: 0; max-width: 70ch; }
+  .ebenen-hinweis:empty { display: none; }
+  .titel-umschalter { background: none; border: none; padding: 0; font: inherit; font-size: .84rem;
+    color: var(--primary-dark); text-decoration: underline; cursor: pointer; margin: -.4rem 0 1rem; }
+
+  .abschnitt-titel { font-family: var(--font-display); font-size: 1.5rem; color: var(--primary-dark); margin-bottom: .8rem; }
+  .liste-kopf { display: block !important; padding-top: 1.2rem; }
+  .liste-kopf .abschnitt-titel { margin-bottom: .1rem; }
+  .liste-unter { color: var(--text-muted); font-size: .92rem; margin-bottom: 1.1rem; }
+  .btn-mehr-filter { align-self: flex-start; background: none; border: 1px dashed var(--border-strong);
+    border-radius: 999px; padding: .4rem .9rem; font: inherit; font-size: .84rem; cursor: pointer; color: var(--primary-dark); }
+  .btn-mehr-filter:hover { background: var(--bg-warm); }
+  .filter-mehr { display: flex; flex-direction: column; gap: 1.35rem; }
+  .filter-mehr[hidden] { display: none; }
+  .chip-btn .nr { font-weight: 700; margin-right: .25em; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="container">
+    <svg class="logo-mark" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M12.6 15 L9 4.5 L18.2 10.4 Z" fill="#fff"/>
+      <path d="M27.4 15 L31 4.5 L21.8 10.4 Z" fill="#fff"/>
+      <ellipse cx="20" cy="21" rx="11.5" ry="11" fill="#fff"/>
+      <circle cx="16" cy="19.5" r="2" fill="#003E59"/>
+      <circle cx="24" cy="19.5" r="2" fill="#003E59"/>
+      <path d="M18.4 24.2l1.6 2.2 1.6-2.2z" fill="#B00E2B"/>
+    </svg>
+    <a class="wordmark" href="index.html">PapierPanther <span>Ingolstadt</span></a>
+    <button class="btn-leicht" id="btn-leicht" type="button" aria-pressed="false">Einfache Sprache</button>
+  </div>
+</header>
+
+<div class="disclaimer" role="region" aria-label="Hinweis zu diesem Angebot">
+  <div class="container">
+    <p id="disclaimer-text"><strong>Privates Projekt, kein Angebot der Stadt.</strong> Die Zusammenfassungen entstehen mit KI-Unterstützung und können Fehler enthalten – verbindlich ist das verlinkte Original. <a href="#transparenz">Mehr dazu</a></p>
+  </div>
+</div>
+
+<main id="hauptinhalt">
+
+  <section class="hero">
+    <div class="container">
+      <svg class="hero-mascot" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M84 73c11 1 22 9 24 23-2-1-16-19-24-23z" fill="#B00E2B"/>
+        <ellipse cx="58" cy="80" rx="34" ry="29" fill="#003E59"/>
+        <rect x="34" y="88" width="46" height="30" rx="4" fill="#f1efe9"/>
+        <line x1="41" y1="97" x2="73" y2="97" stroke="#cfc9be" stroke-width="2.5"/>
+        <line x1="41" y1="104" x2="73" y2="104" stroke="#cfc9be" stroke-width="2.5"/>
+        <line x1="41" y1="111" x2="63" y2="111" stroke="#cfc9be" stroke-width="2.5"/>
+        <ellipse cx="34" cy="98" rx="8" ry="6" fill="#003E59"/>
+        <ellipse cx="82" cy="98" rx="8" ry="6" fill="#003E59"/>
+        <circle cx="58" cy="42" r="27" fill="#003E59"/>
+        <path d="M38 24 L31 9 L48 20 Z" fill="#003E59"/>
+        <path d="M78 24 L85 9 L68 20 Z" fill="#003E59"/>
+        <ellipse cx="58" cy="52" rx="14" ry="10" fill="#f1efe9"/>
+        <ellipse cx="46" cy="40" rx="5.5" ry="6.5" fill="#f1efe9"/>
+        <ellipse cx="70" cy="40" rx="5.5" ry="6.5" fill="#f1efe9"/>
+        <circle cx="47" cy="41" r="2.6" fill="#003E59"/>
+        <circle cx="69" cy="41" r="2.6" fill="#003E59"/>
+        <path d="M55 51l3 4 3-4z" fill="#B00E2B"/>
+      </svg>
+      <h1 id="hero-h1">Alle Beratungen <em>aus dem Rathaus</em></h1>
+      <p id="hero-p">
+        Jeder Punkt aus Stadtrat, Ausschüssen und den zwölf Bezirksausschüssen seit November 2023, verständlich zusammengefasst. Suchen Sie nach einem Stichwort oder Ihrer Adresse, oder filtern Sie nach Bezirk, Lebenslage und Stand.
+      </p>
+    </div>
+  </section>
+
+  <!-- Ebenen-Schalter: gilt fuer alles darunter, siehe seiten/index.js::baueEbenen -->
+  <section class="ebenen" aria-labelledby="ebenen-titel">
+    <div class="container">
+      <h2 class="ebenen-titel" id="ebenen-titel">Anzeigen:</h2>
+      <div class="filter-opts" id="ebenen-schalter" role="group" aria-labelledby="ebenen-titel"></div>
+      <p class="ebenen-hinweis" id="ebenen-hinweis" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="arbeitsflaeche" id="filter">
+    <div class="container liste-kopf">
+      <h2 class="abschnitt-titel" id="liste-titel">Alle Einträge</h2>
+      <p class="liste-unter" id="liste-unter"></p>
+    </div>
+    <div class="container">
+      <aside class="filter-spalte">
+        <div class="search-box">
+          <label for="suche" id="suche-label">Suchen</label>
+          <input type="search" id="suche" name="suche" class="search-input"
+                 placeholder="z. B. Kita, Radweg, Piuspark" autocomplete="off">
+        </div>
+        <div class="naehe-box" id="naehe-box" hidden>
+          <label for="naehe-adresse" id="naehe-label">In meiner Nähe</label>
+          <div class="naehe-feld">
+            <input type="search" id="naehe-adresse" name="naehe-adresse" class="search-input"
+                   placeholder="Straße und Hausnummer" autocomplete="off" aria-controls="naehe-vorschlaege">
+            <ul id="naehe-vorschlaege" hidden></ul>
+          </div>
+          <div class="naehe-radius" id="naehe-radius" role="group" aria-labelledby="naehe-radius-label">
+            <span id="naehe-radius-label">Umkreis</span>
+          </div>
+          <p class="naehe-klein" id="naehe-klein"></p>
+        </div>
+        <div class="filters-head">
+          <h2 id="filters-head-h2">Wonach möchten Sie schauen?</h2>
+          <span class="filters-hint" id="filters-hint">Mehreres auswählbar</span>
+          <button class="btn-reset" id="btn-reset" type="button">Auswahl zurücksetzen</button>
+        </div>
+        <div class="filter-toggle-row">
+          <button class="btn-filter-toggle" id="btn-filter-toggle" type="button"
+                  aria-expanded="false" aria-controls="filter-grid">
+            <span id="filter-toggle-label">Filter anzeigen</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <p class="filter-aktiv-zusammenfassung" id="filter-aktiv-zusammenfassung"></p>
+        </div>
+        <div class="filter-grid" id="filter-grid"></div>
+      </aside>
+
+      <div class="feed-spalte">
+        <div class="bezirk-kopf" id="bezirk-kopf" hidden></div>
+        <div class="bezirk-kopf orts-kopf" id="orts-kopf" hidden></div>
+        <p class="feed-count" id="feed-count" aria-live="polite"></p>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="transparenz">
+  <div class="container">
+    <h2 id="footer-h2">Wie das hier funktioniert</h2>
+    <div class="hero-stats" id="hero-stats"></div>
+    <p id="footer-p1">
+      Alles auf dieser Seite stammt aus dem Ratsinfoportal der Stadt Ingolstadt
+      — den öffentlich einsehbaren Sitzungskalendern, Tagesordnungen und
+      Vorlagen. Ein Programm liest sie regelmäßig aus, fasst die Punkte
+      mit KI-Unterstützung zusammen und ordnet ihnen Schlagworte zu: für wen es interessant ist, wo
+      es passiert, worum es geht.
+    </p>
+    <p id="footer-p2">
+      <strong>Ich sehe nur einen Teil davon durch, deshalb können Fehler vorkommen.</strong> Was auf den Unterseiten steht, habe ich durchgesehen; die Einträge in der Liste entstehen automatisch und sind nicht einzeln geprüft.
+      Die Zusammenfassungen ersetzen deshalb nicht das Originaldokument,
+      sondern führen dorthin. Bei jedem Eintrag ist die Quelle einen Klick
+      entfernt.
+    </p>
+    <p id="footer-p3">
+      <strong>Wie aus einem Tagesordnungspunkt ein Eintrag wird,</strong> zeigt
+      eine Fabrik Station für Station: <a href="so-funktionierts.html">So funktioniert’s</a>.
+    </p>
+    <p id="footer-p4">
+      <strong>Etwas gefunden, das nicht stimmt?</strong> Über
+      <a href="impressum.html">das Impressum</a> erreichen Sie mich — Hinweise
+      auf Fehler sind ausdrücklich erwünscht und helfen mir, die Seite zu verbessern.
+    </p>
+    <p class="footer-meta" id="footer-meta"></p>
+    <p class="footer-dank" id="footer-dank">
+      PapierPanther folgt der Idee von
+      <a href="https://igorschwarzmann.com/meinbezirk/toolkit/" rel="noopener noreferrer" target="_blank">MeinBezirk</a>,
+      einem Toolkit von Igor Schwarzmann für kommunale Transparenz.
+    </p>
+    <div class="footer-recht">
+      <a href="impressum.html" id="footer-link-impressum">Impressum</a>
+      <a href="datenschutz.html" id="footer-link-datenschutz">Datenschutz</a>
+    <a href="barrierefreiheit.html">Barrierefreiheit</a>
+      <a href="https://github.com/mnkeller/papierpanther" rel="noopener noreferrer" target="_blank" id="footer-link-quellcode">Quellcode<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+      <a href="https://www.ingolstadt.de/Rathaus/Aktuelles/Newsletter/" rel="noopener noreferrer" target="_blank">Offizieller Newsletter der Stadt<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Die Feed-Daten liegen in data/feed.js und werden von
+     scraper/feed_bauen.py erzeugt. Klassisches <script src>, damit die
+     Seite auch per Doppelklick (file://) funktioniert. -->
+<script src="data/feed.js"></script>
+<script src="data/orte.js"></script>
+<script src="seiten/hilfen.js"></script>
+<script src="seiten/beratungen.js?v=2026-12-14"></script>
+<script src="kopf.js" defer></script>
+<script src="grafik/kern.js?v=2026-12-14" defer></script>
+<script src="zaehler.js" defer></script>
+</body>
+</html>

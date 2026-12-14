@@ -841,6 +841,9 @@ def main():
         f.write("window.FEED = " + json.dumps(ausgabe, ensure_ascii=False) + ";\n")
     print(f"Geschrieben: {js_pfad} ({os.path.getsize(js_pfad) // 1024} KB)")
     fabrik_js_schreiben(ausgabe)
+    # Die Startseite laedt nur diesen kleinen Auszug, nicht die ganze feed.js.
+    from titelseite_bauen import schreiben as titelseite_schreiben
+    titelseite_schreiben(ausgabe)
 
     st = ausgabe["statistik"]
     print(

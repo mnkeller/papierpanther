@@ -81,12 +81,12 @@
       l: '<strong>Diese Seite ist nicht von der Stadt.</strong> Ein Computer schreibt die Texte. Dabei können Fehler passieren. Das Original ist immer verlinkt. <a href="#transparenz">Mehr dazu</a>'
     },
     heroH1: {
-      n: 'Schanzer Stadtpolitik —<br><em>mit einem Klick. Auf einen Blick.</em>',
-      l: 'Stadt-Politik in Ingolstadt — <em>leicht erklärt.</em>'
+      n: 'Alle Beratungen <em>aus dem Rathaus</em>',
+      l: 'Alle Themen <em>aus dem Rat-Haus</em>'
     },
     heroP: {
-      n: 'Ob Fahrradbügel, Kita-Plätze oder Gebühren: Der Stadtrat und die zwölf Bezirksausschüsse behandeln jede Woche Themen, die den Alltag in Ingolstadt betreffen. Alles steht öffentlich im Ratsinfoportal — nur eben verteilt über hunderte Einzelpunkte in Amtssprache. Der PapierPanther sammelt sie ein, fasst sie zusammen und sortiert sie danach, wen sie betreffen.',
-      l: 'Der Stadt-Rat trifft viele Entscheidungen. Die 12 Bezirks-Ausschüsse entscheiden mit. Es geht um Rad-Wege, Kita-Plätze oder Gebühren. Alle Infos stehen im Rats-Info-Portal der Stadt. Aber der Text dort ist schwer zu lesen. Der PapierPanther sammelt die Infos. Er schreibt sie einfacher auf. Er sortiert sie nach Thema.'
+      n: 'Jeder Punkt aus Stadtrat, Ausschüssen und den zwölf Bezirksausschüssen seit November 2023, verständlich zusammengefasst. Suchen Sie nach einem Stichwort oder Ihrer Adresse, oder filtern Sie nach Bezirk, Lebenslage und Stand.',
+      l: 'Hier stehen alle Themen aus dem Stadt-Rat. Und aus den 12 Bezirks-Ausschüssen. Sie können ein Wort suchen. Oder Sie geben Ihre Adresse ein. Oder Sie wählen Ihren Stadt-Teil.'
     },
     bezirkStadtweit: { n: 'Ganz Ingolstadt', l: 'Ganz Ingolstadt' },
     bezirkKopfTitel: { n: '{b}: Das ist hier los', l: '{b}: Das passiert hier' },
@@ -113,18 +113,6 @@
       l: 'Diese Themen sind noch nicht erklärt. Hier steht nur der Name. Der Link führt zum Original.'
     },
     sammelLink: { n: 'Original', l: 'Original' },
-    blickTermine: { n: 'Demnächst', l: 'Bald gibt es diese Treffen' },
-    blickTermineU: { n: 'Die nächsten Sitzungen', l: 'Hier wird beraten' },
-    blickOffen: { n: 'Hier können Sie mitreden', l: 'Hier können Sie mitreden' },
-    blickOffenU: { n: 'Noch nicht entschieden – die nächsten zuerst', l: 'Das ist noch nicht entschieden' },
-    blickEnt: { n: 'Zuletzt entschieden', l: 'Das wurde entschieden' },
-    blickEntU: { n: 'Aus den Protokollen – die erscheinen 4 bis 8 Wochen nach der Sitzung', l: 'Das Protokoll kommt erst einige Wochen nach dem Treffen' },
-    blickAlleTermine: { n: 'Alle Termine ({n})', l: 'Alle Termine ({n})' },
-    blickAlleOffen: { n: 'Alle offenen Punkte ({n})', l: 'Alle offenen Themen ({n})' },
-    blickAlleEnt: { n: 'Alle Entscheidungen ({n})', l: 'Alle Entscheidungen ({n})' },
-    blickTO: { n: 'Tagesordnung', l: 'Die Themen' },
-    blickTOfolgt: { n: 'Tagesordnung folgt', l: 'Themen kommen noch' },
-    blickOriginal: { n: 'Original ansehen', l: 'Original ansehen' },
     mehrFilterAn: { n: 'Mehr Filter: Gremium, Lebenslage, Anlass ▾', l: 'Mehr Auswahl zeigen ▾' },
     mehrFilterAus: { n: 'Weniger Filter ▴', l: 'Weniger Auswahl zeigen ▴' },
     listeTitel: { n: 'Alle Einträge', l: 'Alle Themen' },
@@ -506,7 +494,6 @@
         gezeigt = ERSTE_SEITE;
         baueEbenen();
         baueFilter();      // Zahlen an den Filterchips haengen an der Ebene
-        baueDemnaechst();
         zeichne();
         /* Fokus bleibt auf dem Knopf, obwohl die Leiste neu gebaut wurde */
         var neu = box.querySelectorAll('button')[daten.achsen.ebene.indexOf(wert)];
@@ -683,20 +670,6 @@
     document.getElementById('footer-meta').textContent = txt2;
   }
 
-  /* "Auf einen Blick" (Nutzerfeedback 2026-10-22): drei Fragen statt einer
-     langen Liste -- Was steht an? (Termine, siehe ris_ingolstadt.py::
-     kommende_termine_auslesen und feed_bauen.py), Wo kann ich mitreden?
-     Was wurde entschieden? Die beiden letzten nur Stadt und Bezirks-
-     ausschuesse; Bezirk-Oberbayern-Themen haetten sie sonst gefuellt. */
-  function herkunftLabel(quelle) {
-    if (quelle === 'bza') return txt('herkunftBza');
-    if (quelle === 'bezirk_obb') return txt('herkunftBezirkObb');
-    return txt('herkunftStadt');
-  }
-
-  /* Der Scraper schneidet "Sitzung des/der" ab; der Rest steht im Genitiv
-     ("Ausschusses fuer Sport"). Mit dem mitgelieferten Artikel wird daraus
-     wieder ein vollstaendiger Name. */
   /* Das Portal setzt bei noch unbestaetigten Terminen "- geplanter
      Sitzungstermin -" in das Ortsfeld — das ist kein Ort. */
   function terminEinzelheiten(t) {
@@ -704,129 +677,11 @@
     return [t.zeit, ort].filter(Boolean);
   }
 
-  function sitzungName(t) {
-    return t.artikel ? 'Sitzung ' + t.artikel + ' ' + t.gremium : t.gremium;
-  }
-
   function naechsterBzaTermin(bezirk) {
     var heute = heuteIso();
     return (daten.kommende_termine || []).filter(function (t) {
       return t.quelle === 'bza' && t.datum >= heute && t.gremium.indexOf(bezirk) !== -1;
     })[0] || null;
-  }
-
-  function isoAus(d) { var m = /(\d\d)\.(\d\d)\.(\d{4})/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
-  var WOCHENTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-  function kurzDatum(iso) {
-    var d = new Date(iso + 'T12:00:00');
-    return WOCHENTAG[d.getDay()] + ' ' + iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.';
-  }
-  function zeigeAlle(status) {
-    aktiv.status = [status];
-    mitTiteln = null;
-    /* "Alle offenen Punkte" meint alle, nicht nur die eines Orts oder Vorgangs */
-    ortGewaehlt = null; ketteGewaehlt = ''; naehe = null; naeheTreffer = {};
-    document.getElementById('naehe-adresse').value = '';
-    gezeigt = ERSTE_SEITE;
-    baueFilter();
-    zeichne();
-    scrolleZu(document.getElementById('feed-count'));
-  }
-  function spaltenKopf(box, titel, unter) {
-    box.textContent = '';
-    box.appendChild(el('h2', null, titel));
-    box.appendChild(el('p', 'blick-unter', unter));
-  }
-  function eintragDetails(e, meta, metaKlasse) {
-    var li = el('li');
-    var d = el('details');
-    d.appendChild(el('summary', null, (leicht && e.klartext_titel_leicht) || e.klartext_titel));
-    var text = (leicht && e.klartext_leicht) || e.klartext;
-    if (text) d.appendChild(el('p', null, text));
-    var a = el('a', null, txt('blickOriginal'));
-    a.href = e.vorlage_url || e.sitzung_url; a.target = '_blank'; a.rel = 'noopener';
-    neuerTabHinweis(a);
-    d.appendChild(a);
-    li.appendChild(d);
-    if (meta) li.appendChild(el('span', 'blick-meta ' + (metaKlasse || ''), meta));
-    return li;
-  }
-
-  function baueDemnaechst() {
-    var sektion = document.getElementById('demnaechst');
-    sektion.hidden = false;
-    var heute = heuteIso();
-
-    /* 1. Termine */
-    var tb = document.getElementById('blick-termine');
-    spaltenKopf(tb, txt('blickTermine'), txt('blickTermineU'));
-    var termine = (daten.kommende_termine || []).filter(function (t) { return t.datum >= heute && ebeneAn(t.quelle); });
-    function terminLi(t) {
-      var li = el('li', 'blick-termin');
-      li.appendChild(el('span', 'tag', kurzDatum(t.datum)));
-      li.appendChild(el('span', 'wer', sitzungName(t)));
-      if (t.tagesordnung_url) {
-        var a = el('a', 'to', txt('blickTO'));
-        a.href = t.tagesordnung_url; a.target = '_blank'; a.rel = 'noopener';
-        neuerTabHinweis(a);
-        li.appendChild(a);
-      } else {
-        li.appendChild(el('span', 'to blick-meta', txt('blickTOfolgt')));
-      }
-      return li;
-    }
-    var ul = el('ul', 'blick-liste');
-    termine.slice(0, 5).forEach(function (t) { ul.appendChild(terminLi(t)); });
-    tb.appendChild(ul);
-    if (termine.length > 5) {
-      var mb = el('button', 'blick-mehr', txt('blickAlleTermine').replace('{n}', termine.length));
-      mb.type = 'button';
-      mb.addEventListener('click', function () {
-        termine.slice(5).forEach(function (t) { ul.appendChild(terminLi(t)); });
-        mb.remove();
-      });
-      tb.appendChild(mb);
-    }
-
-    /* 2. Noch offen: mit festem Termin zuerst, naechster zuerst */
-    var ob = document.getElementById('blick-offen');
-    spaltenKopf(ob, txt('blickOffen'), txt('blickOffenU'));
-    var offen = daten.eintraege.filter(function (e) { return e.status === 'Noch offen' && !e.duenn && ebeneAn(e.quelle); });
-    var mitTermin = offen.filter(function (e) { return isoAus(e.stand_datum) >= heute; })
-      .sort(function (a, b) { return isoAus(a.stand_datum) < isoAus(b.stand_datum) ? -1 : 1; });
-    var auswahl = mitTermin.concat(offen.filter(function (e) { return mitTermin.indexOf(e) === -1; })).slice(0, 4);
-    var ul2 = el('ul', 'blick-liste');
-    auswahl.forEach(function (e) {
-      var d = isoAus(e.stand_datum);
-      var meta = d >= heute
-        ? (e.stand === 'Entscheidung geplant' ? 'Entscheidung am ' : (leicht ? 'Besprechung am ' : 'Beratung am ')) + e.stand_datum + ' · ' + e.gremium
-        : e.gremium;
-      ul2.appendChild(eintragDetails(e, meta));
-    });
-    ob.appendChild(ul2);
-    var b2 = el('button', 'blick-mehr', txt('blickAlleOffen').replace('{n}', offen.length));
-    b2.type = 'button';
-    b2.addEventListener('click', function () { zeigeAlle('Noch offen'); });
-    ob.appendChild(b2);
-
-    /* 3. Zuletzt entschieden */
-    var eb = document.getElementById('blick-entschieden');
-    spaltenKopf(eb, txt('blickEnt'), txt('blickEntU'));
-    var ent = daten.eintraege.filter(function (e) { return e.status === 'Entschieden' && !e.duenn && ebeneAn(e.quelle); })
-      .sort(function (a, b) { return isoAus(a.stand_datum) > isoAus(b.stand_datum) ? -1 : 1; });
-    var ul3 = el('ul', 'blick-liste');
-    ent.slice(0, 4).forEach(function (e) {
-      var nein = e.stand === 'Abgelehnt';
-      var teils = e.stand === 'Teilweise beschlossen';
-      var meta = (leicht ? (nein ? 'Nein' : teils ? 'Zum Teil Ja' : 'Ja') : (nein ? 'Abgelehnt' : teils ? 'Teilweise angenommen' : 'Angenommen'))
-        + ' am ' + e.stand_datum;
-      ul3.appendChild(eintragDetails(e, meta, nein ? 'nein' : 'ja'));
-    });
-    eb.appendChild(ul3);
-    var b3 = el('button', 'blick-mehr', txt('blickAlleEnt').replace('{n}', ent.length));
-    b3.type = 'button';
-    b3.addEventListener('click', function () { zeigeAlle('Entschieden'); });
-    eb.appendChild(b3);
   }
 
   function texteAnwenden() {
@@ -991,7 +846,6 @@
     ACHSEN.forEach(function (a) { aktiv[a.key] = []; });
     aktiv.ebene = ebeneStandard();
     baueEbenen();
-    baueDemnaechst();
     suchbegriff = '';
     sucheInput.value = '';
     ortGewaehlt = null; ketteGewaehlt = ''; naehe = null; naeheTreffer = {};
@@ -1012,7 +866,6 @@
     baueEbenen();
     baueFilter();
     baueFooterMeta();
-    baueDemnaechst();
     gezeigt = ERSTE_SEITE;
     zeichne();
   });
@@ -1826,6 +1679,5 @@
   baueEbenen();
   baueFilter();
   baueFooterMeta();
-  baueDemnaechst();
   zeichne();
 })();

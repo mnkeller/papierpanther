@@ -1348,7 +1348,7 @@ function zeigeBezirkDetail() {
     (b.luecken ? t('Betroffen bei „' + katName(b.kat) + '“: ', 'Ohne ' + katName(b.kat) + ' in der Nähe: ') + '<strong>' + zahlRund(x.betroffen) + '</strong>.' : '') + '</p>' +
     '<ul class="bz-kats">' + zeilen + '</ul>' +
     '<h3>' + t('Zuletzt im Bezirksausschuss', 'Neues aus dem Bezirks-Ausschuss') + '</h3><ul class="bz-feed" id="bz-feed"><li class="klein">' + t('Lade …', 'Bitte warten …') + '</li></ul>' +
-    '<p class="klein"><a href="index.html?bezirk=' + ROEMISCH[b.nr] + '">' + t('Alle Einträge des Bezirks auf der Startseite', 'Mehr zu diesem Stadt-Bezirk') + ' →</a></p>';
+    '<p class="klein"><a href="beratungen.html?bezirk=' + ROEMISCH[b.nr] + '">' + t('Alle Beratungen aus diesem Bezirk', 'Mehr zu diesem Stadt-Bezirk') + ' →</a></p>';
   zeigeBeschluesse(b.nr);
 }
 

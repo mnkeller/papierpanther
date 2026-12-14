@@ -19,7 +19,7 @@
   }
 
 GRAFIK.szene({
-  id: 'orte', reiter: 'Orte', form: 'Stadtkarte', farbe: '#00695c', seite: 'index.html',
+  id: 'orte', reiter: 'Orte', form: 'Stadtkarte', farbe: '#00695c', seite: 'beratungen.html',
   titel: 'Wo es um was geht',
   idee: 'Jede Linie und jeder Punkt ist ein Ort, den Stadtrat oder Bezirksausschüsse in einem Tagesordnungspunkt genannt haben: eine Straße, eine Kreuzung, eine Schule, ein Baugebiet. Je öfter ein Ort vorkommt, desto kräftiger ist er gezeichnet.',
   notizen: [

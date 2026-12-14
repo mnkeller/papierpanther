@@ -13,7 +13,7 @@
   'use strict';
 
   var SEITEN = {
-    'index.html': ['start', 'orte', 'themen'],
+    'beratungen.html': ['start', 'orte', 'themen'],
     'themen.html': ['themen'],
     'antraege.html': ['antraege'],
     'haushalt.html': ['haushalt'],

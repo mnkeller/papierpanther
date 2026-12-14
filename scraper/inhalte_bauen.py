@@ -65,6 +65,14 @@ def datum_de(iso):
 # Zahlen je Seite. Jede Funktion gibt (stand, [zeilen]) zurück.
 # ---------------------------------------------------------------------------
 
+def z_titel():
+    t = lade_js("titelseite.js", "TITELSEITE")
+    s = t["sitzung"]
+    zeilen = [f"Titelgeschichten aus der Sitzung {s['gremium']} am {datum_de(s['datum'])} ({s['themen']} Themen auf der Tagesordnung)"]
+    zeilen += [f"Titelgeschichte: {g['titel']} ({len(g['punkte'])} Punkte)" for g in t["geschichten"]]
+    return t["stand"], zeilen
+
+
 def z_start():
     f = lade("feed.json")
     st = f["statistik"]
@@ -270,7 +278,7 @@ def z_beteiligen():
 
 
 ZAHLEN = {
-    "index.html": z_start, "antraege.html": z_antraege, "haushalt.html": z_haushalt, "hsk.html": z_hsk,
+    "index.html": z_titel, "beratungen.html": z_start, "antraege.html": z_antraege, "haushalt.html": z_haushalt, "hsk.html": z_hsk,
     "beteiligungen.html": z_beteiligungen, "klima.html": z_klima, "waerme.html": z_waerme,
     "wohnen.html": z_wohnen, "miete.html": z_miete, "plaene.html": z_plaene, "wege.html": z_wege,
     "mobilitaet.html": z_mobilitaet,
@@ -282,13 +290,27 @@ ZAHLEN = {
 # ---------------------------------------------------------------------------
 
 SEITEN = [
-    dict(href="index.html", titel="Startseite: alle Einträge aus Stadtrat und Bezirksausschüssen",
+    dict(href="index.html", titel="Startseite: das Wichtigste aus dem Rathaus",
+         worum="Titelseite mit vier Fragen: Was ist gerade los (Titelgeschichten der letzten Stadtratssitzung, "
+               "redaktionell ausgewählt und zu Geschichten gebündelt)? Was passiert in meinem Viertel? Worum geht es bei "
+               "den großen Themen? Was steht als Nächstes an?",
+         kann="Adresse oder Stadtbezirk wählen: nächster Termin des Bezirksausschusses, Bürgerversammlung, neueste "
+              "Themen im Bezirk, Wege zu Wärmeplan, 15 Minuten, Miete und Beteiligen; der Bezirk wird im Browser "
+              "gemerkt, die Adresse nicht. Karten zu den acht Kurz-erklärt-Seiten; nächste Sitzungen; Suche im Archiv. "
+              "Alte Links mit Filtern (`?bezirk=`, `?q=` …) leiten auf beratungen.html weiter.",
+         grafik="Kein Schaubild; die Seite ist selbst die Übersicht.",
+         quellen="Auswahl der Titelgeschichten: `data/titelseite.json`, von Hand beim Daten-Update; alles andere aus "
+                 f"feed.json über `scraper/titelseite_bauen.py`. Lizenz der kuratierten Ratsdaten: {CC_BY_RAT}.",
+         vorsicht="Die Titelgeschichten fassen Vorlagen zusammen, keine Ergebnisse: wie abgestimmt wurde, steht erst im "
+                  "Protokoll. Die Auswahl ist eine redaktionelle Gewichtung.",
+         ideen="Titelgeschichten auch für Bezirksausschüsse; nach dem Protokoll ein „So ging es aus“."),
+    dict(href="beratungen.html", titel="Alle Beratungen aus Stadtrat und Bezirksausschüssen",
          worum="Jeder öffentliche Tagesordnungspunkt von Stadtrat, Ausschüssen, den zwölf Bezirksausschüssen und dem "
                "Bezirk Oberbayern in Klartext und Einfacher Sprache, sortiert nach Lebenslage, Stadtbezirk und Anlass. "
                "Jeder Eintrag verlinkt Sitzung, Vorlage und Dokumente der Stadt.",
          kann="Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`?ort=`); „In meiner Nähe“ mit "
               "Umkreis; Vorgangsketten der Bezirksausschüsse (`?kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der "
-              "nächsten 14 Tage; kommende Sitzungstermine.",
+              "nächsten 14 Tage. Bis Dezember 2026 war das die Startseite.",
          grafik="Schaubild mit Szenen „start“, „orte“ (Stadtkarte mit Orten der Einträge) und „themen“.",
          quellen="Ratsinfoportale der Stadt (SessionNet) und des Bezirks Oberbayern; Kurztexte teils mit Sprachmodell. "
                  f"Lizenz der kuratierten Ratsdaten: {CC_BY_RAT}. Unfallatlas: dl-de/by-2-0. Baustellen: Stadt Ingolstadt, "
@@ -437,7 +459,7 @@ def ratsgeschehen():
         zeilen.append(f"- {e['datum_anzeige']}, {e['gremium']}: {e['klartext_titel']}"
                       f"{' (' + formel + ')' if formel else ''} – [Quelle]({link})")
     if len(neu) > 25:
-        zeilen.append(f"- … und {de(len(neu) - 25)} ältere, siehe Startseite")
+        zeilen.append(f"- … und {de(len(neu) - 25)} ältere, siehe beratungen.html")
     return zeilen
 
 

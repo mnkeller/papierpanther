@@ -98,7 +98,7 @@
       text: ['Von oben sieht man den ganzen Weg. Nur eine Station schreibt Text: das Sprachmodell. Alles andere holt, sortiert, prüft und belegt. Und bei jedem Eintrag ist das Original einen Klick entfernt.',
              'Von oben sieht man den ganzen Weg. Nur an einer Station schreibt die KI. Alle anderen Stationen holen, sortieren und prüfen. Das Original ist immer verlinkt.'],
       stueck: ['Status auf der Website: Entschieden, angenommen am 15.10.2025', 'Auf der Seite steht: Entschieden'],
-      code: 'index.html', lab: ['Themen auf der Website', 'Themen auf der Seite'], wert: Z.themen }
+      code: 'beratungen.html', lab: ['Themen auf der Website', 'Themen auf der Seite'], wert: Z.themen }
   ];
 
   var btn = $('#btn-leicht');

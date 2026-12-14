@@ -143,8 +143,8 @@
     "stadtrat-h3": { n: "Was der Stadtrat dazu beraten hat", l: "Was der Stadtrat dazu gesagt hat" },
     "stadtrat-p": {
       n: "Vorgänge zu Mietspiegel und Wohnraum aus dem Ratsinformationssystem. Mehr dazu in der " +
-        "<a href=\"index.html?q=Wohn\">Übersicht mit dem Suchwort „Wohn“</a>.",
-      l: "Hier steht, was der Stadtrat zum Wohnen besprochen hat. <a href=\"index.html?q=Wohn\">Mehr dazu</a>.",
+        "<a href=\"beratungen.html?q=Wohn\">Übersicht mit dem Suchwort „Wohn“</a>.",
+      l: "Hier steht, was der Stadtrat zum Wohnen besprochen hat. <a href=\"beratungen.html?q=Wohn\">Mehr dazu</a>.",
     },
     "fehlt-h2": { n: "Was hier noch fehlt", l: "Was noch fehlt" },
     "fehlt-p": {

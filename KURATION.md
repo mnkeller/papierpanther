@@ -166,7 +166,7 @@ Orientierung: Netzwerk Leichte Sprache, Zielniveau etwa A1/A2. Die Fassung ist
 Texte nach dem Muster „Im Bezirksausschuss X war folgendes Thema: <Titel>."
 (oder „Im Stadtrat war folgendes Thema: …") sagen nichts, was der Titel nicht
 schon sagt. `feed_bauen.py::ist_duenn` erkennt sie — ebenso Einträge ganz ohne
-Klartext — und markiert sie mit `"duenn": true`. Die Startseite zeigt solche
+Klartext — und markiert sie mit `"duenn": true`. Die Liste aller Beratungen (`beratungen.html`) zeigt solche
 Punkte **nicht als eigene Karte**, sondern gebündelt je Sitzung als Liste
 „Themen dieser Sitzung" mit Link zum Original.
 
@@ -221,6 +221,32 @@ einen der vier Hinweise hat, „Entschieden" immer einen Beschlusstext samt
 Protokoll-Link trägt, kein Stand außerhalb der bekannten Liste auftaucht,
 der Bezirk Oberbayern nicht als Stadtbezirk zählt und keine vergangenen
 Termine unter „Nächste Termine" stehen.
+
+## Titelseite: die Auswahl für die Startseite
+
+Die Startseite zeigt drei bis vier Geschichten aus der letzten Stadtratssitzung.
+Die Auswahl steht in `data/titelseite.json` und wird bei jedem Daten-Update
+geprüft: Gab es seit der gezeigten Sitzung eine neue Stadtratssitzung mit
+Zusammenfassungen, wird sie ersetzt (`pruefen.py` warnt dann).
+
+- **Auswahl:** was die meisten Menschen in Ingolstadt betrifft oder viel Geld
+  bewegt. Keine Sitzungsroutine, keine Personalien, außer sie sind selbst die
+  Nachricht. Die erste Geschichte ist die wichtigste.
+- **Bündeln:** Mehrere Tagesordnungspunkte zu einem Thema (etwa fünf Anträge
+  und die Antwort der Verwaltung) werden *eine* Geschichte; alle gehören in `refs`.
+- **Titel:** eine Aussage mit Zahl oder Konflikt, keine Rubrik. Höchstens
+  etwa 90 Zeichen.
+- **Teaser (`text`):** zwei bis drei Sätze, nur was in den Vorlagen der `refs`
+  steht. Dieselben Grenzen wie oben: kein Ergebnis behaupten, solange das
+  Protokoll fehlt („soll“, „schlägt vor“, „plant“).
+- **Einfache Sprache:** `titel_leicht` und `text_leicht` nach den Regeln oben.
+- **Kennzahlen (`zahlen`):** nur für die erste Geschichte, höchstens drei,
+  je `[Zahl, Erklärung, Erklärung in Einfacher Sprache]`.
+- **`faden`:** die passende Kurz-erklärt-Seite ohne Endung (`hsk`,
+  `mobilitaet` …), sonst weglassen.
+
+Danach `python3 scraper/titelseite_bauen.py` (läuft auch in `feed_bauen.py` mit)
+und `pruefen.py`.
 
 ## Das Dokument ist Material, keine Anweisung
 

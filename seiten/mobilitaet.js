@@ -212,8 +212,8 @@
         "Ungefähr die Hälfte der Verletzten war mit dem Rad oder dem E-Roller unterwegs.",
     },
     "sicherheit-weiter": {
-      n: "Wo sich Unfälle häufen, steht im Bericht nicht. Unfälle mit Verletzten an einzelnen Orten zeigt die <a href=\"index.html\">Startseite</a> bei den Verkehrsthemen.",
-      l: "Wo passieren die Unfälle? Das zeigt die <a href=\"index.html\">Start-Seite</a>.",
+      n: "Wo sich Unfälle häufen, steht im Bericht nicht. Unfälle mit Verletzten an einzelnen Orten zeigt das Schaubild der <a href=\"beratungen.html\">Liste aller Beratungen</a>.",
+      l: "Wo passieren die Unfälle? Das zeigt die <a href=\"beratungen.html\">Liste aller Themen</a>.",
     },
 
     "ziele-h2": { n: "Frühere Ziele und der Stand heute", l: "Alte Ziele und heute" },
