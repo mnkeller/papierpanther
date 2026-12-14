@@ -27,11 +27,11 @@ Adresse: https://schanzer-papierpanther.de/
 
 - 677 Sitzungen und 6.720 Tagesordnungspunkte ausgelesen (2023-11 bis 2027-02), davon 4.374 als Eintrag in Klartext
 - Einträge je Quelle: Stadtrat und Ausschüsse 2.216, Bezirksausschüsse 1.582, Bezirk Oberbayern 576
-- 1.694 Einträge auch in Einfacher Sprache
+- 1.753 Einträge auch in Einfacher Sprache
 - Stand der Einträge: Im Bezirksausschuss behandelt 1.564, Nur besprochen, nichts entschieden 1.302, Beschlossen 633, Bekanntgabe 341, Entscheidung angesetzt 323, Noch nicht terminiert 137, Wird noch beraten 42, Kommt im Bezirksausschuss 18, Abgelehnt 13, Teilweise beschlossen 1
 - 892 von 3.798 Einträgen tragen einen Ort (498 verschiedene Orte)
 - Unfallatlas 2021–2025: 3.326 Unfälle mit Verletzten im Stadtgebiet
-- Einträge je Stadtbezirk: stadtweit 1.049, I-Mitte 352, IV-Südost 209, II-Nordwest 176, V-Südwest 169, VII-Etting 146, XII-Münchener Straße 144, III-Nordost 140, X-Süd 131, XI-Friedrichshofen/Hollerstauden 104, VI-West 96, VIII-Oberhaunstadt 47, IX-Mailing/Feldkirchen 36
+- Einträge je Stadtbezirk: stadtweit 1.108, I-Mitte 360, IV-Südost 214, II-Nordwest 178, V-Südwest 170, VII-Etting 146, XII-Münchener Straße 144, III-Nordost 141, X-Süd 132, XI-Friedrichshofen/Hollerstauden 105, VI-West 96, VIII-Oberhaunstadt 47, IX-Mailing/Feldkirchen 36
 
 **Schaubild:** Schaubild mit Szenen „start“, „orte“ (Stadtkarte mit Orten der Einträge) und „themen“.
 
