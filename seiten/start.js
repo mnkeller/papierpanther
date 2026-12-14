@@ -58,9 +58,11 @@
 
   function baueTitel() {
     var s = T.sitzung;
-    document.getElementById('titel-kicker').textContent = leicht
-      ? 'Stadt-Rat am ' + ohneTag(s.datum)
-      : s.gremium + ' · ' + lang(s.datum);
+    var kick = document.getElementById('titel-kicker');
+    kick.textContent = '';
+    kick.appendChild(el('b', null, leicht ? 'Stadt-Rat' : s.gremium));
+    kick.appendChild(document.createTextNode(leicht ? ' am ' + ohneTag(s.datum) : ' · ' + lang(s.datum)));
+    document.getElementById('titel-stand').textContent = L('Daten vom ', 'Stand: ') + deutsch(T.stand);
     document.getElementById('titel-h1').textContent = leicht ? T.titel_leicht : T.titel;
     var unter = document.getElementById('titel-unter');
     unter.textContent = '';
@@ -77,13 +79,12 @@
     T.geschichten.forEach(function (g, i) {
       var a = el('article', 'geschichte' + (i === 0 ? ' gross' : ''));
       a.setAttribute('aria-labelledby', 'geschichte-' + i);
-      a.appendChild(el('div', 'nr', String(i + 1)));
       var h = el('h2', null, leicht ? g.titel_leicht : g.titel);
       h.id = 'geschichte-' + i;
       a.appendChild(h);
       a.appendChild(el('p', null, leicht ? g.text_leicht : g.text));
       if (g.zahlen && g.zahlen.length) {
-        var z = el('div', 'zahlzeile');
+        var z = el('div', 'kennzahlen');
         g.zahlen.forEach(function (p) {
           var d = el('div');
           d.appendChild(el('b', null, p[0]));
@@ -98,7 +99,7 @@
       g.punkte.forEach(function (p) { liste.appendChild(punktLi(p, true)); });
       var zeile = el('div', 'mehr-zeile');
       var n = g.punkte.length;
-      var knopf = el('button', null, n === 1
+      var knopf = el('button', 'text-knopf', n === 1
         ? L('Der Punkt im Einzelnen', 'Mehr lesen')
         : L('Die ' + n + ' Punkte im Einzelnen', 'Die ' + n + ' Themen dazu'));
       knopf.type = 'button';
@@ -112,7 +113,7 @@
       zeile.appendChild(knopf);
       var th = THEMEN[g.faden];
       if (th) {
-        var f = el('a', null, leicht ? th.titel_l + ': einfach erklärt' : th.titel + ', kurz erklärt');
+        var f = el('a', null, (leicht ? th.titel_l + ': einfach erklärt' : th.titel + ', kurz erklärt') + ' →');
         f.href = g.faden + '-faden.html';
         zeile.appendChild(f);
       }
@@ -142,14 +143,20 @@
   /* ---------------- 2. Ihr Viertel ---------------- */
   var BEZ = Object.keys(T.bezirke);
   var ROEM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-  var chips = document.getElementById('bez-chips');
+  var liste = document.getElementById('bez-liste');
+  var karte = document.getElementById('bez-karte');
   var ergebnis = document.getElementById('viertel-ergebnis');
   var gewaehlt = null, gewaehltAdresse = null;
+  var FEATS = (window.BEZIRKE && window.BEZIRKE.features) || [];
 
   function bezirkName(b) { return b.replace('-', ' ').replace('/', ' / '); }
+  function bezirkVon(f) {
+    var nr = ROEM[parseInt(f.properties.beznr, 10)];
+    return BEZ.filter(function (b) { return b.split('-')[0] === nr; })[0] || null;
+  }
+  function ringe(g) { return g.type === 'Polygon' ? [g.coordinates] : g.coordinates; }
 
   function bezirkAusPunkt(lon, lat) {
-    var feats = (window.BEZIRKE && window.BEZIRKE.features) || [];
     function drin(ring) {
       var c = false;
       for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -158,50 +165,97 @@
       }
       return c;
     }
-    for (var f = 0; f < feats.length; f++) {
-      var g = feats[f].geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-      for (var p = 0; p < polys.length; p++) {
-        if (drin(polys[p][0])) {
-          var nr = ROEM[parseInt(feats[f].properties.beznr, 10)];
-          return BEZ.filter(function (b) { return b.split('-')[0] === nr; })[0] || null;
-        }
-      }
+    for (var f = 0; f < FEATS.length; f++) {
+      var polys = ringe(FEATS[f].geometry);
+      for (var p = 0; p < polys.length; p++) if (drin(polys[p][0])) return bezirkVon(FEATS[f]);
     }
     return null;
   }
 
-  function terminKarte(t, text) {
-    var k = el('div', 'termin-karte');
+  /* Kleine Stadtkarte der zwoelf Bezirke (data/bezirke.js, WGS84).
+     Nur zum Anklicken mit der Maus; Tastatur und Vorlesen nutzen die Liste
+     daneben, darum aria-hidden. */
+  function baueKarte() {
+    if (!FEATS.length) { karte.parentNode.hidden = true; return; }
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    FEATS.forEach(function (f) {
+      ringe(f.geometry).forEach(function (poly) {
+        poly[0].forEach(function (c) {
+          minX = Math.min(minX, c[0]); maxX = Math.max(maxX, c[0]);
+          minY = Math.min(minY, c[1]); maxY = Math.max(maxY, c[1]);
+        });
+      });
+    });
+    var kx = Math.cos((minY + maxY) / 2 * Math.PI / 180);
+    var B = 520, s = B / ((maxX - minX) * kx), Hh = (maxY - minY) * s;
+    function xy(c) { return [((c[0] - minX) * kx * s).toFixed(1), ((maxY - c[1]) * s).toFixed(1)]; }
+    karte.setAttribute('viewBox', '0 0 ' + B + ' ' + Hh.toFixed(0));
+    var NS = 'http://www.w3.org/2000/svg';
+    FEATS.forEach(function (f) {
+      var b = bezirkVon(f);
+      if (!b) return;
+      var d = '', sx = 0, sy = 0, n = 0;
+      ringe(f.geometry).forEach(function (poly) {
+        poly.forEach(function (ring) {
+          d += 'M' + ring.map(function (c) { return xy(c).join(','); }).join('L') + 'Z';
+        });
+        poly[0].forEach(function (c) { var q = xy(c); sx += +q[0]; sy += +q[1]; n++; });
+      });
+      var pfad = document.createElementNS(NS, 'path');
+      pfad.setAttribute('d', d);
+      pfad.dataset.bezirk = b;
+      pfad.addEventListener('click', function () { waehleBezirk(b); });
+      karte.appendChild(pfad);
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', (sx / n).toFixed(1)); t.setAttribute('y', (sy / n).toFixed(1));
+      t.dataset.bezirk = b;
+      t.textContent = b.split('-')[0];
+      karte.appendChild(t);
+    });
+  }
+
+  function waehleBezirk(b) {
+    gewaehltAdresse = null;
+    document.getElementById('adresse').value = '';
+    zeigeViertel(b);
+  }
+
+  function baueListe() {
+    liste.textContent = '';
+    BEZ.forEach(function (b) {
+      var nr = b.split('-')[0];
+      var li = el('li'), k = el('button');
+      k.type = 'button';
+      k.appendChild(el('b', null, nr));
+      k.appendChild(document.createTextNode(b.slice(nr.length + 1).replace('/', ' / ')));
+      k.setAttribute('aria-pressed', b === gewaehlt ? 'true' : 'false');
+      k.addEventListener('click', function () { waehleBezirk(b); });
+      li.appendChild(k); liste.appendChild(li);
+    });
+  }
+
+  function markiere(b) {
+    [].forEach.call(liste.querySelectorAll('button'), function (k, i) { k.setAttribute('aria-pressed', BEZ[i] === b ? 'true' : 'false'); });
+    [].forEach.call(karte.querySelectorAll('[data-bezirk]'), function (x) { x.classList.toggle('an', x.dataset.bezirk === b); });
+  }
+
+  function terminZeile(t, text) {
+    var k = el('div', 'termin');
     var tag = el('div', 'tag');
     tag.appendChild(el('b', null, String(dat(t.datum).getDate())));
-    tag.appendChild(el('span', null, TAGE[dat(t.datum).getDay()] + ' ' + MONATE[dat(t.datum).getMonth()].slice(0, 3)));
+    tag.appendChild(el('span', null, MONATE[dat(t.datum).getMonth()].slice(0, 3) + '., ' + TAGE[dat(t.datum).getDay()]));
     k.appendChild(tag);
     var r = el('div');
-    var wann = [t.zeit, t.ort.split(',')[0]].filter(Boolean).join(' · ');
+    var wann = [t.zeit, t.ort.split(',')[0]].filter(Boolean).join(', ');
     r.appendChild(el('p', null, text + (wann ? ' ' + wann + '.' : '')));
     if (t.url) r.appendChild(neuerTab(el('a', null, L('Tagesordnung ansehen ↗', 'Die Themen ansehen ↗')), t.url));
     k.appendChild(r);
     return k;
   }
 
-  function baueChips() {
-    chips.textContent = '';
-    BEZ.forEach(function (b) {
-      var k = el('button', null, bezirkName(b));
-      k.type = 'button';
-      k.setAttribute('aria-pressed', b === gewaehlt ? 'true' : 'false');
-      k.addEventListener('click', function () {
-        gewaehltAdresse = null;
-        document.getElementById('adresse').value = '';
-        zeigeViertel(b);
-      });
-      chips.appendChild(k);
-    });
-  }
-
   function zeigeViertel(b, fokus) {
     gewaehlt = b;
-    [].forEach.call(chips.children, function (k, i) { k.setAttribute('aria-pressed', BEZ[i] === b ? 'true' : 'false'); });
+    markiere(b);
     try { localStorage.setItem(LS_BEZIRK, b); } catch (err) { /* egal */ }
     var info = T.bezirke[b];
     var nr = b.split('-')[0], name = b.slice(nr.length + 1);
@@ -211,8 +265,9 @@
     links.appendChild(el('h3', null, gewaehltAdresse
       ? gewaehltAdresse + L(' liegt im Bezirk ', ' liegt im Stadt-Bezirk ') + bezirkName(b)
       : L('Bezirk ', 'Stadt-Bezirk ') + bezirkName(b)));
+    links.appendChild(el('p', 'zwischen', L('Termine', 'Termine')));
     if (info.termin) {
-      links.appendChild(terminKarte(info.termin, L(
+      links.appendChild(terminZeile(info.termin, L(
         'Ihr Bezirksausschuss tagt öffentlich, Sie dürfen zuhören.',
         'Ihr Bezirks-Ausschuss trifft sich. Sie dürfen zuhören.')));
     } else {
@@ -224,23 +279,23 @@
       links.appendChild(p);
     }
     if (info.versammlung) {
-      links.appendChild(terminKarte(info.versammlung, L(
+      links.appendChild(terminZeile(info.versammlung, L(
         'Bürgerversammlung für Ihren Bezirk: Hier können Sie sich selbst zu Wort melden.',
         'Bürger-Versammlung für Ihren Stadt-Teil. Dort dürfen Sie selbst etwas sagen.')));
     }
     var zl = el('div', 'zuletzt');
-    zl.appendChild(el('div', 'klein', L('Zuletzt in Ihrem Bezirk', 'Das war zuletzt Thema')));
+    zl.appendChild(el('p', 'zwischen', L('Zuletzt in Ihrem Bezirk', 'Das war zuletzt Thema')));
     var ul = el('ul', 'punkte');
     info.neueste.forEach(function (pk) { ul.appendChild(punktLi(pk, false)); });
     zl.appendChild(ul);
-    var alle = el('a', 'alle-link', L('Alle Themen aus ' + name + ' →', 'Alle Themen aus ' + name + ' →'));
+    var alle = el('a', 'alle-link', 'Alle Themen aus ' + name + ' →');
     alle.href = 'beratungen.html?bezirk=' + nr;
     zl.appendChild(alle);
     links.appendChild(zl);
     ergebnis.appendChild(links);
 
     var rechts = el('div');
-    rechts.appendChild(el('div', 'klein', L('Mehr für Ihre Adresse', 'Mehr für Ihr Zuhause')));
+    rechts.appendChild(el('p', 'zwischen', L('Mehr für Ihre Adresse', 'Mehr für Ihr Zuhause')));
     var w = el('ul', 'werkzeuge');
     [
       ['waerme.html', L('Wärmeplan', 'Wärme-Plan'), L('Fernwärme, Wärmepumpe oder eigene Lösung: was für Ihre Straße vorgesehen ist', 'Wie heizt Ihr Haus in Zukunft?')],
@@ -340,8 +395,11 @@
       a.appendChild(el('span', 'thema', (leicht ? t.titel_l : t.titel) || ''));
       a.appendChild(el('h3', null, leicht ? q[2] : q[1]));
       if (t.zahl) {
-        a.appendChild(el('div', 'zahl', t.zahl));
-        a.appendChild(el('div', 'zahl-text', ersterSatz((leicht ? t.text_l : t.text) || '')));
+        /* Kennzahl und Satz lesen sich als ein Satz: "79,0 Mio. € muss die Stadt ..." */
+        var zt = el('p', 'zahl-text');
+        zt.appendChild(el('b', 'zahl', t.zahl));
+        zt.appendChild(document.createTextNode(' ' + ersterSatz((leicht ? t.text_l : t.text) || '')));
+        a.appendChild(zt);
       }
       li.appendChild(a);
       ul.appendChild(li);
@@ -412,11 +470,14 @@
     document.getElementById('footer-link-datenschutz').textContent = L('Datenschutz', 'Daten-Schutz');
   }
 
+  baueKarte();
+
   function alles() {
     texteAnwenden();
     baueTitel();
-    baueChips();
+    baueListe();
     if (gewaehlt) zeigeViertel(gewaehlt);
+    document.getElementById('karte-fuss').textContent = L('Die zwölf Stadtbezirke. Ein Klick wählt einen aus.', 'Die 12 Stadt-Bezirke. Klicken Sie auf Ihren Bezirk.');
     baueFragen();
     baueTermine();
   }
