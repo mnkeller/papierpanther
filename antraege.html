@@ -40,7 +40,7 @@
        zerfiel in zwei weit auseinanderstehende Zeilen. */
     line-height: 1.18; max-width: 30ch; text-wrap: balance;
   }
-  .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.75rem; }
+  .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.25rem; }
 
   .disclaimer {
     background: #fdf6e7; border-bottom: 1px solid #e8d9b0; color: #7d6320;
@@ -50,12 +50,13 @@
 
   /* ---------- Kopfzahlen ---------- */
   .stat-row {
-    display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-bottom: 1.75rem;
+    display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: .4rem 1.75rem; margin-bottom: 1.5rem;
     border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
     padding: .8rem 0;
   }
   .stat-num { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--primary); }
   .stat-label { font-size: .68rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: .05em; }
+  @media (max-width: 640px) { .stat-row { grid-template-columns: repeat(3, 1fr); gap: .4rem 1rem; } }
 
   /* ---------- Freitextsuche ---------- */
   .search-box { margin-bottom: 1.25rem; }
@@ -85,9 +86,25 @@
     background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 500;
   }
   .chip-btn .count { font-size: .78em; margin-left: .3em; }
+  /* Am Handy fuellten 15 Partei-Knoepfe sechs Zeilen. Jetzt eine Zeile zum
+     Wischen; der Rand rechts zeigt, dass es weitergeht. */
+  @media (max-width: 640px) {
+    .filter-row {
+      flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.5rem 1.5rem; padding: 0 1.5rem .3rem;
+      scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+              mask-image: linear-gradient(to right, #000 85%, transparent);
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .chip-btn { flex: 0 0 auto; white-space: nowrap; }
+  }
 
   /* ---------- Antragskarten ---------- */
-  .partei-gruppe { margin-bottom: 2.25rem; }
+  .antrag-block { margin-bottom: 2.25rem; }
+  .block-titel {
+    font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+    margin-bottom: .9rem; color: var(--primary);
+  }
+  .block-hinweis { font-size: .84rem; color: var(--text-faint); margin: -.5rem 0 .8rem; }
   .mehr-knopf {
     font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
     color: var(--primary-dark); background: var(--card);
@@ -95,26 +112,37 @@
     padding: .5rem 1.1rem; margin-top: .25rem;
   }
   .mehr-knopf:hover { background: var(--bg-warm); }
-  .partei-gruppe h2 {
-    font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
-    margin-bottom: .9rem; color: var(--primary);
-  }
   .antrag {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 1.1rem 1.3rem; margin-bottom: .9rem;
+    box-shadow: var(--shadow); padding: 1rem 1.25rem; margin-bottom: .75rem;
   }
   .antrag-kopf {
     display: flex; justify-content: space-between; align-items: baseline;
     gap: .75rem; flex-wrap: wrap; margin-bottom: .3rem;
   }
-  .antrag-art { font-size: .76rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: .04em; }
+  .antrag-wer { display: inline-flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; }
+  .antrag-partei { font-size: .78rem; font-weight: 700; color: var(--primary); letter-spacing: .01em; }
+  .antrag-art { font-size: .76rem; color: var(--text-faint); }
   .antrag-datum { font-size: .78rem; color: var(--text-faint); white-space: nowrap; }
-  .antrag h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; margin-bottom: .35rem; }
+  .antrag h3 {
+    font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3;
+    margin-bottom: .4rem; text-wrap: pretty;
+  }
   /* overflow-wrap: einzelne sehr lange Woerter in Antragstexten ragten am Handy
      aus der Karte und liessen die ganze Seite seitlich scrollen */
   .antrag { overflow-wrap: anywhere; }
-  .antrag-text { font-size: .92rem; color: var(--text-muted); margin-bottom: .6rem; }
-  .antrag-hinweis-amtlich { font-size: .82rem; color: var(--text-faint); font-style: italic; margin-bottom: .6rem; }
+  .antrag-text { font-size: .92rem; color: var(--text-muted); margin: .15rem 0 .5rem; }
+  .antrag-text.gekuerzt {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+  .aufklappen {
+    font: inherit; font-size: .84rem; font-weight: 600; color: var(--primary-dark);
+    background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline;
+    text-underline-offset: 2px; margin-bottom: .2rem;
+  }
+  .aufklappen:hover { color: var(--accent); }
+  .antrag-weiter { margin-top: .35rem; }
+  .antrag-weiter[hidden] { display: none; }
   .antrag-links { font-size: .82rem; }
   .antrag-links a { margin-right: 1.1rem; text-decoration: none; }
   .antrag-links a:hover { text-decoration: underline; }
@@ -122,8 +150,8 @@
   /* Stand-Badges — dieselben Farben wie auf der Startseite (index.html),
      damit ein "Beschlossen" ueberall gleich aussieht. */
   .stand {
-    display: inline-block; margin-bottom: .5rem;
-    font-size: .8rem; font-weight: 500;
+    display: inline-block; margin-bottom: .35rem;
+    font-size: .76rem; font-weight: 500;
     padding: .2rem .6rem; border-radius: 999px;
     border: 1px solid transparent;
   }
@@ -136,8 +164,17 @@
   .status-offen { background: #fdf3e0; color: #8a4a12; border-color: #96551f50; font-weight: 600; }
   .status-entschieden { background: #eaf4ec; color: #1e6b3a; border-color: #1e6b3a30; }
   .status-entschieden.abgelehnt { background: #fbeaec; color: var(--accent); border-color: #b00e2b30; }
+  .status-beraten { background: #f3f1ec; color: #4a4a4a; border-color: #4a4a4a30; }
   .status-protokoll { background: #eef1f6; color: #2f4a70; border-color: #2f4a7030; }
   .status-info { background: #f3f1ec; color: #4a4a4a; border-color: #4a4a4a40; }
+
+  /* ---------- Antraege ohne Zusammenfassung ---------- */
+  .roh-liste { list-style: none; padding: 0; margin: 0 0 .8rem; border-top: 1px solid var(--border); }
+  .roh { padding: .6rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .roh-kopf { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; margin-bottom: .1rem; }
+  .roh-stand { font-size: .76rem; color: var(--text-faint); }
+  .roh-titel { font-size: .92rem; color: var(--text); text-decoration: none; }
+  .roh-titel:hover { color: var(--primary-dark); text-decoration: underline; }
 
   .stand.quellen {
     margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong);
@@ -209,7 +246,7 @@
      die Seite auch per Doppelklick (file://) funktioniert. -->
 <script src="data/antraege.js"></script>
 <script src="seiten/hilfen.js"></script>
-<script src="seiten/antraege.js"></script>
+<script src="seiten/antraege.js?v=2026-12-14"></script>
 
 <script src="kopf.js" defer></script>
 <script src="grafik/kern.js" defer></script>
