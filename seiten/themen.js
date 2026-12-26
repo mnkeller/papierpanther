@@ -74,7 +74,7 @@
       var zl = el('ul', 'zeilen');
       D.neu[id].forEach(function (e) { zl.appendChild(PP.eintragZeile(e)); });
       rat.appendChild(zl);
-      rat.appendChild(link('beratungen.html?' + b.filter, L('Alle Beratungen dazu', 'Alle Texte dazu'), 'mehr'));
+      rat.appendChild(link('beratungen.html#' + b.filter, L('Alle Beratungen dazu', 'Alle Texte dazu'), 'mehr'));
       c.appendChild(huelle);
       s.appendChild(c); box.appendChild(s);
     });
@@ -88,7 +88,7 @@
     ].forEach(function (x) {
       var n = D.anzahl[x[1]];
       if (!n) return;
-      var li = el('li'), a = link('beratungen.html?' + x[0] + '=' + encodeURIComponent(x[1]), x[2]);
+      var li = el('li'), a = link('beratungen.html#' + x[0] + '=' + encodeURIComponent(x[1]), x[2]);
       a.appendChild(el('span', null, n + ' Einträge'));
       li.appendChild(a); w.appendChild(li);
     });

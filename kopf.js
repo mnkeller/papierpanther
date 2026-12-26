@@ -287,7 +287,7 @@
         li.appendChild(a); ul.appendChild(li);
       });
       var li = mach('li'), a = mach('a');
-      a.href = 'beratungen.html?' + B.filter;
+      a.href = 'beratungen.html#' + B.filter;
       a.appendChild(mach('b', null, leicht() ? 'Aus dem Stadt-Rat' : 'Aus dem Stadtrat'));
       a.appendChild(mach('span', null, leicht() ? 'Darüber hat der Stadt-Rat gesprochen' : 'Beratungen zu diesem Bereich'));
       li.appendChild(a); ul.appendChild(li);

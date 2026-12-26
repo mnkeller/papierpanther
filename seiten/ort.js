@@ -152,7 +152,7 @@ function bezirkZeigen() {
   const s = block(L('Zuletzt Thema im Bezirk', 'Das war zuletzt Thema'));
   const neu = I.eintraege.filter((e) => e.bezirke.includes(b) && !e.nurTitel).slice(0, 5);
   liste(s, neu.map((e) => PP.eintragZeile(e)));
-  s.appendChild(link('beratungen.html?bezirk=' + nr, L('Alle Beratungen aus dem Bezirk', 'Alle Themen aus dem Bezirk'), 'mehr'));
+  s.appendChild(link('beratungen.html#bezirk=' + nr, L('Alle Beratungen aus dem Bezirk', 'Alle Themen aus dem Bezirk'), 'mehr'));
   const f = flaecheVon(b).geometry, orte = I.orte.filter((o) => PP.inGeometrie(o.lon, o.lat, f)).slice(0, 5);
   if (orte.length) liste(block(L('Meistberatene Orte im Bezirk', 'Über diese Orte wurde oft gesprochen')), orte.map((o) => ortZeile(o)));
 }
@@ -163,7 +163,7 @@ function ortZeigen() {
   const mit = o.eintraege.filter((e) => !e.nurTitel), ohne = o.eintraege.filter((e) => e.nurTitel);
   const s = block(L('Beratungen zu diesem Ort', 'Was dort Thema war'));
   liste(s, mit.concat(ohne).slice(0, 12).map((e) => PP.eintragZeile(e)));
-  s.appendChild(link('beratungen.html?ort=' + encodeURIComponent(o.name), L('Alle mit Zusammenfassung lesen', 'Alle Texte lesen'), 'mehr'));
+  s.appendChild(link('beratungen.html#ort=' + encodeURIComponent(o.name), L('Alle mit Zusammenfassung lesen', 'Alle Texte lesen'), 'mehr'));
 }
 
 async function adresseZeigen(nr) {

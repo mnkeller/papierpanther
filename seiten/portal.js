@@ -64,7 +64,7 @@
   }
 
   /* ---------------- Eintraege ---------------- */
-  function eintragLink(ref) { return 'beratungen.html?ref=' + encodeURIComponent(ref); }
+  function eintragLink(ref) { return 'beratungen.html#ref=' + encodeURIComponent(ref); }
   function eintragZeile(e) {
     var li = el('li'), a = link(eintragLink(e.ref), null, 'zeile');
     a.appendChild(el('b', null, (leicht && e.titel_l) || e.titel));

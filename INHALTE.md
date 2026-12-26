@@ -140,7 +140,7 @@ Adresse: https://schanzer-papierpanther.de/beratungen.html
 
 **Worum es geht:** Jeder öffentliche Tagesordnungspunkt von Stadtrat, Ausschüssen, den zwölf Bezirksausschüssen und dem Bezirk Oberbayern in Klartext und Einfacher Sprache, sortiert nach Lebenslage, Stadtbezirk und Anlass. Jeder Eintrag verlinkt Sitzung, Vorlage und Dokumente der Stadt.
 
-**Was man dort tun kann:** Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`?ort=`); „In meiner Nähe“ mit Umkreis; Vorgangsketten der Bezirksausschüsse (`?kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der nächsten 14 Tage. Bis Dezember 2026 war das die Startseite.
+**Was man dort tun kann:** Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`#ort=`); „In meiner Nähe“ mit Umkreis; Vorgangsketten der Bezirksausschüsse (`#kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der nächsten 14 Tage. Bis Dezember 2026 war das die Startseite.
 
 **Zahlen** (Daten abgerufen 14.12.2026, Feed gebaut 14.12.2026):
 

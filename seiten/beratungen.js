@@ -453,7 +453,7 @@
   }
 
   /* ---------------- Auswahl in der Adresse ----------------
-     Filter und Suche stehen in der URL (?bezirk=II&lebenslage=Jugend&q=Kita),
+     Filter und Suche stehen in der URL (#bezirk=II&lebenslage=Jugend&q=Kita),
      damit man "meinen Bezirk" als Lesezeichen speichern und weiterschicken
      kann. Stadtbezirke kurz als roemische Ziffer; alles andere mit vollem
      Wert, mehrfach wiederholt statt Komma-getrennt (Werte enthalten Kommas). */
@@ -507,9 +507,17 @@
       : aktiv.ebene.length === 1 ? txt('ebenenNurObb') : '';
   }
 
+  /* Die Angaben hinter "#" (bezirk=IV, q=Kita ...), ohne Sprungziele wie #filter */
+  function hashAngaben() {
+    return location.hash.slice(1).split('&').filter(function (x) { return x.indexOf('=') > 0; });
+  }
+  function hashGrafisch() { return location.hash.slice(1).split('&').indexOf('grafisch') !== -1; }
+
   function urlLesen() {
     var p;
-    try { p = new URLSearchParams(location.search); } catch (err) { return; }
+    /* Alles steht hinter "#": Diesen Teil schickt der Browser nicht an den
+       Server. Aeltere Links mit "?" gelten weiter, urlSchreiben() stellt sie um. */
+    try { p = new URLSearchParams(hashAngaben().join('&') + '&' + location.search.slice(1)); } catch (err) { return; }
     ACHSEN.forEach(function (a) {
       var erlaubt = daten.achsen[a.key] || [];
       aktiv[a.key] = [];
@@ -525,9 +533,7 @@
        "ebene=alle" schaltet den Bezirk Oberbayern dazu. */
     if (p.getAll('ebene').indexOf('alle') !== -1) aktiv.ebene = daten.achsen.ebene.slice();
     else if (!aktiv.ebene.length) aktiv.ebene = ebeneStandard();
-    /* Von der Suchseite kommt das Suchwort hinter "#": den Teil schickt der Browser nicht an den Server */
-    var q = p.get('q'), ausHash = /^#q=(.+)$/.exec(location.hash);
-    if (ausHash) { try { q = decodeURIComponent(ausHash[1]); } catch (err) { /* kaputter Link */ } }
+    var q = p.get('q');
     if (q) { suchbegriff = q.trim().toLowerCase(); document.getElementById('suche').value = q; }
     /* Ort und Vorgangskette duerfen in die Adresse (ein Ortsname ist nichts
        Persoenliches), die Adresse der Nähe-Suche nicht. */
@@ -547,8 +553,8 @@
   function urlSchreiben() {
     if (!window.history || !history.replaceState) return;
     var teile = [];
-    if (refGewaehlt) return;   // die Adresse des einzelnen Eintrags stehen lassen
-    ACHSEN.forEach(function (a) {
+    if (refGewaehlt) teile.push('ref=' + encodeURIComponent(refGewaehlt));
+    else ACHSEN.forEach(function (a) {
       if (a.key === 'ebene') {
         /* Voreinstellung steht nicht in der Adresse, alles zusammen als "alle" */
         if (gleicheMenge(aktiv.ebene, ebeneStandard())) return;
@@ -560,12 +566,21 @@
       });
     });
     var q = document.getElementById('suche').value.trim();
-    if (q) teile.push('q=' + encodeURIComponent(q));
+    if (q && !refGewaehlt) teile.push('q=' + encodeURIComponent(q));
     if (ketteGewaehlt) teile.push('kette=' + encodeURIComponent(ketteGewaehlt));
     else if (ortGewaehlt !== null) teile.push('ort=' + encodeURIComponent(ORTE.orte[ortGewaehlt][1]));
-    var neu = location.pathname + (teile.length ? '?' + teile.join('&') : '') + (/^#q=/.test(location.hash) ? '' : location.hash);
-    try { history.replaceState(null, '', neu); } catch (err) { /* file:// o. ae. */ }
+    var sprungziel = location.hash && !hashAngaben().length && !hashGrafisch() ? location.hash.slice(1) : '';
+    if (hashGrafisch() || document.body.classList.contains('grafisch-an')) teile.push('grafisch');
+    geschrieben = teile.join('&') || sprungziel;
+    try { history.replaceState(null, '', location.pathname + (geschrieben ? '#' + geschrieben : '')); } catch (err) { /* file:// o. ae. */ }
   }
+  var geschrieben = '';
+  window.addEventListener('hashchange', function () {
+    /* Link oder Eingabe mit anderen Filtern: neu aufbauen. Sprungziel (Skip-Link):
+       springen lassen, die Filter danach wieder in die Adresse schreiben. */
+    if (hashAngaben().length) { if (location.hash.slice(1) !== geschrieben) location.reload(); }
+    else if (location.hash) urlSchreiben();
+  });
 
   /* ---------------- Kopfzahlen ---------------- */
   var st = daten.statistik;

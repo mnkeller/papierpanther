@@ -357,8 +357,8 @@ SEITEN = [
          worum="Jeder öffentliche Tagesordnungspunkt von Stadtrat, Ausschüssen, den zwölf Bezirksausschüssen und dem "
                "Bezirk Oberbayern in Klartext und Einfacher Sprache, sortiert nach Lebenslage, Stadtbezirk und Anlass. "
                "Jeder Eintrag verlinkt Sitzung, Vorlage und Dokumente der Stadt.",
-         kann="Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`?ort=`); „In meiner Nähe“ mit "
-              "Umkreis; Vorgangsketten der Bezirksausschüsse (`?kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der "
+         kann="Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`#ort=`); „In meiner Nähe“ mit "
+              "Umkreis; Vorgangsketten der Bezirksausschüsse (`#kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der "
               "nächsten 14 Tage. Bis Dezember 2026 war das die Startseite.",
          grafik="Schaubild mit Szenen „start“, „orte“ (Stadtkarte mit Orten der Einträge) und „themen“.",
          quellen="Ratsinfoportale der Stadt (SessionNet) und des Bezirks Oberbayern; Kurztexte teils mit Sprachmodell. "

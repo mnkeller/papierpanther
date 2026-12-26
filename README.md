@@ -190,7 +190,9 @@ oder `kopf.js` auf eine fehlende Seite zeigt.
   `sessionStorage` (`PP.adresseUebergeben`), dauerhaft gemerkt wird nur der
   Bezirk (`localStorage`). In die Webadresse dürfen Bezirk und Ort, nie die Adresse.
 - **Links:** `ort.html#bezirk=IV`, `ort.html#ort=Harderstraße`,
-  `suche.html#q=Kita`, `beratungen.html?ref=<Schlüssel>` für einen einzelnen Eintrag.
+  `suche.html#q=Kita`, `beratungen.html#ref=<Schlüssel>` für einen einzelnen Eintrag,
+  `beratungen.html#bezirk=IV&q=Kita` für eine gefilterte Liste. Filter stehen immer hinter
+  `#`, damit sie nicht an den Server gehen; alte Links mit `?` gelten weiter.
 
 `seiten/start-weiter.js` leitet alte Links mit Filtern (`index.html?bezirk=IV`,
 `?q=`, `#filter` …) auf `beratungen.html` weiter. `pruefen.py` (`p_titelseite`)

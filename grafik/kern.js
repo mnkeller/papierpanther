@@ -285,8 +285,12 @@
 
   // Ansicht in der Adresse mitführen, damit Teilen und Zurück funktionieren
   function adresse(hash) {
-    if (location.hash && location.hash !== '#grafisch') return;
-    try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { /* file:// */ }
+    /* beratungen.html fuehrt hinter "#" auch die Filter: die bleiben stehen.
+       Ein Sprungziel (#abschnitt) bleibt ebenfalls unangetastet. */
+    var teile = location.hash.slice(1).split('&').filter(function (x) { return x && x !== 'grafisch'; });
+    if (teile.some(function (x) { return x.indexOf('=') === -1; })) return;
+    if (hash) teile.push('grafisch');
+    try { history.replaceState(null, '', location.pathname + location.search + (teile.length ? '#' + teile.join('&') : '')); } catch (e) { /* file:// */ }
   }
   function an() {
     if (aktiv) return;
@@ -321,5 +325,5 @@
   btnLeicht.addEventListener('click', function () { if (aktiv) aus(); });
 
   try { localStorage.removeItem(KEY); } catch (e) { /* Storage kann gesperrt sein */ }   // frühere Merkfunktion
-  if (location.hash === '#grafisch' || /[?&]ansicht=grafisch\b/.test(location.search)) an();
+  if (location.hash.slice(1).split('&').indexOf('grafisch') !== -1 || /[?&]ansicht=grafisch\b/.test(location.search)) an();
 })();
