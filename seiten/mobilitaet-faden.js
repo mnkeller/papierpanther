@@ -34,7 +34,6 @@
   var U = D.unfaelle, uJahr = Object.keys(U).filter(function (k) { return /^\d{4}$/.test(k); }).sort().pop();
   var ziele = {};
   D.alte_ziele.forEach(function (z) { if (z.bis === 2035) ziele[/Rad/.test(z.n) ? "rad" : /Bus/.test(z.n) ? "oev" : "auto"] = z; });
-  var entscheidung = D.vorlage.beratung.filter(function (b) { return b.gremium === "Stadtrat"; }).pop();
 
   var X0 = 20, MAXB = 430;
 
@@ -229,7 +228,7 @@
 
   FD.start(SCHRITTE, {
     lede:
-    "Der Stadtrat soll " + (entscheidung ? "am " + datum(entscheidung.datum) + " " : "") + "über die Ziele des Mobilitätsplans 2040+ entscheiden. " +
+    "Die Stadt arbeitet an einem Mobilitätsplan für die Zeit bis 2040 und darüber hinaus. " +
     SCHRITTE.length + " Schritte zeigen, wie Ingolstadt heute unterwegs ist und wo es hakt.",
     ledeLeicht: "Die Stadt macht einen neuen Plan für den Verkehr. Hier steht in " + SCHRITTE.length + " Schritten, wie die Menschen in Ingolstadt heute unterwegs sind.",
   });

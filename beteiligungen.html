@@ -34,7 +34,7 @@
     --teils: #b9b2a5;
     --zuschuss: #b00e2b;
   }
-  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
 
   h1 {
     font-family: var(--font-display); font-size: clamp(1.75rem, 4.5vw, 2.4rem);
@@ -44,13 +44,6 @@
     line-height: 1.18; max-width: 30ch; text-wrap: balance;
   }
   .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.75rem; }
-  .sprungmarken { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.75rem 0 1.75rem; }
-  .sprungmarken a {
-    font-size: .82rem; text-decoration: none; color: var(--primary-dark);
-    border: 1px solid var(--border-strong); border-radius: 999px; padding: .2rem .75rem; background: var(--card);
-  }
-  .sprungmarken a:hover { background: var(--bg-warm); }
-
   .disclaimer {
     background: var(--warn-bg); border-bottom: 1px solid var(--warn-border);
     color: var(--warn-tx); font-size: .74rem; padding: .5rem 0;
@@ -79,29 +72,12 @@
   @media (max-width: 640px) { .karte { padding: 1.1rem 1rem 1rem; } }
   .diagramm-fuss { font-size: .78rem; color: var(--text-faint); margin-top: .9rem; margin-bottom: 0; }
 
-  .kennzahlen {
-    /* Zahlenleiste wie in der Zeitung statt einzelner Karten: Linie oben,
-       feine Trennstriche zwischen den Zahlen (Designrunde 2026-10-26).
-       overflow: hidden schneidet den linken Strich der ersten Spalte ab. */
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 0; margin: 0 0 .5rem; border-top: 2px solid var(--text); overflow: hidden;
-  }
-  .kachel {
-    border-left: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    margin-left: -1px; padding: .8rem 1rem .9rem;
-    min-width: 0; overflow-wrap: break-word; hyphens: auto;
-  }
-  .kachel .kachel-wert {
-    font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
-    color: var(--text); line-height: 1.25; margin: .15rem 0 .3rem; white-space: nowrap;
-  }
-  .stichtag { font-size: .8rem; color: var(--text-faint); margin: .25rem 0 0; }
-  @media (max-width: 480px) {
-    .kennzahlen { grid-template-columns: 1fr 1fr; }
-    .kachel { padding: .7rem .75rem .8rem; }
-    .kachel .kachel-wert { font-size: 1.2rem; }
-    .kachel-label, .kachel-unter { font-size: .74rem; }
-  }
+  /* Antwort oben: Geld hin und zurueck als zwei Balken */
+  #blick { --antwort: #96551f; }
+  .hinher { display: grid; gap: .55rem; }
+  .hinher p { font-size: .95rem; }
+  .hinher p b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hinher i { display: block; height: 2rem; border-radius: 3px; margin-top: .2rem; }
 
   /* ---------- Balken (HTML statt SVG, damit sie auf dem Handy umbrechen) ---------- */
   .balken { display: grid; gap: .55rem; --skala: .78; }
@@ -120,26 +96,26 @@
   .b-stapel { display: flex; gap: 2px; align-items: center; min-width: 0; flex: none; }
 
   /* ---------- Alltagskarten ---------- */
-  .bereiche { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .8rem; margin: 1.25rem 0 1rem; }
-  .bereich {
-    background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--teils);
-    border-radius: 0 0 var(--radius) var(--radius); padding: .9rem 1rem 1rem; min-width: 0;
-  }
-  .bereich.selbst { border-top-color: var(--selbst); }
-  .bereich.haushalt { border-top-color: var(--haushalt); }
-  .bereich h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25; }
-  .bereich .firma { font-size: .8rem; color: var(--text-faint); margin: .1rem 0 .6rem; line-height: 1.4; }
-  .bereich p { font-size: .9rem; margin: 0 0 .6rem; max-width: none; }
-  .bereich dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; font-size: .84rem; margin: 0 0 .6rem; }
-  .bereich dt { color: var(--text-muted); }
-  .bereich dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
-  .bereich dd.minus { color: var(--zuschuss); }
-  .bereich .zahlt { font-size: .84rem; border-top: 1px solid var(--border); padding-top: .5rem; margin: 0; }
-  .bereich .zahlt strong { display: block; font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-  .bereich .seite { font-size: .74rem; color: var(--text-faint); margin: .5rem 0 0; }
+  .bereiche { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; margin: 1rem 0; align-items: start; }
+  @media (max-width: 700px) { .bereiche { grid-template-columns: minmax(0, 1fr); } }
+  .bereich { border-top: 1px solid var(--border-strong); min-width: 0; }
+  .bereich summary { cursor: pointer; list-style: none; min-height: 60px; padding: .55rem 0; display: grid; grid-template-columns: 6px minmax(0, 1fr) auto 1rem; gap: .1rem .8rem; align-items: center; }
+  .bereich summary::-webkit-details-marker { display: none; }
+  .bereich summary::before { content: ''; align-self: stretch; border-radius: 3px; background: var(--teils); }
+  .bereich.selbst summary::before { background: var(--selbst); }
+  .bereich.haushalt summary::before { background: var(--haushalt); }
+  .bereich summary::after { content: ''; width: .5rem; height: .5rem; border: solid var(--primary); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .bereich[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .bereich h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+  .bereich .wert { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .95rem; }
+  .bereich .wert.minus { color: var(--zuschuss); }
+  .bereich .tiefe { padding: .2rem 0 1rem 1.2rem; }
+  .bereich .firma { font-size: .88rem; color: var(--text-muted); margin: 0 0 .5rem; line-height: 1.4; }
+  .bereich p { font-size: .95rem; margin: 0 0 .6rem; max-width: 60ch; }
+  .bereich .seite { font-size: .84rem; color: var(--text-faint); margin: 0; }
   .knopf {
     font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; color: #fff; background: var(--primary);
-    border: 0; border-radius: 999px; padding: .5rem 1.1rem; margin: 0 0 1.5rem;
+    border: 0; border-radius: 6px; min-height: 46px; padding: .5rem 1.1rem; margin: 0 0 1.5rem;
   }
   .knopf:hover { background: var(--primary-dark); }
   .b-zahl { font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 0; line-height: 1.3; }
@@ -201,22 +177,17 @@
   <div class="container">
     <h1 id="txt-h1"></h1>
     <p class="lede" id="txt-lede"></p>
-    <p class="kurz-erklaert"><a href="beteiligungen-faden.html">Kurz erklärt: die Unternehmen der Stadt Schritt für Schritt <span aria-hidden="true">→</span></a></p>
-    <nav class="sprungmarken" aria-label="Abschnitte">
-      <a href="#alltag" id="txt-sprung-alltag"></a>
-      <a href="#waage" id="txt-sprung-waage"></a>
-      <a href="#geld" id="txt-sprung-geld"></a>
-      <a href="#schulden" id="txt-sprung-schulden"></a>
-      <a href="hsk.html" id="txt-sprung-hsk"></a>
-    </nav>
 
-    <section id="blick" aria-labelledby="txt-blick-h2">
+    <section class="antwort" id="blick" aria-labelledby="txt-blick-h2">
       <h2 class="sr-only" id="txt-blick-h2"></h2>
-      <div class="kennzahlen" id="kennzahlen"><p class="ladehinweis">Lade Zahlen …</p></div>
-      <p class="stichtag" id="txt-stichtag"></p>
+      <div>
+        <p class="antwort-zahl" id="blick-zahl"><span class="ladehinweis">Lade Zahlen …</span></p>
+        <p class="antwort-satz" id="blick-satz"></p>
+      </div>
+      <div class="hinher" id="blick-bild"></div>
+      <p class="antwort-fuss" id="txt-stichtag"></p>
     </section>
 
-    <!-- 1: Alltag -->
     <section id="alltag">
       <h2 id="txt-alltag-h2"></h2>
       <p id="txt-alltag-p1"></p>
@@ -225,38 +196,43 @@
       <p class="weiter" id="txt-alltag-weiter"></p>
     </section>
 
-    <!-- 2: Querverbund -->
-    <section id="waage">
-      <h2 id="txt-waage-h2"></h2>
-      <p id="txt-waage-p1"></p>
-      <p id="txt-waage-p2"></p>
-      <div class="diagramm" id="diagramm-waage"></div>
-      <button class="knopf" type="button" id="btn-waage"></button>
-      <div class="kasten" id="kasten-fest"></div>
-    </section>
-
-    <!-- 3: Geld hin und her -->
-    <section id="geld">
-      <h2 id="txt-geld-h2"></h2>
-      <p id="txt-geld-p1"></p>
-      <div class="diagramm" id="diagramm-zahlungen"></div>
-      <div class="diagramm" id="diagramm-einnahmen"></div>
-      <p id="txt-geld-p2"></p>
-    </section>
-
-    <!-- 4: Schulden und Haftung -->
-    <section id="schulden">
-      <h2 id="txt-schulden-h2"></h2>
-      <p id="txt-schulden-p1"></p>
-      <div class="diagramm" id="diagramm-schulden"></div>
-      <div class="kasten" id="kasten-rentierlich"></div>
-      <div class="kasten" id="kasten-haftung"></div>
-    </section>
-
-    <section id="fehlt">
-      <h2 id="txt-fehlt-h2"></h2>
-      <p id="txt-fehlt-p"></p>
-      <ul class="fehlt-liste" id="fehlt-liste"></ul>
+    <section class="fragen" aria-labelledby="txt-fragen-h2">
+      <h2 id="txt-fragen-h2"></h2>
+      <details class="frage" id="waage">
+        <summary><h2 id="txt-waage-h2"></h2><span class="kurz" id="kurz-waage"></span></summary>
+        <div class="innen">
+          <p id="txt-waage-p1"></p>
+          <p id="txt-waage-p2"></p>
+          <div class="diagramm" id="diagramm-waage"></div>
+          <button class="knopf" type="button" id="btn-waage"></button>
+          <div class="kasten" id="kasten-fest"></div>
+        </div>
+      </details>
+      <details class="frage" id="geld">
+        <summary><h2 id="txt-geld-h2"></h2><span class="kurz" id="kurz-geld"></span></summary>
+        <div class="innen">
+          <p id="txt-geld-p1"></p>
+          <div class="diagramm" id="diagramm-zahlungen"></div>
+          <div class="diagramm" id="diagramm-einnahmen"></div>
+          <p id="txt-geld-p2"></p>
+        </div>
+      </details>
+      <details class="frage" id="schulden">
+        <summary><h2 id="txt-schulden-h2"></h2><span class="kurz" id="kurz-schulden"></span></summary>
+        <div class="innen">
+          <p id="txt-schulden-p1"></p>
+          <div class="diagramm" id="diagramm-schulden"></div>
+          <div class="kasten" id="kasten-rentierlich"></div>
+          <div class="kasten" id="kasten-haftung"></div>
+        </div>
+      </details>
+      <details class="frage" id="fehlt">
+        <summary><h2 id="txt-fehlt-h2"></h2><span class="kurz" id="kurz-fehlt"></span></summary>
+        <div class="innen">
+          <p id="txt-fehlt-p"></p>
+          <ul class="fehlt-liste" id="fehlt-liste"></ul>
+        </div>
+      </details>
     </section>
 
     <div class="stand quellen" id="quellen-block"><p>Lade Quellenangaben …</p></div>

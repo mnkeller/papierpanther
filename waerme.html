@@ -33,7 +33,7 @@
     --leer: #d5e3e7;
     --marktaktiv: #b6752f;
   }
-  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
 
   h1 {
     font-family: var(--font-display); font-size: clamp(1.75rem, 4.5vw, 2.4rem);
@@ -43,13 +43,6 @@
     line-height: 1.18; max-width: 30ch; text-wrap: balance;
   }
   .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.75rem; }
-  .sprungmarken { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.75rem 0 1.75rem; }
-  .sprungmarken a {
-    font-size: .82rem; text-decoration: none; color: var(--primary-dark);
-    border: 1px solid var(--border-strong); border-radius: 999px; padding: .2rem .75rem; background: var(--card);
-  }
-  .sprungmarken a:hover { background: var(--bg-warm); }
-
   .disclaimer {
     background: var(--warn-bg); border-bottom: 1px solid var(--warn-border);
     color: var(--warn-tx); font-size: .74rem; padding: .5rem 0;
@@ -78,29 +71,15 @@
   @media (max-width: 640px) { .karte { padding: 1.1rem 1rem 1rem; } }
   .diagramm-fuss { font-size: .78rem; color: var(--text-faint); margin-top: .9rem; margin-bottom: 0; }
 
-  .kennzahlen {
-    /* Zahlenleiste wie in der Zeitung statt einzelner Karten: Linie oben,
-       feine Trennstriche zwischen den Zahlen (Designrunde 2026-10-26).
-       overflow: hidden schneidet den linken Strich der ersten Spalte ab. */
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 0; margin: 0 0 .5rem; border-top: 2px solid var(--text); overflow: hidden;
-  }
-  .kachel {
-    border-left: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    margin-left: -1px; padding: .8rem 1rem .9rem;
-    min-width: 0; overflow-wrap: break-word; hyphens: auto;
-  }
-  .kachel .kachel-wert {
-    font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
-    color: var(--text); line-height: 1.25; margin: .15rem 0 .3rem; white-space: nowrap;
-  }
-  .stichtag { font-size: .8rem; color: var(--text-faint); margin: .25rem 0 0; }
-  @media (max-width: 480px) {
-    .kennzahlen { grid-template-columns: 1fr 1fr; }
-    .kachel { padding: .7rem .75rem .8rem; }
-    .kachel .kachel-wert { font-size: 1.2rem; }
-    .kachel-label, .kachel-unter { font-size: .74rem; }
-  }
+  /* Antwort oben: erst die ganze Stadt, nach der Eingabe die eigene Adresse */
+  .antwort { --antwort: var(--k-netz); }
+  #blick[hidden] { display: none; }
+  .spur { display: flex; gap: 3px; height: 3.4rem; margin-top: 1rem; }
+  .spur span { border-radius: 3px; min-width: 3px; background: var(--k); }
+  .anteile { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem 1.2rem; margin: .8rem 0 1rem; }
+  .anteile li { border-left: 5px solid var(--k); padding-left: .6rem; font-size: .92rem; line-height: 1.35; }
+  .anteile b { display: block; font: 700 1.35rem/1.2 var(--font-display); }
+  @media (max-width: 640px) { .anteile { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- Balken (HTML statt SVG, damit sie auf dem Handy umbrechen) ---------- */
   .balken { display: grid; gap: .55rem; --skala: .78; }
@@ -144,25 +123,24 @@
   .ladehinweis { color: var(--text-faint); font-size: .9rem; }
   /* ---------- Wärmeplan ---------- */
   :root { --k-netz: #b8430f; --k-netz_spaeter: #dba23a; --k-gas_wp: #2f5f86; --k-einzel: #6b4c93; --k-ohne: #8f8779; }
-  .suche { position: relative; max-width: 34rem; margin: 1rem 0 .4rem; }
-  .suche label { display: block; font-size: .85rem; font-weight: 600; color: var(--text-muted); margin-bottom: .25rem; }
-  .suche input { width: 100%; font: inherit; font-size: 1.02rem; padding: .6rem .75rem; border: 1px solid var(--border-strong); border-radius: 8px; background: #fff; color: var(--text); }
-  #vorschlaege { list-style: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #fff;
+  .suche { position: relative; max-width: 34rem; }
+  .suche label { display: block; font-size: .95rem; font-weight: 600; color: var(--text-muted); margin-bottom: .25rem; }
+  .suche input { width: 100%; font: inherit; font-size: 1.02rem; padding: .6rem .75rem; border: 1px solid var(--border-strong); border-radius: 8px; min-height: 50px; background: #fff; color: var(--text); }
+  #vorschlaege { list-style: none; position: absolute; left: 0; right: 0; top: 5.1rem; z-index: 20; background: #fff;
     border: 1px solid var(--border-strong); border-top: 0; border-radius: 0 0 8px 8px; box-shadow: 0 8px 20px rgba(22,35,43,.14); }
-  #vorschlaege button { display: block; width: 100%; text-align: left; font: inherit; background: none; border: 0; padding: .5rem .75rem; cursor: pointer; color: var(--text); }
+  #vorschlaege button { display: block; width: 100%; text-align: left; font: inherit; background: none; border: 0; min-height: 44px; padding: .5rem .75rem; cursor: pointer; color: var(--text); }
   #vorschlaege button:hover, #vorschlaege button:focus-visible { background: var(--bg-warm); }
-  .klein { font-size: .82rem !important; color: var(--text-faint); }
-  .antwort { background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--k); border-radius: 0 var(--radius) var(--radius) 0;
-    box-shadow: var(--shadow); padding: 1.1rem 1.25rem 1.2rem; margin: 1rem 0 2rem; max-width: 68ch; }
-  .antwort[hidden] { display: none; }
-  .antwort .wo { font-size: .82rem; color: var(--text-faint); margin: 0 0 .15rem; }
-  .antwort h3 { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25; margin: 0 0 .5rem; }
-  .antwort h4 { font-size: .9rem; margin: 1rem 0 .3rem; color: var(--text-muted); }
-  .antwort p { font-size: .96rem; margin-bottom: .6rem; }
-  .antwort ul { margin: 0 0 .6rem 1.15rem; font-size: .94rem; }
-  .antwort .zusatz { background: var(--bg-warm); border-radius: 6px; padding: .5rem .7rem; font-size: .9rem; }
+  .klein { font-size: .86rem !important; color: var(--text-muted); margin-top: .35rem; }
+  .befund { border-top: 5px solid var(--k); padding-top: 1rem; }
+  .befund[hidden] { display: none; }
+  .befund .wo { font-size: .92rem; color: var(--text-muted); margin: 0 0 .15rem; }
+  .befund h3 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; }
+  .befund h4 { font-size: .9rem; margin: 1rem 0 .3rem; color: var(--text-muted); }
+  .befund p { font-size: 1rem; margin-bottom: .6rem; max-width: 68ch; }
+  .befund ul { margin: 0 0 .6rem 1.15rem; font-size: .94rem; }
+  .befund .zusatz { background: var(--bg-warm); border-radius: 6px; padding: .5rem .7rem; font-size: .9rem; }
   .marke { display: inline-block; font-size: .78rem; font-weight: 700; color: #fff; background: var(--k); border-radius: 999px; padding: .15rem .7rem; margin-bottom: .45rem; }
-  .knopf { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: .5rem .95rem; margin-top: .3rem; }
+  .knopf { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; background: var(--primary); color: #fff; border: 0; border-radius: 6px; min-height: 46px; padding: .5rem 1.1rem; margin-top: .3rem; }
   .knopf:hover { background: var(--primary-dark); }
   .gebiete { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .8rem; margin: 1.25rem 0 1.5rem; }
   .gebiet { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--k); border-radius: 0 0 var(--radius) var(--radius); padding: .85rem 1rem 1rem; }
@@ -219,94 +197,95 @@
   <div class="container">
     <h1 id="txt-h1"></h1>
     <p class="lede" id="txt-lede"></p>
-    <p class="kurz-erklaert"><a href="waerme-faden.html">Kurz erklärt: der Wärmeplan Schritt für Schritt <span aria-hidden="true">→</span></a></p>
-    <nav class="sprungmarken" aria-label="Abschnitte">
-      <a href="#adresse-abschnitt" id="txt-sprung-adresse"></a>
-      <a href="#gebiete" id="txt-sprung-gebiete"></a>
-      <a href="#bezirke" id="txt-sprung-bezirke"></a>
-      <a href="#bloecke" id="txt-sprung-bloecke"></a>
-      <a href="#zahlen" id="txt-sprung-zahlen"></a>
-      <a href="#seither" id="txt-sprung-seither"></a>
-      <a href="#grenzen" id="txt-sprung-grenzen"></a>
-    </nav>
 
-    <section id="blick" aria-labelledby="txt-blick-h2">
-      <h2 class="sr-only" id="txt-blick-h2"></h2>
-      <div class="kennzahlen" id="kennzahlen"><p class="ladehinweis">Lade Wärmeplan …</p></div>
-      <p class="stichtag" id="txt-stichtag"></p>
-    </section>
-
-    <section id="adresse-abschnitt">
-      <h2 id="txt-adresse-h2"></h2>
-      <p id="txt-adresse-p"></p>
+    <section class="antwort" id="adresse-abschnitt" aria-labelledby="txt-adresse-h2">
+      <h2 class="sr-only" id="txt-adresse-h2"></h2>
       <div class="suche">
         <label for="adresse" id="txt-adresse-label"></label>
         <input id="adresse" type="search" autocomplete="off" aria-controls="vorschlaege">
         <ul id="vorschlaege" hidden></ul>
+        <p class="klein" id="txt-adresse-klein"></p>
       </div>
-      <p class="klein" id="txt-adresse-klein"></p>
-      <div class="antwort" id="antwort" aria-live="polite" hidden></div>
-    </section>
-
-    <section id="gebiete">
-      <h2 id="txt-gebiete-h2"></h2>
-      <p id="txt-gebiete-p"></p>
-      <div class="gebiete" id="gebiete-liste"></div>
-      <h3 id="txt-nicht-h3"></h3>
-      <ul class="nicht" id="nicht-liste"></ul>
-    </section>
-
-    <section id="bezirke">
-      <h2 id="txt-bezirke-h2"></h2>
-      <p id="txt-bezirke-p"></p>
-      <div class="diagramm">
-        <p class="diagramm-titel" id="txt-bezirke-titel"></p>
-        <div class="legende" id="bezirke-legende"></div>
-        <div class="stapel" id="bezirke-stapel"></div>
-        <p class="diagramm-fuss" id="txt-bezirke-fuss"></p>
+      <div class="befund" id="antwort" aria-live="polite" hidden></div>
+      <div id="blick">
+        <p class="antwort-zahl" id="blick-zahl"><span class="ladehinweis">Lade Wärmeplan …</span></p>
+        <p class="antwort-satz" id="blick-satz"></p>
+        <div id="blick-bild"></div>
+        <p class="antwort-fuss" id="txt-stichtag"></p>
       </div>
     </section>
 
-    <section id="bloecke">
-      <h2 id="txt-bloecke-h2"></h2>
-      <p id="txt-bloecke-p"></p>
-      <div class="diagramm">
-        <p class="diagramm-titel" id="txt-bloecke-titel"></p>
-        <div class="legende" id="bloecke-legende"></div>
-        <div class="stapel" id="bloecke-stapel"><p class="ladehinweis">Lade Baublöcke …</p></div>
-        <p class="diagramm-fuss" id="txt-bloecke-fuss"></p>
-      </div>
-      <p id="txt-bloecke-p2"></p>
-    </section>
-
-    <section id="zahlen">
-      <h2 id="txt-zahlen-h2"></h2>
-      <p id="txt-zahlen-p"></p>
-      <div>
-        <div class="diagramm">
-          <p class="diagramm-titel" id="txt-heute-titel"></p>
-          <div class="balken" id="heute-balken"></div>
-          <p class="diagramm-fuss" id="txt-heute-fuss"></p>
+    <section class="fragen" aria-labelledby="txt-fragen-h2">
+      <h2 id="txt-fragen-h2"></h2>
+      <details class="frage" id="gebiete">
+        <summary><h2 id="txt-gebiete-h2"></h2><span class="kurz" id="kurz-gebiete"></span></summary>
+        <div class="innen">
+          <p id="txt-gebiete-p"></p>
+          <div class="gebiete" id="gebiete-liste"></div>
         </div>
-        <div class="diagramm">
-          <p class="diagramm-titel" id="txt-ziel-titel"></p>
-          <div class="balken" id="ziel-balken"></div>
-          <p class="diagramm-fuss" id="txt-ziel-fuss"></p>
+      </details>
+      <details class="frage" id="nicht">
+        <summary><h2 id="txt-nicht-h2"></h2><span class="kurz" id="kurz-nicht"></span></summary>
+        <div class="innen">
+          <ul class="nicht" id="nicht-liste"></ul>
         </div>
-      </div>
-      <p id="txt-zahlen-p2"></p>
-    </section>
-
-    <section id="seither">
-      <h2 id="txt-seither-h2"></h2>
-      <p id="txt-seither-p"></p>
-      <ul class="liste" id="rat-liste"></ul>
-      <p class="klein" id="txt-seither-klein" style="margin-top:.8rem"></p>
-    </section>
-
-    <section id="grenzen">
-      <h2 id="txt-grenzen-h2"></h2>
-      <ul class="fehlt-liste" id="grenzen-liste"></ul>
+      </details>
+      <details class="frage" id="bezirke">
+        <summary><h2 id="txt-bezirke-h2"></h2><span class="kurz" id="kurz-bezirke"></span></summary>
+        <div class="innen">
+          <p id="txt-bezirke-p"></p>
+          <div class="diagramm">
+            <p class="diagramm-titel" id="txt-bezirke-titel"></p>
+            <div class="legende" id="bezirke-legende"></div>
+            <div class="stapel" id="bezirke-stapel"></div>
+            <p class="diagramm-fuss" id="txt-bezirke-fuss"></p>
+          </div>
+        </div>
+      </details>
+      <details class="frage" id="bloecke">
+        <summary><h2 id="txt-bloecke-h2"></h2><span class="kurz" id="kurz-bloecke"></span></summary>
+        <div class="innen">
+          <p id="txt-bloecke-p"></p>
+          <div class="diagramm">
+            <p class="diagramm-titel" id="txt-bloecke-titel"></p>
+            <div class="legende" id="bloecke-legende"></div>
+            <div class="stapel" id="bloecke-stapel"><p class="ladehinweis">Lade Baublöcke …</p></div>
+            <p class="diagramm-fuss" id="txt-bloecke-fuss"></p>
+          </div>
+          <p id="txt-bloecke-p2"></p>
+        </div>
+      </details>
+      <details class="frage" id="zahlen">
+        <summary><h2 id="txt-zahlen-h2"></h2><span class="kurz" id="kurz-zahlen"></span></summary>
+        <div class="innen">
+          <p id="txt-zahlen-p"></p>
+          <div class="diagramm">
+            <p class="diagramm-titel" id="txt-heute-titel"></p>
+            <div class="balken" id="heute-balken"></div>
+            <p class="diagramm-fuss" id="txt-heute-fuss"></p>
+          </div>
+          <div class="diagramm">
+            <p class="diagramm-titel" id="txt-ziel-titel"></p>
+            <div class="balken" id="ziel-balken"></div>
+            <p class="diagramm-fuss" id="txt-ziel-fuss"></p>
+          </div>
+          <p id="txt-zahlen-p2"></p>
+        </div>
+      </details>
+      <details class="frage" id="seither">
+        <summary><h2 id="txt-seither-h2"></h2><span class="kurz" id="kurz-seither"></span></summary>
+        <div class="innen">
+          <p id="txt-seither-p"></p>
+          <ul class="liste" id="rat-liste"></ul>
+          <p class="klein" id="txt-seither-klein"></p>
+        </div>
+      </details>
+      <details class="frage" id="grenzen">
+        <summary><h2 id="txt-grenzen-h2"></h2><span class="kurz" id="kurz-grenzen"></span></summary>
+        <div class="innen">
+          <ul class="fehlt-liste" id="grenzen-liste"></ul>
+        </div>
+      </details>
     </section>
 
     <div class="stand quellen" id="quellen-block"><p>Lade Quellenangaben …</p></div>

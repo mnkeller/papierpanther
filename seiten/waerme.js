@@ -195,6 +195,7 @@
   var gewaehlt = null;   // { text, lat, lon, ... } der letzten Auswahl
   function zeigeAntwort() {
     var box = document.getElementById("antwort");
+    document.getElementById("blick").hidden = !!gewaehlt;
     if (!gewaehlt) { box.hidden = true; return; }
     var f = finde(gewaehlt.lon, gewaehlt.lat), k = f ? f.klasse : "ohne", K = KLASSE[k], i = leicht ? 1 : 0;
     var bez = bezirkVon(gewaehlt.lon, gewaehlt.lat);
@@ -240,6 +241,7 @@
       "<li>" + t("Wohnen Sie zur Miete, entscheidet die Vermieterin oder der Vermieter über die Heizung. Fragen Sie nach, was geplant ist.", "Wohnen Sie zur Miete? Dann entscheidet Ihr Vermieter über die Heizung.") + "</li>" +
       "</ul><button class=\"knopf\" type=\"button\" id=\"zur-karte\">" + t("Auf der Karte ansehen", "Auf der Karte zeigen") + "</button>";
     box.style.setProperty("--k", "var(--k-" + k + ")");
+    document.getElementById("adresse-abschnitt").style.setProperty("--antwort", "var(--k-" + k + ")");
     box.innerHTML = html; box.hidden = false;
     document.getElementById("zur-karte").addEventListener("click", function () {
       window.WAERME_ORT = { lon: gewaehlt.lon, lat: gewaehlt.lat, text: gewaehlt.text };
@@ -258,6 +260,7 @@
   }
   feld.addEventListener("input", function () {
     aktuell = vorschlaege(feld.value);
+    if (!feld.value.trim() && gewaehlt) { gewaehlt = null; zeigeAntwort(); }
     liste.innerHTML = "";
     aktuell.forEach(function (v) {
       var li = document.createElement("li"), b = document.createElement("button");
@@ -289,18 +292,31 @@
   var gasAnteil = J.gas_wp / A.gesamt * 100;
   var gas = B.energietraeger_prozent[0], oel = B.energietraeger_prozent[1];
 
-  function kacheln() {
-    var k = document.getElementById("kennzahlen");
-    k.textContent = "";
-    [[zahl(gas.wert, 1) + " %", t("der Heizenergie kommen heute aus Erdgas", "der Wärme kommt heute aus Erd-Gas"), t("dazu " + zahl(oel.wert, 1) + " % aus Heizöl", "und " + zahl(oel.wert, 0) + " % aus Heiz-Öl")],
-     [zahl(netzAnteil, 0) + " %", t("der Adressen liegen in einem Wärmenetz-Gebiet", "der Häuser liegen in einem Gebiet für Fern-Wärme"), t("eigene Zählung; die Stadt nennt etwa 13 % der Gebäude", "eigene Zählung")],
-     [zahl(gasAnteil, 0) + " %", t("liegen in einem Gas/Wärmepumpen-Prüfgebiet", "liegen in einem Gebiet mit Gas-Leitung"), t("hier ist offen, was aus dem Gasnetz wird", "dort ist noch vieles offen")],
-     [datumDE(D.beschluss.datum), t("hat der Stadtrat den Plan beschlossen", "hat der Stadt-Rat Ja gesagt"), t("gegen vier Stimmen", "4 Stadt-Räte waren dagegen")]
-    ].forEach(function (z) {
-      var d = document.createElement("div"); d.className = "kachel";
-      d.innerHTML = "<p class=\"kachel-label\">" + z[1] + "</p><p class=\"kachel-wert\">" + z[0] + "</p><p class=\"kachel-unter\">" + z[2] + "</p>";
-      k.appendChild(d);
-    });
+  /* Die ganze Stadt, solange keine Adresse gewaehlt ist */
+  function baueBlick() {
+    document.getElementById("blick-zahl").textContent = leicht ? zahl(netzAnteil, 0) + " von 100" : zahl(netzAnteil, 0) + " %";
+    document.getElementById("blick-satz").textContent = t("der Adressen in Ingolstadt liegen in einem Gebiet, in dem der Plan Fernwärme für möglich hält.",
+      "Häusern liegen in einem Gebiet für Fern-Wärme.");
+    var klassen = ["netz", "netz_spaeter", "gas_wp", "einzel"];
+    document.getElementById("blick-bild").innerHTML = "<div class=\"spur\" aria-hidden=\"true\">" + klassen.map(function (k) {
+      return "<span style=\"--k:var(--k-" + k + ");flex:" + J[k] + " 0 0\"></span>";
+    }).join("") + "</div><ul class=\"anteile\">" + klassen.map(function (k) {
+      return "<li style=\"--k:var(--k-" + k + ")\"><b>" + prozent(J[k], A.gesamt) + "</b>" + t(KLASSE[k].n, KLASSE[k].l) + "</li>";
+    }).join("") + "</ul>";
+  }
+  /* Die Antwort in einem Satz, sichtbar auch bei geschlossener Frage */
+  function baueKurz() {
+    function k(id, n, l) { document.getElementById("kurz-" + id).textContent = t(n, l); }
+    var ohneNetz = D.bezirke.slice().sort(function (a, b) { return b.je_klasse.netz / b.adressen - a.je_klasse.netz / a.adressen; })[0];
+    k("gebiete", "Fernwärme, Fernwärme vielleicht später, Gasnetz in Prüfung oder jedes Haus für sich.", "Es gibt 4 Arten von Gebieten.");
+    k("nicht", "Nein. Der Plan verpflichtet niemanden und verspricht niemandem einen Anschluss.", "Nein. Der Plan ist keine Vorschrift.");
+    k("bezirke", "Den höchsten Anteil an Wärmenetz-Gebieten hat " + ohneNetz.name + " mit " + prozent(ohneNetz.je_klasse.netz, ohneNetz.adressen) + " der Adressen.",
+      "Am meisten Fern-Wärme ist hier geplant: " + ohneNetz.name + ".");
+    k("bloecke", "Auch in den Fernwärme-Gebieten wird heute überwiegend mit Gas geheizt.", "Die meisten Häuser heizen heute mit Gas oder Öl.");
+    k("zahlen", "Heute kommen " + zahl(gas.wert, 1) + " % der Heizenergie aus Erdgas und " + zahl(oel.wert, 1) + " % aus Heizöl.", "Heute kommt die meiste Wärme aus Gas und Öl.");
+    k("seither", "Beschlossen am " + datumDE(D.beschluss.datum) + " gegen vier Stimmen. Seitdem " + D.rat.filter(function (r) { return r.datum > D.beschluss.datum; }).length + " weitere Beratungen.",
+      "Der Stadt-Rat hat am " + datumDE(D.beschluss.datum) + " Ja gesagt.");
+    k("grenzen", "Zum Beispiel, wann die Fernwärme in Ihre Straße kommt.", "Zum Beispiel: Wann kommt die Fern-Wärme?");
   }
 
   function baueGebiete() {
@@ -415,15 +431,11 @@
     },
     "h1": { n: "Wärmeplan", l: "Der Wärme-Plan" },
     "lede": {
-      n: "Wie heizt Ingolstadt, wenn Öl und Erdgas auslaufen? Der Wärmeplan der Stadt teilt das Stadtgebiet in Gebiete für Fernwärme und Gebiete, in denen jedes Haus für sich heizt. Hier sehen Sie, was für Ihre Adresse drinsteht und was daraus folgt.",
-      l: "Viele Häuser heizen mit Öl oder Gas. Das soll sich ändern. Die Stadt hat dafür einen Plan gemacht. Hier sehen Sie: Was steht im Plan für Ihr Haus?"
+      n: "Wo soll es Fernwärme geben, und wo heizt jedes Haus für sich? Der Plan der Stadt gibt darauf eine Antwort je Gebiet.",
+      l: "Viele Häuser heizen mit Öl oder Gas. Das soll sich ändern. Die Stadt hat dafür einen Plan gemacht."
     },
-    "sprung-adresse": { n: "Meine Adresse", l: "Meine Adresse" },
-    "sprung-gebiete": { n: "Die vier Gebiete", l: "Die 4 Gebiete" },
-    "sprung-bezirke": { n: "Je Bezirk", l: "Mein Bezirk" },
-    "sprung-zahlen": { n: "Heute und 2035", l: "Heute und 2035" },
-    "sprung-bloecke": { n: "Heizung heute", l: "So wird heute geheizt" },
-    "bloecke-h2": { n: "Womit die Gebiete heute heizen", l: "So wird heute geheizt" },
+    "fragen-h2": { n: "Mehr zum Wärmeplan", l: "Mehr zum Wärme-Plan" },
+    "bloecke-h2": { n: "Womit wird dort heute geheizt?", l: "So wird heute geheizt" },
     "bloecke-p": {
       n: "Der Plan sagt, was werden soll. Der Zensus 2022 zeigt, wo die Stadt heute steht: Das Landesamt für Umwelt hat für jeden Baublock ausgewertet, mit welchem Energieträger die meisten Gebäude heizen. Diese Seite ordnet die Blöcke den Gebieten des Wärmeplans zu. Diese Gegenüberstellung steht weder im Bericht noch auf der Karte der Stadt.",
       l: "Der Plan sagt, wie es werden soll. Hier sehen Sie, wie die Häuser heute heizen."
@@ -433,30 +445,23 @@
       n: "Gezählt ist der häufigste Energieträger im Baublock, nicht die Heizung jeder Wohnung: In einem „Gas“-Block können einzelne Häuser anders heizen. Stand der Erhebung: 15. Mai 2022. Blöcke mit gesperrten Zahlen fehlen. Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de; Zuordnung: eigene Auswertung.",
       l: "Die Zahlen sind aus dem Jahr 2022."
     },
-    "sprung-seither": { n: "Seit dem Beschluss", l: "Was seitdem passiert ist" },
-    "sprung-grenzen": { n: "Was die Seite nicht weiß", l: "Das weiß die Seite nicht" },
-    "blick-h2": { n: "Auf einen Blick", l: "Das Wichtigste" },
     "stichtag": {
       n: "Bericht vom " + datumDE(B.datum) + ", Flächen der Stadt abgerufen am " + datumDE(D.quelle.abgerufen_am) + ". Anteile: eigene Zählung von " + zahl(A.gesamt) + " Hausnummern.",
       l: "Der Plan ist von 2024."
     },
     "adresse-h2": { n: "Was gilt für meine Adresse?", l: "Was steht im Plan für mein Haus?" },
-    "adresse-p": {
-      n: "Geben Sie Straße und Hausnummer ein. Die Antwort sagt, in welchem Gebiet des Wärmeplans das Haus liegt und was der Plan dort vorsieht.",
-      l: "Schreiben Sie Ihre Straße und Ihre Haus-Nummer in das Feld."
-    },
-    "adresse-label": { n: "Straße und Hausnummer", l: "Ihre Adresse" },
+    "adresse-label": { n: "Was gilt für Ihre Adresse?", l: "Ihre Straße und Haus-Nummer" },
     "adresse-klein": {
       n: "Nichts verlässt Ihr Gerät: Die Suche läuft in Ihrem Browser.",
       l: "Ihre Adresse bleibt auf Ihrem Gerät."
     },
-    "gebiete-h2": { n: "Die vier Gebiete des Plans", l: "Die 4 Gebiete im Plan" },
+    "gebiete-h2": { n: "Was bedeuten die vier Gebiete?", l: "Die 4 Gebiete im Plan" },
     "gebiete-p": {
       n: "Der Plan ordnet jede bebaute Fläche einer von vier Klassen zu. Die Texte geben wieder, was Stadt und Bericht dazu schreiben.",
       l: "Im Plan gibt es 4 Arten von Gebieten."
     },
-    "nicht-h3": { n: "Was der Plan nicht ist", l: "Das ist der Plan nicht" },
-    "bezirke-h2": { n: "Was heißt das für meinen Bezirk?", l: "Wie ist es in meinem Bezirk?" },
+    "nicht-h2": { n: "Muss ich jetzt etwas tun?", l: "Muss ich jetzt etwas tun?" },
+    "bezirke-h2": { n: "Wie sieht es in meinem Bezirk aus?", l: "Wie ist es in meinem Bezirk?" },
     "bezirke-p": {
       n: "Die Fernwärme-Gebiete liegen dort, wo das Netz der Stadtwerke heute schon ist: vor allem in der Mitte und im Norden, südlich der Donau nur in Teilen von Südost und an der Münchener Straße. In fünf der zwölf Stadtbezirke liegt keine oder fast keine Adresse in einem Wärmenetz-Gebiet. Diese Auswertung gibt es weder im Bericht noch auf der Karte der Stadt.",
       l: "Fern-Wärme gibt es vor allem in der Mitte und im Norden von der Stadt. In vielen Bezirken ist keine Fern-Wärme geplant."
@@ -466,7 +471,7 @@
       n: "Eigene Zählung: Hausnummern aus OpenStreetMap, der Fläche der Stadt zugeordnet. Grau: Adressen außerhalb aller Flächen.",
       l: "Das ist eine eigene Zählung."
     },
-    "zahlen-h2": { n: "Heute und im Zielbild 2035", l: "Heute und im Jahr 2035" },
+    "zahlen-h2": { n: "Wie soll Ingolstadt 2035 heizen?", l: "Heute und im Jahr 2035" },
     "zahlen-p": {
       n: "Ingolstadt braucht laut Bericht rund " + zahl(B.waermebedarf_gwh.wert) + " Gigawattstunden Wärme im Jahr, knapp die Hälfte davon in Wohnungen. Mehr als " + B.anteil_vor_1979_prozent.wert + " Prozent der " + zahl(B.gebaeude.wert) + " Gebäude wurden vor 1979 gebaut, also vor der ersten Wärmeschutzverordnung.",
       l: "In Ingolstadt gibt es etwa " + zahl(B.gebaeude.wert) + " Gebäude. Die meisten sind alt. Sie brauchen viel Wärme."
@@ -485,7 +490,7 @@
       n: "Das Zielbild ist nach den Worten des Berichts ein „Extremfall“: Es nimmt an, dass jedes Jahr " + B.sanierungsrate_angenommen_prozent.wert + " Prozent der Gebäude saniert werden (bundesweit sind es derzeit " + zahl(B.sanierungsrate_bund_prozent.wert, 1) + " Prozent), dass in den Wärmenetz-Gebieten " + B.ziel_anschlussquote_prozent.wert + " Prozent der Gebäude ans Netz gehen (heute " + B.fernwaerme_anschlussquote.von + " bis " + B.fernwaerme_anschlussquote.bis + " Prozent) und dass alle übrigen auf Wärmepumpe oder Biomasse umstellen. Selbst dann sinken die Treibhausgase der Wärmeversorgung bis 2035 um etwa " + B.thg_minderung_2035_prozent.wert + " Prozent, nicht um 100. Der Bericht schlägt " + B.massnahmen.wert + " Maßnahmen vor.",
       l: "Der Plan sagt selbst: Das Ziel ist sehr schwer zu schaffen. Dafür müssen sehr viele Häuser umgebaut werden."
     },
-    "seither-h2": { n: "Seit dem Beschluss", l: "Was seitdem passiert ist" },
+    "seither-h2": { n: "Was ist seit dem Beschluss passiert?", l: "Was seitdem passiert ist" },
     "seither-p": {
       n: "Ein Plan ist nur so viel wert wie das, was ihm folgt. Hier steht, was der Stadtrat seit Oktober 2024 zur Wärmeversorgung beraten und beschlossen hat. Das Neueste steht oben.",
       l: "Das hat der Stadt-Rat seitdem zum Heizen besprochen."
@@ -503,7 +508,7 @@
       if (e) e.innerHTML = TEXTE[id][leicht ? "l" : "n"];
     });
     feld.placeholder = t("z. B. Theresienstraße 22", "zum Beispiel: Theresienstraße 22");
-    kacheln(); baueGebiete(); baueNicht(); baueBezirke();
+    baueBlick(); baueKurz(); baueGebiete(); baueNicht(); baueBezirke();
     balken("heute-balken", B.energietraeger_prozent, 71);
     balken("ziel-balken", B.ziel_2035_prozent, 71);
     baueRat(); baueGrenzen(); baueQuellen(); zeigeAntwort();

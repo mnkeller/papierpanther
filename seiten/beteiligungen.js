@@ -54,29 +54,23 @@
     },
     "h1": { n: "Die Unternehmen der Stadt", l: "Die Firmen der Stadt" },
     "lede": {
-      n: "Wasser, Busse, Bäder, das Klinikum, Wohnungen: Vieles im Alltag erledigt nicht das Rathaus, sondern ein Unternehmen, das der Stadt ganz oder teilweise gehört. " +
-        "Einmal im Jahr berichtet die Stadt darüber, zuletzt für 2025. Diese Seite zeigt, was die Unternehmen tun, wer sie bezahlt und was sie den Haushalt kosten.",
-      l: "Viele Dinge macht nicht das Rat-Haus. Das machen Firmen, die der Stadt gehören. Zum Beispiel: Wasser, Busse und Schwimm-Bäder. " +
-        "Hier steht: Was machen die Firmen? Wer bezahlt sie? Und was kostet das die Stadt?",
+      n: "Wasser, Busse, Bäder, Klinikum, Wohnungen: Vieles im Alltag erledigen Unternehmen, die der Stadt ganz oder teilweise gehören. Was kostet das den Haushalt?",
+      l: "Wasser, Busse, Schwimm-Bäder: Das machen Firmen, die der Stadt gehören. Was kostet das die Stadt?",
     },
-    "sprung-alltag": { n: "Im Alltag", l: "Im Alltag" },
-    "sprung-waage": { n: "Wer bezahlt Bus und Bad?", l: "Wer bezahlt Bus und Bad?" },
-    "sprung-geld": { n: "Geld hin und zurück", l: "Geld von der Stadt" },
-    "sprung-schulden": { n: "Schulden", l: "Schulden" },
-    "sprung-hsk": { n: "Zum Sparplan →", l: "Zum Spar-Plan →" },
+    "fragen-h2": { n: "Mehr zum Geld", l: "Mehr zum Geld" },
     "blick-h2": { n: "Auf einen Blick", l: "Das Wichtigste" },
     "stichtag": {
-      n: "Stand: Beteiligungsbericht 2026 für das Jahr 2025. Stadtwerke und Kommunalbetriebe rechnen von Oktober bis September, ihre Zahlen gelten für 2024/25.",
+      n: E.unternehmen + " Unternehmen mit " + zahl(E.beschaeftigte) + " Beschäftigten, an " + E.mit_mehrheit + " davon hält die Stadt die Mehrheit. Stand: Beteiligungsbericht 2026 für das Jahr 2025. Stadtwerke und Kommunalbetriebe rechnen von Oktober bis September, ihre Zahlen gelten für 2024/25.",
       l: "Die Zahlen sind aus dem Jahr 2025.",
     },
 
-    "alltag-h2": { n: "Ihr Alltag mit den Unternehmen der Stadt", l: "Diese Firmen kennen Sie aus dem Alltag" },
+    "alltag-h2": { n: "Wer bezahlt was im Alltag?", l: "Diese Firmen kennen Sie aus dem Alltag" },
     "alltag-p1": {
-      n: "Neun Bereiche, die fast jede und jeder nutzt. Die Farbe zeigt, wer am Ende bezahlt: die Kundinnen und Kunden über Gebühren, Preise und Mieten, oder zusätzlich der Haushalt der Stadt.",
-      l: "Hier sehen Sie 9 Bereiche. Die Farbe zeigt: Wer bezahlt das?",
+      n: "Neben jedem Bereich steht das Ergebnis des Jahres 2025. Die Farbe zeigt, wer am Ende bezahlt.",
+      l: "Hier sehen Sie 9 Bereiche. Die Zahl zeigt: Gewinn oder Verlust. Die Farbe zeigt: Wer bezahlt das?",
     },
     "alltag-weiter": {
-      n: "Nicht in dieser Auswahl: die Sparkasse, die Müllverwertungsanlage, die Zentralkläranlage, Windparks und kleinere Beteiligungen. Der Anteil der Stadt steht jeweils in Klammern; „100 %“ heißt bei den Töchtern der Stadtwerke, dass die Stadt Gewinn und Verlust allein trägt.",
+      n: "Nicht in dieser Auswahl: die Sparkasse, die Müllverwertungsanlage, die Zentralkläranlage, Windparks und kleinere Beteiligungen. „100 %“ als Anteil der Stadt heißt bei den Töchtern der Stadtwerke, dass die Stadt Gewinn und Verlust allein trägt.",
       l: "Die Stadt hat noch mehr Firmen. Zum Beispiel die Spar-Kasse. Die stehen hier nicht.",
     },
 
@@ -93,7 +87,7 @@
       l: "Der Gewinn reicht aber nicht für alles. Den Rest bezahlt die Stadt. " +
         "Das waren in den letzten Jahren zwischen " + zahl(einlageMin / 1000, 0) + " und " + zahl(einlageMax / 1000, 0) + " Millionen Euro im Jahr.",
     },
-    "geld-h2": { n: "Was die Stadt zahlt und was sie bekommt", l: "So viel Geld gibt die Stadt den Firmen" },
+    "geld-h2": { n: "Wohin fließt das Geld der Stadt?", l: "So viel Geld gibt die Stadt den Firmen" },
     "geld-p1": {
       n: "2025 hat die Stadt " + mio(D.zahlungen.summe_teur) + " an ihre Unternehmen und Zweckverbände gezahlt. Zurück kamen " + mio(D.einnahmen.summe_teur) +
         " über Konzessionsabgaben, Gewerbesteuer und Zinsen. Gewinne hat keines der Unternehmen an die Stadt ausgeschüttet.",
@@ -104,7 +98,7 @@
       n: "Unter dem Strich sind das " + mio(saldo) + " zulasten des Haushalts. Die Zahl ist mit Vorsicht zu lesen: Der Bericht ordnet einzelne Zahlungen dem Jahr zu, für das sie gedacht sind, nicht dem Jahr, in dem das Geld floss. Die Hinweise an den Balken sagen, wo das eine Rolle spielt.",
       l: "Die Stadt hat also " + zahl(saldo / 1000, 0) + " Millionen Euro mehr gegeben als bekommen.",
     },
-    "schulden-h2": { n: "Schulden außerhalb des Haushalts", l: "Die Firmen haben Schulden" },
+    "schulden-h2": { n: "Wie viele Schulden haben die Unternehmen?", l: "Die Firmen haben Schulden" },
     "schulden-p1": {
       n: "Die Unternehmen der Stadt haben zusammen Kredite von " + mio(E.kredite_teur, 0) + ". Das ist rund das " + zahl(faktor, 0) + "-Fache der Schulden im Kernhaushalt (" +
         mio(D.kernhaushalt.schulden_teur, 0) + ", Stand " + D.kernhaushalt.stand + "). Der größte Teil steckt in Wohnungen, Leitungen und Hallen, die über Mieten, Gebühren und Preise abbezahlt werden.",
@@ -118,21 +112,29 @@
     },
   };
 
-  function kacheln() {
-    var box = document.getElementById("kennzahlen");
+  function baueBlick() {
+    document.getElementById("blick-zahl").textContent = mio(D.zahlungen.summe_teur);
+    document.getElementById("blick-satz").textContent = t("hat die Stadt 2025 an ihre Unternehmen und Zweckverbände gezahlt.", "hat die Stadt im Jahr 2025 ihren Firmen gegeben.");
+    var box = document.getElementById("blick-bild");
     box.innerHTML = "";
-    [
-      [t("Unternehmen", "Firmen"), zahl(E.unternehmen), t("davon " + E.mit_mehrheit + " mit Mehrheit der Stadt", E.mit_mehrheit + " gehören mehr als zur Hälfte der Stadt")],
-      [t("Beschäftigte", "Mitarbeiter"), zahl(E.beschaeftigte), t("in den Unternehmen vor Ort", "arbeiten bei den Firmen")],
-      [t("Kredite der Unternehmen", "Schulden der Firmen"), mio(E.kredite_teur, 0), t("Kernhaushalt: " + mio(D.kernhaushalt.schulden_teur, 0), "Die Stadt selbst: " + zahl(D.kernhaushalt.schulden_teur / 1000, 0) + " Millionen Euro")],
-      [t("Von der Stadt gezahlt, 2025", "Geld von der Stadt, 2025"), mio(D.zahlungen.summe_teur), t("zurück kamen " + mio(D.einnahmen.summe_teur), "zurück: " + zahl(D.einnahmen.summe_teur / 1000, 0) + " Millionen Euro")],
-    ].forEach(function (k) {
-      var d = el("div", "kachel");
-      d.appendChild(el("p", "kachel-label", k[0]));
-      d.appendChild(el("p", "kachel-wert", k[1]));
-      d.appendChild(el("p", "kachel-unter", k[2]));
-      box.appendChild(d);
+    [[t("Von der Stadt gezahlt", "Von der Stadt"), D.zahlungen.summe_teur, "--haushalt"], [t("An die Stadt zurück", "Zurück an die Stadt"), D.einnahmen.summe_teur, "--selbst"]].forEach(function (z) {
+      var p = el("p", "", z[0] + ": ");
+      p.appendChild(el("b", "", mio(z[1])));
+      var b = el("i");
+      b.style.width = (z[1] / D.zahlungen.summe_teur * 100) + "%";
+      b.style.background = "var(" + z[2] + ")";
+      p.appendChild(b);
+      box.appendChild(p);
     });
+  }
+  /* Die Antwort in einem Satz, sichtbar auch bei geschlossener Frage */
+  function baueKurz() {
+    function k(id, n, l) { document.getElementById("kurz-" + id).textContent = t(n, l); }
+    var p = D.zahlungen.posten.slice().sort(function (a, b) { return b.teur - a.teur; })[0];
+    k("waage", LETZT.jahr + " deckte die Energieversorgung einen Teil des Verlusts, " + mio(LETZT.einlage) + " mussten eingelegt werden.", "Einen Teil bezahlt der Gewinn von Strom und Gas. Den Rest bezahlt die Stadt.");
+    k("geld", "Der größte Posten: " + p.name + " mit " + mio(p.teur) + ".", "Das meiste Geld bekommt: " + p.name_l + ".");
+    k("schulden", "Zusammen " + mio(E.kredite_teur, 0) + ", rund " + zahl(faktor, 0) + "-mal so viel wie im Haushalt der Stadt selbst.", "Zusammen " + zahl(E.kredite_teur / 1000, 0) + " Millionen Euro.");
+    k("fehlt", D.fehlt.length + " Fragen lässt der Bericht offen.", D.fehlt.length + " Dinge fehlen im Bericht.");
   }
 
   function legendeArt(container) {
@@ -150,22 +152,24 @@
     var box = document.getElementById("bereiche");
     box.innerHTML = "";
     D.bereiche.forEach(function (b) {
-      var a = el("article", "bereich " + b.art);
-      a.appendChild(el("h3", "", leicht ? b.name_l : b.name));
-      a.appendChild(el("p", "firma", b.firma + " (" + t("Anteil der Stadt: ", "Der Stadt gehören: ") + b.anteil + ")"));
-      a.appendChild(el("p", "", nl(b.satz)));
-      var dl = document.createElement("dl");
-      dl.appendChild(el("dt", "", t("Ergebnis 2025", "Gewinn oder Verlust")));
-      var dd = el("dd", b.ergebnis_teur < 0 ? "minus" : "", (b.ergebnis_teur > 0 ? "+" : "") + mio(b.ergebnis_teur));
-      dl.appendChild(dd);
-      dl.appendChild(el("dt", "", t("Kredite", "Schulden")));
-      dl.appendChild(el("dd", "", mio(b.kredite_teur)));
-      a.appendChild(dl);
-      var z = document.createElement("p"); z.className = "zahlt";
-      z.appendChild(el("strong", "", t("Wer bezahlt", "Wer bezahlt das?")));
+      var a = el("details", "bereich " + b.art);
+      var kopf = el("summary");
+      kopf.appendChild(el("h3", "", leicht ? b.name_l : b.name));
+      kopf.appendChild(el("span", "wert" + (b.ergebnis_teur < 0 ? " minus" : ""), (b.ergebnis_teur > 0 ? "+" : "") + mio(b.ergebnis_teur)));
+      a.appendChild(kopf);
+      var tiefe = el("div", "tiefe");
+      tiefe.appendChild(el("p", "firma", b.firma + " (" + t("Anteil der Stadt: ", "Der Stadt gehören: ") + b.anteil + ")"));
+      tiefe.appendChild(el("p", "", nl(b.satz)));
+      var z = el("p");
+      z.appendChild(el("strong", "", t("Wer bezahlt: ", "Wer bezahlt das? ")));
       z.appendChild(document.createTextNode(nl(b.zahlt)));
-      a.appendChild(z);
-      if (!leicht) a.appendChild(el("p", "seite", "Beteiligungsbericht 2026, S. " + b.seiten));
+      tiefe.appendChild(z);
+      var kr = el("p");
+      kr.appendChild(el("strong", "", t("Kredite: ", "Schulden: ")));
+      kr.appendChild(document.createTextNode(mio(b.kredite_teur)));
+      tiefe.appendChild(kr);
+      if (!leicht) tiefe.appendChild(el("p", "seite", "Beteiligungsbericht 2026, S. " + b.seiten));
+      a.appendChild(tiefe);
       box.appendChild(a);
     });
   }
@@ -322,7 +326,8 @@
       var e = document.getElementById("txt-" + id);
       if (e) e.innerHTML = TEXTE[id][leicht ? "l" : "n"];
     });
-    kacheln();
+    baueBlick();
+    baueKurz();
     bereiche();
     diagrammWaage();
     diagrammGeld();
