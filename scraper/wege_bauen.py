@@ -4,6 +4,7 @@ Baut die Daten fuer die Erreichbarkeitskarte „Deine 15 Minuten“ (Plan: WEGE-
 
     python3 scraper/wege_bauen.py          # Abrufe aus dem Cache, wenn vorhanden
     python3 scraper/wege_bauen.py --neu    # OpenStreetMap und Bezirke frisch holen
+    python3 scraper/wege_bauen.py --nur-praxen   # nur data/hausaerzte.json neu einrechnen, ohne Netz
 
 Quellen (alles in scraper/.cache/wege/ gepuffert, 1,2 s Pause je Abruf):
 - OpenStreetMap ueber Overpass, Gemeindeschluessel 09161000: Fusswegenetz,
@@ -68,6 +69,7 @@ OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
 # Werte je Person: data/wege-personen.json, dieselbe Datei liest wege.js (als wege-personen.js)
 PERSONEN_DATEI = os.path.join(DATEN, 'wege-personen.json')
 MASSNAHMEN_DATEI = os.path.join(DATEN, 'wege-massnahmen.json')
+HAUSAERZTE_DATEI = os.path.join(DATEN, 'hausaerzte.json')   # fehlende Praxen, von Hand gepflegt
 GRENZE_S = 60 * 60         # weiter wird nicht gerechnet
 UNERREICHBAR = 255
 KEIN_ORT = 65535
@@ -830,13 +832,13 @@ KAT_NR = {k: i for i, (k, _) in enumerate(KATEGORIEN)}
 
 
 def ist_hausarzt(t):
-    text = (t.get('healthcare:speciality', '') + ' ' + t.get('name', '') + ' ' + t.get('description', '')).lower()
+    text = (t.get('healthcare:speciality', '') + ' ' + t.get('speciality', '') + ' ' + t.get('name', '') + ' ' + t.get('description', '')).lower()
     if any(w in text for w in ('general', 'family', 'allgemein', 'hausarzt', 'hausärzt', 'praktische')):
         return True
     if any(w in text for w in FACHRICHTUNG):
         return False
     # Ohne Fachrichtung zaehlt eine Praxis als Hausarzt: In Ingolstadt ist sie meist nicht getaggt.
-    return not t.get('healthcare:speciality')
+    return not (t.get('healthcare:speciality') or t.get('speciality'))
 
 
 FACHRICHTUNG = ('haut', 'derma', 'augen', 'hno', 'hals-nasen', 'ortho', 'gynäk', 'frauen', 'kinder', 'jugend',
@@ -1006,6 +1008,50 @@ def doppelt(orte, kat, name, x, y, abstand_m=50):
     return False
 
 
+def praxen_ergaenzen(raster, orte, adressen):
+    """Hausarztpraxen aus data/hausaerzte.json, die in OpenStreetMap fehlen, und die Korrekturen von dort.
+
+    Eine Praxis faellt weg, sobald OpenStreetMap im Umkreis von 30 m selbst eine Hausarztpraxis kennt.
+    Untereinander gilt der Abstand nicht: In der Harderstrasse liegen zwei Praxen gegenueber."""
+    with open(HAUSAERZTE_DATEI, encoding='utf-8') as f:
+        ha = json.load(f)
+    neu_kat = {k['osm']: k['kat'] for k in ha['korrekturen']}
+    arzt = (KAT_NR['hausarzt'], KAT_NR['facharzt'])
+    aus = []
+    for o in orte:
+        if o['osm'].startswith('praxis:'):
+            continue
+        if o['kat'] in arzt and o['osm'] in neu_kat:
+            if neu_kat[o['osm']] is None:
+                continue
+            o = dict(o, kat=KAT_NR[neu_kat[o['osm']]])
+        aus.append(o)
+    osm = [xy(o['lat'], o['lon']) for o in aus if o['kat'] == KAT_NR['hausarzt']]
+    lage = {}
+    for name, nummern, lat, lon in adressen['strassen']:
+        for nr, a, b in zip(nummern.split('|'), itertools.accumulate(lat), itertools.accumulate(lon)):
+            lage[(name, nr)] = (a / 1e5, b / 1e5)
+    neu = 0
+    for p in ha['praxen']:
+        ort = lage.get((p['strasse'], p['nr'])) or (p.get('lat'), p.get('lon'))
+        if ort[0] is None:
+            raise SystemExit('hausaerzte.json: keine Lage fuer %s, %s %s' % (p['name'], p['strasse'], p['nr']))
+        x, y = xy(*ort)
+        if any(math.hypot(x - ox, y - oy) < 30 for ox, oy in osm):
+            print('Praxis inzwischen in OpenStreetMap:', p['name'])
+            continue
+        knoten = sorted(raster.einstieg(x, y, 300).items(), key=lambda kv: kv[1])
+        if not knoten:
+            raise SystemExit('hausaerzte.json: kein Weg in 300 m um ' + p['name'])
+        aus.append({'kat': KAT_NR['hausarzt'], 'name': sauberer_name(p['name']), 'lat': round(ort[0], 5),
+                    'lon': round(ort[1], 5), 'merkmale': 0, 'knoten': [k for k, _ in knoten],
+                    'abstand': [round(d) for _, d in knoten], 'oeffnungszeiten': '', 'osm': 'praxis:' + p['id']})
+        neu += 1
+    aus.sort(key=lambda o: (o['kat'], o['lat'], o['lon']))
+    print('Hausarztpraxen: %d aus OpenStreetMap, %d ergaenzt' % (len(osm), neu))
+    return aus
+
+
 def brunnen_der_stadt(raster, orte):
     """Trinkwasserbrunnen aus dem Datensatz der Stadt (CC BY 4.0), soweit nicht schon in OSM."""
     roh = json.load(open(datei('Trinkwasserbrunnen_Ingolstadt.geojson', BRUNNEN_URL, NEU), encoding='utf-8'))
@@ -1055,12 +1101,13 @@ def orte_ausgabe(orte, grosse):
     return {
         'erzeugt_von': 'scraper/wege_bauen.py', 'erzeugt_am': date.today().isoformat(),
         'quelle': ('© OpenStreetMap-Mitwirkende, ODbL 1.0 (openstreetmap.org/copyright); Trinkwasserbrunnen '
-                   'zusaetzlich: Stadt Ingolstadt, CC BY 4.0 (osm-Feld „stadt:…“)'),
+                   'zusaetzlich: Stadt Ingolstadt, CC BY 4.0 (osm-Feld „stadt:…“); fehlende Hausarztpraxen: '
+                   'data/hausaerzte.json, von Hand (osm-Feld „praxis:…“)'),
         'format': ('orte: [kategorie, name, lat, lon, merkmale, knoten, abstand, oeffnungszeiten, osm]. '
                    'merkmale: Bits 1 Flaeche, 2 Oeffnungszeiten bekannt, 4 rollstuhlgerecht, 8 nicht rollstuhlgerecht. '
                    'knoten: Einstiegsknoten in WEGE_NETZ (Flaechen ueber ihren Rand angebunden), '
                    'abstand: Meter vom Ort bis zum jeweiligen Knoten. lat/lon: Punkt bzw. Mitte der Flaeche. '
-                   'osm: Kennung in OpenStreetMap (n/w/r + Nummer) oder stadt:<id> fuer Brunnen der Stadt. '
+                   'osm: Kennung in OpenStreetMap (n/w/r + Nummer) oder stadt:<id> fuer Brunnen der Stadt oder praxis:<id> aus hausaerzte.json. '
                    'grosse_ziele: [name, lat, lon, knoten, abstand, osm]. '
                    'Praxen ohne Fachrichtung in OSM zaehlen als Hausarzt.'),
         'kategorien': [{'id': k, 'name': n, 'anzahl': anzahl[i]} for i, (k, n) in enumerate(KATEGORIEN)],
@@ -1655,7 +1702,83 @@ def bezirkstabelle(bezirke, zellen, ergebnis, personen):
                   + ' '.join('%10.0f%%' % x for x in anteile))
 
 
+def nur_praxen():
+    """Nur data/hausaerzte.json neu einrechnen: Netz, uebrige Orte und Zensus kommen aus den fertigen Dateien.
+
+    Laeuft ohne Netz. Alles ausser den Hausaerzten bleibt, wie es ist; ueber das wacht der Vergleich unten.
+    """
+    def alt(name):
+        with open(os.path.join(DATEN, name + '.json'), encoding='utf-8') as f:
+            return json.load(f)
+    personen, a_orte, a_zellen, adressen = lade_personen(), alt('wege-orte'), alt('wege-zellen'), alt('wege-adressen')
+    felder = ('kat', 'name', 'lat', 'lon', 'merkmale', 'knoten', 'abstand', 'oeffnungszeiten', 'osm')
+    vorher = [dict(zip(felder, o)) for o in a_orte['orte']]
+    netz = netz_aus_datei()
+    raster = Kantenraster(netz, einrast_masken(netz, personen))
+    orte = praxen_ergaenzen(raster, vorher, adressen)
+    platz = {(o['kat'], o['osm']): i for i, o in enumerate(orte)}
+    neuer_index = [platz.get((o['kat'], o['osm']), KEIN_ORT) for o in vorher]
+    zellen = []
+    for la, lo in zip(a_zellen['lat'], a_zellen['lon']):
+        x, y = xy(la, lo)
+        zellen.append({'px': x, 'py': y})
+    typen, bank = Typen(netz), ohne_bank(netz, orte, personen['allgemein']['bank_naehe_m'])
+
+    def rechne(liste, kat, g, einstieg):
+        idx = [i for i, o in enumerate(liste) if o['kat'] == KAT_NR[kat]]
+        return zellen_minuten(quellen_von(liste, idx, g['v']), netz, typen, g, einstieg)
+
+    def zahlen16(text):
+        roh = base64.b64decode(text)
+        return [int.from_bytes(roh[i:i + 2], 'little') for i in range(0, len(roh), 2)]
+    fertig = {}
+    for pid in personen['reihe']:
+        datei_alt = alt('wege-zellen-' + pid)
+        kats = datei_alt['kategorien']
+        if 'hausarzt' in kats:
+            g = gewichte(typen, bank, personen['personen'][pid], personen['allgemein'])
+            einstieg = einstiege(raster, zellen, g)
+            # Probe: Die Apotheken muessen dasselbe ergeben wie beim letzten vollen Lauf.
+            probe = [minuten(x[0]) for x in rechne(orte, 'apotheke', g, einstieg)]
+            # Die Datei haelt gerundete Meter, deshalb darf eine Zelle von tausend um eine Minute abweichen.
+            anders = [abs(a - b) for a, b in zip(probe, base64.b64decode(kats['apotheke']['n1'])) if a != b]
+            print('Probe %-11s Apotheken: %d von %d Zellen anders, hoechstens %d Min'
+                  % (pid, len(anders), len(zellen), max(anders, default=0)))
+            if len(anders) > len(zellen) / 1000 or max(anders, default=0) > 1:
+                raise SystemExit('Probe nicht bestanden: Netz und Zellen stammen nicht aus demselben Lauf')
+        for k, w in kats.items():
+            if k != 'hausarzt':
+                for feld in ('ort1', 'ort2'):
+                    w[feld] = u16(KEIN_ORT if i == KEIN_ORT else neuer_index[i] for i in zahlen16(w[feld]))
+        if 'hausarzt' in kats:
+            kats['hausarzt'] = person_ausgabe(pid, {'hausarzt': rechne(orte, 'hausarzt', g, einstieg)}, personen)['kategorien']['hausarzt']
+        fertig[pid] = datei_alt
+    neu = orte_ausgabe(orte, a_orte['grosse_ziele'])
+    neu['erzeugt_am'] = a_orte['erzeugt_am']   # Stand der OpenStreetMap-Daten
+    schreibe('wege-orte', 'WEGE_ORTE', neu,
+             'Alltagsorte Ingolstadt, © OpenStreetMap-Mitwirkende, ODbL 1.0; erzeugt von scraper/wege_bauen.py')
+    for pid, d in fertig.items():
+        schreibe('wege-zellen-' + pid, 'WEGE_ZELLEN_' + pid.upper(), d,
+                 'Gehminuten je Zensus-Zelle, Person %s; Zensus 2022 und © OpenStreetMap-Mitwirkende; erzeugt von scraper/wege_bauen.py' % pid)
+    pfad = os.path.join(DATEN, 'wege-massnahmen.js')
+    with open(pfad, encoding='utf-8') as f:
+        kopf, rest = f.read().split('window.WEGE_MASSNAHMEN = ', 1)
+    m = json.loads(rest.rstrip().rstrip(';'))
+    for x in m['massnahmen']:
+        x['ort_index'] = [neuer_index[i] for i in x['ort_index']]
+    with open(pfad, 'w', encoding='utf-8') as f:
+        f.write(kopf + 'window.WEGE_MASSNAHMEN = ' + json.dumps(m, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    wege_mittel.main()
+    rathaus = alt('wege-rathausplatz')
+    rathaus['personen'] = ab_rathausplatz(netz, raster, orte, personen)
+    with open(os.path.join(DATEN, 'wege-rathausplatz.json'), 'w', encoding='utf-8') as f:
+        json.dump(rathaus, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+
+
 def main():
+    if '--nur-praxen' in sys.argv:
+        return nur_praxen()
     t0 = time.time()
     personen = lade_personen()
     with open(MASSNAHMEN_DATEI, encoding='utf-8') as f:
@@ -1669,6 +1792,7 @@ def main():
     orte = orte_bauen(raster)
     grosse = grosse_ziele_bauen(raster)
     adressen = adressen_bauen()
+    orte = praxen_ergaenzen(raster, orte, adressen)
     zellen = zensus_lesen(bezirke)
     ergebnis, wirkung = personen_rechnen(netz, raster, orte, zellen, personen, massnahmen_roh['massnahmen'])
 

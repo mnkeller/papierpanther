@@ -512,6 +512,7 @@ Maßnahmenphase ergänzen. Danach `themen_bauen.py` und `inhalte_bauen.py` laufe
 
 ```bash
 python3 scraper/wege_bauen.py          # --neu holt OpenStreetMap und Bezirke frisch
+python3 scraper/wege_bauen.py --nur-praxen   # nur data/hausaerzte.json neu einrechnen, ohne Netz
 python3 scraper/karte_bauen.py         # Grundkarte, nur selten (z. B. zweimal im Jahr)
 ```
 
@@ -673,6 +674,12 @@ schreibt je eine `.json` und `.js`:
   CC BY 4.0; Brunnen unter 30 m neben einem OSM-Brunnen fallen weg). Dazu
   `grosse_ziele` (Klinikum, Hauptbahnhof, Rathaus, Westpark, Audi Forum,
   Stadttheater) für die Liste „Große Ziele“ bei „Mit Bus“.
+- `data/hausaerzte.json` (von Hand): Hausarztpraxen, die in OpenStreetMap fehlen,
+  mit Adresse und Beleg, dazu Korrekturen an falschen OSM-Einträgen. In der
+  Altstadt fehlten alle. Neue Praxis eintragen, `wege_bauen.py --nur-praxen` und
+  `grafik_bauen.py` laufen lassen, dann `STAND_ORTE` in `wege.js` und `?v=` in
+  `wege.html` hochsetzen. Keine Listen aus Arztverzeichnissen übernehmen, deren
+  Bedingungen verbieten das.
 - `data/wege-zellen` (window.WEGE_ZELLEN): bewohnte Zensus-2022-Zellen
   (100 m) im Stadtgebiet mit Einwohnern, Anteil unter 18 und ab 65 und Bezirk.
 - `data/wege-zellen-<person>` (window.WEGE_ZELLEN_<PERSON>): je Person und

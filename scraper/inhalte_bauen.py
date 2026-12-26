@@ -473,7 +473,7 @@ SEITEN = [
               "jedem Ziel auf der Karte; zu Fuß, Rad oder Bus; Personen und Bezirke im Vergleich; einen neuen Ort "
               "auf die Karte setzen. Alles im Browser gerechnet.",
          grafik="Szenen „wege“ und „wege-apotheke“.",
-         quellen="OpenStreetMap (ODbL), Zensus-Gitter 2022 (dl-de/by-2-0), Fahrplan VGI (GTFS), Bezirke der Stadt.",
+         quellen="OpenStreetMap (ODbL), fehlende Hausarztpraxen von Hand (data/hausaerzte.json), Zensus-Gitter 2022 (dl-de/by-2-0), Fahrplan VGI (GTFS), Bezirke der Stadt.",
          vorsicht="Bezirkswerte hängen daran, ob OpenStreetMap ein Ziel kennt; 0 % in einem Bezirk nicht als "
                   "Schlagzeile verwenden. Gehtempo je Person ist eine Annahme (Tabelle auf der Seite).",
          ideen="„Kommt deine Oma zu Fuß zur Apotheke?“; Kind allein zur Schule; Hitze-Wege."),

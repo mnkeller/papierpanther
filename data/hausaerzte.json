@@ -1,0 +1,38 @@
+{
+ "_hinweis": "Von Hand gepflegt. In OpenStreetMap fehlen viele Hausarztpraxen, in der Altstadt am 26.12.2026 alle. Hier stehen die fehlenden mit Adresse und Beleg; scraper/wege_bauen.py nimmt sie zu den Orten aus OpenStreetMap dazu (Kennung „praxis:…“) und laesst eine weg, sobald in OpenStreetMap im Umkreis von 30 m eine Hausarztpraxis steht. Die Lage kommt aus wege-adressen (© OpenStreetMap-Mitwirkende), nur wo die Hausnummer dort fehlt aus lat/lon. beleg: „Webseite“ = Adresse steht auf der eigenen Seite der Praxis; „Verzeichnisse“ = keine eigene Seite gefunden, mindestens zwei Verzeichnisse nennen dieselbe Adresse. Keine Listen aus Arztverzeichnissen uebernehmen (Nutzungsbedingungen). Vollstaendig ist die Liste nicht. korrekturen: Eintraege aus OpenStreetMap, die keine Hausarztpraxis sind (kat null = weglassen).",
+ "stand": "2026-12-26",
+ "vergleich": {
+  "aerzte": 90,
+  "stand": "2026-08-07",
+  "quelle": "KVB-Versorgungsatlas Hausärzte, Planungsbereich Ingolstadt Stadt, Personenzählung, S. 53",
+  "url": "https://www.kvb.de/fileadmin/kvb/Ueber-uns/Versorgungssituation/Versorgungsatlas/KVB-Versorgungsatlas-Hausaerzte.pdf"
+ },
+ "praxen": [
+  {"id": "am-muenster", "name": "Hausarztpraxis am Münster", "strasse": "Poppenstraße", "nr": "1", "beleg": "Webseite", "quelle": "https://www.hausarzt-in.de/kontakt/"},
+  {"id": "pantke-stockmeier", "name": "Praxis Pantke-Stockmeier", "strasse": "Wagnerwirtsgasse", "nr": "8", "beleg": "Webseite", "quelle": "https://www.pantke-stockmeier.de/impressum"},
+  {"id": "haz-harder", "name": "Hausarztzentrum Ingolstadt, Praxis Harderstraße", "strasse": "Harderstraße", "nr": "17", "beleg": "Webseite", "quelle": "https://www.hausarztzentrum-ingolstadt.de/"},
+  {"id": "schirmbeck-bungeroth", "name": "Gemeinschaftspraxis Dr. Schirmbeck, Dr. Bungeroth", "strasse": "Harderstraße", "nr": "18a", "beleg": "Verzeichnisse", "quelle": "dasoertliche.de, 11880.com"},
+  {"id": "borha", "name": "Praxis Borha", "strasse": "Milchstraße", "nr": "4", "beleg": "Verzeichnisse", "quelle": "dasoertliche.de, sanego.de"},
+  {"id": "holzwarth", "name": "Praxis Dr. Holzwarth", "strasse": "Theresienstraße", "nr": "16", "beleg": "Verzeichnisse", "quelle": "11880.com, werkenntdenbesten.de"},
+  {"id": "womes", "name": "Praxis Dr. Womes", "strasse": "Moritzstraße", "nr": "13", "beleg": "Verzeichnisse", "quelle": "dasoertliche.de, arzt-auskunft.de"},
+  {"id": "hainzinger-seefried-sieh", "name": "Gemeinschaftspraxis Hainzinger Seefried Sieh", "strasse": "Nördliche Ringstraße", "nr": "19", "beleg": "Webseite", "quelle": "https://diabetologie-ingolstadt.de/", "notiz": "Internistisch-allgemeinärztliche Praxis; in OpenStreetMap nur als Diabetologie geführt."},
+  {"id": "lindwurm-spaeth", "name": "Hausarztpraxis Lindwurm + Spaeth", "strasse": "Schillerstraße", "nr": "2", "beleg": "Webseite", "quelle": "https://lindwurm-spaeth.de/praxis/"},
+  {"id": "voigtlaender-widmann", "name": "Gemeinschaftspraxis Dr. Widmann, Dr. Voigtländer", "strasse": "Minucciweg", "nr": "2", "beleg": "Verzeichnisse", "quelle": "doctolib.de, sanego.de"},
+  {"id": "haz-goethe", "name": "Hausarztzentrum Ingolstadt, Praxis Goethestraße", "strasse": "Goethestraße", "nr": "115", "beleg": "Webseite", "quelle": "https://www.hausarztzentrum-ingolstadt.de/"},
+  {"id": "haz-strauss", "name": "Hausarztzentrum Ingolstadt, Praxis Richard-Strauß-Straße", "strasse": "Richard-Strauss-Straße", "nr": "43", "beleg": "Webseite", "quelle": "https://www.hausarztzentrum-ingolstadt.de/"},
+  {"id": "haz-mahler", "name": "Hausarztzentrum Ingolstadt, Praxis Gustav-Mahler-Straße", "strasse": "Gustav-Mahler-Straße", "nr": "1", "beleg": "Webseite", "quelle": "https://www.hausarztzentrum-ingolstadt.de/"},
+  {"id": "tschepp", "name": "Praxis Tschepp", "strasse": "Rossinistraße", "nr": "26", "beleg": "Verzeichnisse", "quelle": "doctolib.de, werkenntdenbesten.de"},
+  {"id": "billig", "name": "Gemeinschaftspraxis Dres. Billig", "strasse": "St.-Michael-Straße", "nr": "5", "beleg": "Verzeichnisse", "quelle": "11880.com, hausaerzte.org"},
+  {"id": "haz-mielich", "name": "Hausarztzentrum Ingolstadt, Praxis Hans-Mielich-Straße", "strasse": "Hans-Mielich-Straße", "nr": "5", "beleg": "Webseite", "quelle": "https://www.hausarztzentrum-ingolstadt.de/"},
+  {"id": "guranda", "name": "Hausarztpraxis Guranda", "strasse": "Am Pulverl", "nr": "1", "beleg": "Webseite", "quelle": "https://praxis-guranda.de/impressum"},
+  {"id": "eisenried", "name": "Hausarztpraxis PD Dr. Eisenried", "strasse": "Medererstraße", "nr": "1", "beleg": "Webseite", "quelle": "https://dr-eisenried.de/"},
+  {"id": "gaerber", "name": "Praxis Dr. Gärber", "strasse": "Münchener Straße", "nr": "75", "beleg": "Verzeichnisse", "quelle": "dasoertliche.de, arzt-auskunft.de"},
+  {"id": "wegmann", "name": "Praxis Dr. Wegmann", "strasse": "Schrobenhausener Straße", "nr": "26", "beleg": "Verzeichnisse", "quelle": "doctena.de, doctolib.de"},
+  {"id": "hoffmann", "name": "Hausarztpraxis Martina Hoffmann", "strasse": "Seehofer Straße", "nr": "1", "lat": 48.71347, "lon": 11.40805, "beleg": "Webseite", "quelle": "https://www.hausarztpraxis-ingolstadt.de/"}
+ ],
+ "korrekturen": [
+  {"osm": "w1281422301", "name": "SanVersZ Ingolstadt", "kat": null, "grund": "Sanitätsversorgungszentrum der Bundeswehr (operator=Bundeswehr), keine Praxis für alle"},
+  {"osm": "n6866435585", "name": "Regionales Praxisnetz GOIN", "kat": null, "grund": "Büro eines Ärztenetzes, keine Praxis"},
+  {"osm": "n14263408829", "name": "Wiercinski & Avdicausevic", "kat": "facharzt", "grund": "Orthopädie (speciality=orthopaedics)"}
+ ]
+}

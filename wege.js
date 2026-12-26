@@ -1027,8 +1027,11 @@ function detailZeile({ kat, a }) {
   if (!a) {
     const min = r.bus ? BUS_STUFEN_MIN[2] : STUFEN_MIN[2];
     wo.textContent = katName(kat);
-    was.textContent = t('In ' + min + ' Minuten ist von hier kein Eintrag dieser Art zu erreichen. Orte, die in OpenStreetMap fehlen, kennt die Karte nicht.',
-      'Das ist hier nicht in der Nähe. Manche Orte fehlen auf der Karte.');
+    was.textContent = kat === 'hausarzt'
+      ? t('In ' + min + ' Minuten ist von hier keine Hausarztpraxis zu erreichen, die wir kennen. Unsere Liste der Praxen ist nicht vollständig.',
+        'Wir kennen hier keinen Haus-Arzt in der Nähe. Manche Praxen fehlen auf der Karte.')
+      : t('In ' + min + ' Minuten ist von hier kein Eintrag dieser Art zu erreichen. Orte, die in OpenStreetMap fehlen, kennt die Karte nicht.',
+        'Das ist hier nicht in der Nähe. Manche Orte fehlen auf der Karte.');
     if (kat !== 'trinkwasser') {
       knopf(t('Wem fehlt das noch?', 'Wo fehlt das noch?'), () => {
         zustand.bezirk = { ...zustand.bezirk, person: zustand.person, kat, luecken: false };
@@ -1126,6 +1129,9 @@ function zeigeBlick(blick) {
    kommen erst, wenn eine Ansicht sie braucht; der Feed nur fuer die
    Beschluesse eines angeklickten Bezirks. */
 const geladen = {};
+// Zellen verweisen auf Ortsnummern in wege-orte.js: nach jedem Datenlauf hier und in wege.html hochsetzen,
+// sonst mischt ein Browser alte und neue Dateien.
+const STAND_ORTE = '?v=2026-12-26';
 function ladeSkript(pfad) {
   if (!geladen[pfad]) {
     geladen[pfad] = new Promise((ok, fehler) => {
@@ -1141,7 +1147,7 @@ function ladeSkript(pfad) {
 const zellDaten = (person) => window['WEGE_ZELLEN_' + person.toUpperCase()];
 async function ladeZellen(person) {
   await ladeSkript('data/wege-zellen.js');
-  await ladeSkript('data/wege-zellen-' + person + '.js');
+  await ladeSkript('data/wege-zellen-' + person + '.js' + STAND_ORTE);
   return zellDaten(person);
 }
 const _dekodiert = {};
@@ -1935,6 +1941,7 @@ const TEXTE = {
   'luecken-h2': { n: 'Was die Karte nicht weiß', l: 'Was die Karte nicht weiß' },
   'luecken-liste': {
     n: '<li><strong>Fehlende Orte:</strong> Nur was in OpenStreetMap steht, kommt vor. Von den Ingolstädter Grundschulen sind dort nur 14 als solche erkennbar, viele Arztpraxen ohne Fachrichtung; Praxen ohne Angabe zählen hier als Hausarzt. Ein Bürgerbüro und Carsharing-Stationen sind gar nicht eingetragen und fehlen deshalb als Ziel.</li>' +
+      '<li><strong>Hausärzte:</strong> In OpenStreetMap fehlen viele Praxen, in der Altstadt fehlten alle. Wir haben ' + KAT.hausarzt.orte.filter((i) => ORTE.orte[i][8].startsWith('praxis:')).length + ' Praxen von Hand ergänzt, mit Adressen von ihren eigenen Webseiten oder aus mindestens zwei Verzeichnissen. Die Karte kennt damit ' + KAT.hausarzt.orte.length + ' Praxen. Vollständig ist das wahrscheinlich nicht: Die <a href="https://www.kvb.de/fileadmin/kvb/Ueber-uns/Versorgungssituation/Versorgungsatlas/KVB-Versorgungsatlas-Hausaerzte.pdf" target="_blank" rel="noopener noreferrer">Kassenärztliche Vereinigung Bayerns</a> zählt in Ingolstadt 90 Hausärztinnen und Hausärzte (Stand 7. August 2026), von denen oft mehrere in einer Praxis arbeiten.</li>' +
       '<li><strong>Stadtgrenze:</strong> Orte in Nachbargemeinden, etwa ein Supermarkt in Gaimersheim, fehlen. Am Stadtrand sieht die Lage deshalb schlechter aus, als sie ist.</li>' +
       '<li><strong>Kind:</strong> Haupt- und Sammelstraßen sind oft nur als Mittellinie eingetragen. Die Karte merkt sich deshalb, auf welcher Straßenseite das Kind geht, und lässt es nur an einer eingetragenen Ampel oder einem Zebrastreifen auf die andere Seite wechseln. Fehlt dort die Angabe zur Querung, sperrt die Karte zu viel; liegt ein Gehweg nur auf einer Seite, merkt sie das nicht. Ob es einen Gehweg gibt, steht nur an rund 2.000 Straßen; ohne Angabe nimmt die Karte einen an.</li>' +
       '<li><strong>Rollstuhl und Kinderwagen:</strong> Ob ein Weg befahrbar ist, steht nur an 86 Wegen, hohe Bordsteine an wenigen Stellen. Treppen sind dagegen fast vollständig eingetragen. Aufzüge an Unterführungen fehlen meist.</li>' +
@@ -1995,7 +2002,8 @@ function quellen() {
     '<li>' + t('Karte im Browser', 'Karte') + ': <a href="https://maplibre.org" target="_blank" rel="noopener noreferrer">MapLibre GL JS</a> (BSD-3)</li>' +
     '<li>' + t('Fahrplan (Mit Bus)', 'Bus-Fahrplan') + ': Soll-Fahrplandaten der Ingolstädter Verkehrsgesellschaft (INVG) / ' +
     '<a href="https://www.vgi.de" target="_blank" rel="noopener noreferrer">VGI</a>, CC BY-SA 3.0 DE, ' + t('nicht kommerziell; daraus abgeleitet data/wege-bus.js unter derselben Lizenz', 'nicht für Geld') + '</li>' +
-    '<li>' + t('Trinkwasserbrunnen', 'Trink-Wasser') + ': ' + t('zusätzlich', 'auch') + ' Stadt Ingolstadt, CC BY 4.0</li></ul>' +
+    '<li>' + t('Trinkwasserbrunnen', 'Trink-Wasser') + ': ' + t('zusätzlich', 'auch') + ' Stadt Ingolstadt, CC BY 4.0</li>' +
+    '<li>' + t('Hausarztpraxen, die in OpenStreetMap fehlen: von Hand ergänzt, Belege je Praxis in data/hausaerzte.json', 'Manche Haus-Ärzte: von uns selbst eingetragen') + '</li></ul>' +
     '<p>' + t('Stand der Wegedaten: ', 'Stand: ') + NETZ.erzeugt_am.split('-').reverse().join('.') + '. ' +
     t('Alle Berechnungen laufen in Ihrem Browser; Startpunkt, Adresse und Standort werden nicht übertragen.',
       'Alles bleibt auf Ihrem Gerät.') + '</p>';

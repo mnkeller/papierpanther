@@ -440,7 +440,7 @@ Adresse: https://schanzer-papierpanther.de/wege.html
 
 **Schaubild:** Szenen „wege“ und „wege-apotheke“.
 
-**Quellen und Lizenz:** OpenStreetMap (ODbL), Zensus-Gitter 2022 (dl-de/by-2-0), Fahrplan VGI (GTFS), Bezirke der Stadt.
+**Quellen und Lizenz:** OpenStreetMap (ODbL), fehlende Hausarztpraxen von Hand (data/hausaerzte.json), Zensus-Gitter 2022 (dl-de/by-2-0), Fahrplan VGI (GTFS), Bezirke der Stadt.
 
 **Vorsicht:** Bezirkswerte hängen daran, ob OpenStreetMap ein Ziel kennt; 0 % in einem Bezirk nicht als Schlagzeile verwenden. Gehtempo je Person ist eine Annahme (Tabelle auf der Seite).
 
