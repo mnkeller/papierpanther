@@ -115,14 +115,10 @@
     max-width: 100%; overflow-x: auto;
   }
   .diagramm svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
-  /* Unter ~640px wuerde die Schrift in den Diagrammen sonst mitschrumpfen,
-     bis sie unlesbar wird (die Balkentexte sind in SVG-Nutzereinheiten
-     definiert und skalieren mit der Breite). Stattdessen bleibt die
-     Originalbreite erhalten und der Kasten wird waagerecht scrollbar
-     (siehe overflow-x oben). */
+  /* Unter 640px zeichnet das Skript eigene, schmale Diagramme (eng()), damit
+     die Schrift lesbar bleibt und niemand seitlich schieben muss. */
   @media (max-width: 640px) {
-    .diagramm svg { width: 760px; }
-    .diagramm svg.breit { width: 820px; }
+    .diagramm { padding-left: .9rem; padding-right: .9rem; }
   }
 
   /* ---------- Kennzahlen-Leiste direkt unter dem Vorspann ----------

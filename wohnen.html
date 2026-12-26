@@ -42,13 +42,6 @@
     line-height: 1.18; max-width: 30ch; text-wrap: balance;
   }
   .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.75rem; }
-  .sprungmarken { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.75rem 0 1.75rem; }
-  .sprungmarken a {
-    font-size: .82rem; text-decoration: none; color: var(--primary-dark);
-    border: 1px solid var(--border-strong); border-radius: 999px; padding: .2rem .75rem; background: var(--card);
-  }
-  .sprungmarken a:hover { background: var(--bg-warm); }
-
   .disclaimer {
     background: var(--warn-bg); border-bottom: 1px solid var(--warn-border);
     color: var(--warn-tx); font-size: .74rem; padding: .5rem 0;
@@ -62,11 +55,6 @@
   h3 { font-size: 1.05rem; font-weight: 700; margin: 2rem 0 .5rem; }
   p { margin-bottom: 1rem; max-width: 68ch; }
 
-  .karte {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 1.5rem 1.5rem 1.25rem; margin: 1.25rem 0 2rem;
-    max-width: 100%;
-  }
   .diagramm {
     /* Weisse Flaeche mit Linie oben wie eine Grafik in der Zeitung, ohne Rahmen
        und Schatten. Auf dem Papiergrau wirkten die Diagramme blass. */
@@ -74,32 +62,13 @@
     padding: .9rem 1.25rem 1.1rem; margin: 1.5rem 0 2.25rem;
     max-width: 100%;
   }
-  @media (max-width: 640px) { .karte { padding: 1.1rem 1rem 1rem; } }
   .diagramm-fuss { font-size: .78rem; color: var(--text-faint); margin-top: .9rem; margin-bottom: 0; }
 
-  .kennzahlen {
-    /* Zahlenleiste wie in der Zeitung statt einzelner Karten: Linie oben,
-       feine Trennstriche zwischen den Zahlen (Designrunde 2026-10-26).
-       overflow: hidden schneidet den linken Strich der ersten Spalte ab. */
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 0; margin: 0 0 .5rem; border-top: 2px solid var(--text); overflow: hidden;
-  }
-  .kachel {
-    border-left: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    margin-left: -1px; padding: .8rem 1rem .9rem;
-    min-width: 0; overflow-wrap: break-word; hyphens: auto;
-  }
-  .kachel .kachel-wert {
-    font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
-    color: var(--text); line-height: 1.25; margin: .15rem 0 .3rem; white-space: nowrap;
-  }
-  .stichtag { font-size: .8rem; color: var(--text-faint); margin: .25rem 0 0; }
-  @media (max-width: 480px) {
-    .kennzahlen { grid-template-columns: 1fr 1fr; }
-    .kachel { padding: .7rem .75rem .8rem; }
-    .kachel .kachel-wert { font-size: 1.2rem; }
-    .kachel-label, .kachel-unter { font-size: .74rem; }
-  }
+  /* Zur Miete oder im Eigentum: ein geteilter Balken in der Antwort */
+  .teilung { display: flex; gap: 3px; }
+  .teilung span { min-width: 0; padding: .55rem .7rem; font-size: .92rem; font-weight: 600; line-height: 1.3; }
+  .teilung .miete { background: var(--ingolstadt); color: #fff; }
+  .teilung .eigen { background: var(--leer); color: var(--text); }
 
   /* ---------- Balken (HTML statt SVG, damit sie auf dem Handy umbrechen) ---------- */
   .balken { display: grid; gap: .55rem; --skala: .78; }
@@ -172,57 +141,63 @@
     <h1 id="txt-h1"></h1>
     <p class="lede" id="txt-lede"></p>
     <p class="kurz-erklaert"><a href="wohnen-faden.html">Kurz erklärt: Wohnen Schritt für Schritt <span aria-hidden="true">→</span></a></p>
-    <nav class="sprungmarken" aria-label="Abschnitte">
-      <a href="#wohnform" id="txt-sprung-wohnform"></a>
-      <a href="#eigentum" id="txt-sprung-eigentum"></a>
-      <a href="#leerstand" id="txt-sprung-leerstand"></a>
-      <a href="miete.html" id="txt-sprung-miete"></a>
-    </nav>
-
-    <!-- 0: Auf einen Blick -->
-    <section id="blick" aria-labelledby="txt-blick-h2">
+    <section class="antwort" id="blick" aria-labelledby="txt-blick-h2">
       <h2 class="sr-only" id="txt-blick-h2"></h2>
-      <div class="kennzahlen" id="kennzahlen"><p class="ladehinweis">Lade Zahlen …</p></div>
-      <p class="stichtag" id="txt-stichtag"></p>
+      <div>
+        <p class="antwort-zahl" id="blick-zahl"><span class="ladehinweis">Lade Zahlen …</span></p>
+        <p class="antwort-satz" id="blick-satz"></p>
+      </div>
+      <div class="teilung" id="blick-bild"></div>
+      <p class="antwort-fuss" id="txt-stichtag"></p>
     </section>
 
-    <!-- 1: Mieten oder besitzen? -->
-    <section id="wohnform">
-      <h2 id="txt-wohnform-h2"></h2>
-      <p id="txt-wohnform-p1"></p>
-      <div class="diagramm" id="diagramm-wohnform"></div>
-      <p id="txt-wohnform-p2"></p>
-      <p class="weiter" id="txt-wohnform-weiter"></p>
-    </section>
-
-    <!-- 2: Wem gehoeren die Wohnungen? -->
-    <section id="eigentum">
-      <h2 id="txt-eigentum-h2"></h2>
-      <p id="txt-eigentum-p1"></p>
-      <div class="diagramm" id="diagramm-eigentum"></div>
-      <div class="kasten" id="kasten-gwg"></div>
-      <h3 id="txt-miete-h3"></h3>
-      <p id="txt-miete-p"></p>
-      <div class="diagramm" id="diagramm-miete"></div>
-    </section>
-
-    <!-- 3: Leerstand -->
-    <section id="leerstand">
-      <h2 id="txt-leer-h2"></h2>
-      <p id="txt-leer-p1"></p>
-      <p id="txt-leer-p2"></p>
-      <div class="diagramm" id="diagramm-leer"></div>
-      <h3 id="txt-leer-wer-h3"></h3>
-      <p id="txt-leer-wer-p"></p>
-      <div class="diagramm" id="diagramm-leer-wer"></div>
-      <h3 id="txt-leer-nicht-h3"></h3>
-      <p id="txt-leer-nicht-p"></p>
-    </section>
-
-    <section id="fehlt">
-      <h2 id="txt-fehlt-h2"></h2>
-      <p id="txt-fehlt-p"></p>
-      <ul class="fehlt-liste" id="fehlt-liste"></ul>
+    <section class="fragen" aria-labelledby="txt-fragen-h2">
+      <h2 id="txt-fragen-h2"></h2>
+      <details class="frage" id="wohnform">
+        <summary><h2 id="txt-wohnform-h2"></h2><span class="kurz" id="kurz-wohnform"></span></summary>
+        <div class="innen">
+          <p id="txt-wohnform-p1"></p>
+          <div class="diagramm" id="diagramm-wohnform"></div>
+          <p id="txt-wohnform-p2"></p>
+          <p class="weiter" id="txt-wohnform-weiter"></p>
+        </div>
+      </details>
+      <details class="frage" id="eigentum">
+        <summary><h2 id="txt-eigentum-h2"></h2><span class="kurz" id="kurz-eigentum"></span></summary>
+        <div class="innen">
+          <p id="txt-eigentum-p1"></p>
+          <div class="diagramm" id="diagramm-eigentum"></div>
+          <div class="kasten" id="kasten-gwg"></div>
+        </div>
+      </details>
+      <details class="frage" id="kosten">
+        <summary><h2 id="txt-miete-h3"></h2><span class="kurz" id="kurz-kosten"></span></summary>
+        <div class="innen">
+          <p id="txt-miete-p"></p>
+          <div class="diagramm" id="diagramm-miete"></div>
+          <p class="weiter" id="txt-miete-weiter"></p>
+        </div>
+      </details>
+      <details class="frage" id="leerstand">
+        <summary><h2 id="txt-leer-h2"></h2><span class="kurz" id="kurz-leerstand"></span></summary>
+        <div class="innen">
+          <p id="txt-leer-p1"></p>
+          <p id="txt-leer-p2"></p>
+          <div class="diagramm" id="diagramm-leer"></div>
+          <h3 id="txt-leer-wer-h3"></h3>
+          <p id="txt-leer-wer-p"></p>
+          <div class="diagramm" id="diagramm-leer-wer"></div>
+          <h3 id="txt-leer-nicht-h3"></h3>
+          <p id="txt-leer-nicht-p"></p>
+        </div>
+      </details>
+      <details class="frage" id="fehlt">
+        <summary><h2 id="txt-fehlt-h2"></h2><span class="kurz" id="kurz-fehlt"></span></summary>
+        <div class="innen">
+          <p id="txt-fehlt-p"></p>
+          <ul class="fehlt-liste" id="fehlt-liste"></ul>
+        </div>
+      </details>
     </section>
 
     <div class="stand quellen" id="quellen-block"><p>Lade Quellenangaben …</p></div>

@@ -394,6 +394,7 @@
     baueBeispielKameralistik();
     baueBeispielProbleme();
     baueDiagrammHauptgruppen();
+    baueDiagrammFluss();
     baueDiagrammVeraenderung();
     baueAuswahl();
     baueDiagrammZeitreihe();
@@ -656,6 +657,13 @@
     },
   };
 
+  // Unter 640 px bekommen die Diagramme eine eigene, schmale Fassung mit den
+  // Beschriftungen ueber den Balken. Vorher blieb die Breite von 760 stehen
+  // und der Kasten liess sich nur seitlich schieben.
+  var MQ = window.matchMedia("(max-width: 640px)");
+  function eng() { return MQ.matches; }
+  var ENG_B = 320;
+
   function wortUmbruch(text, maxZeichen) {
     var woerter = text.split(" "), zeilen = [], aktuell = "";
     woerter.forEach(function (wort) {
@@ -680,10 +688,11 @@
     var ausgFarben = ["var(--ausgaben-1)", "var(--ausgaben-2)", "var(--ausgaben-3)",
                        "var(--ausgaben-4)", "var(--ausgaben-5)", "var(--ausgaben-6)"];
 
-    var breite = 820, balkenHoehe = 30, unterHoehe = 16, luecke = 10, unterLuecke = 4;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 820, balkenHoehe = schmal ? 18 : 30, unterHoehe = 16, luecke = 10, unterLuecke = 4;
     var linksRand = 4, rechtsRand = 4, oben = 34, unterEinzug = 26;
     var gruppenAbstand = 22;
-    var maxBreite = breite - linksRand - rechtsRand - 210;
+    var maxBreite = breite - linksRand - rechtsRand - (schmal ? 0 : 210);
     // Die Info-Marke steht rechts neben der Zeile — deren Breite variiert
     // (Bezeichnung + Gruppenkontext, unterschiedlich lang). Statt zu
     // schaetzen, wird die tatsaechliche Textlaenge erst gemessen, nachdem
@@ -702,13 +711,22 @@
         var offen = offeneHauptgruppe === w.schluessel;
         var anteil = w.ansatz / summe;
         var bw = anteil * maxBreite;
+        var oberkante = y, lbl;
+        if (schmal) {
+          lbl = svgEl("g", {}, wortUmbruch(w.bezeichnung + ": " + mio(w.ansatz) + " (" + pct(w.ansatz, summe) + ")", 44)
+            .map(function (z) { y += 15; return text(linksRand, y - 3, z, "balken-label"); }));
+          y += 2;
+        }
         var rect = balken(linksRand, y, bw, balkenHoehe, farben[i % farben.length]);
-        var lbl = text(linksRand + Math.max(2, bw) + 10, y + balkenHoehe / 2 + 4,
+        if (!schmal) lbl = text(linksRand + Math.max(2, bw) + 10, y + balkenHoehe / 2 + 4,
           w.bezeichnung + ": " + mio(w.ansatz) + " (" + pct(w.ansatz, summe) + ")", "balken-label");
         var titelEl = svgEl("title", {}, []);
         titelEl.textContent = (offen ? "Zuklappen: " : "Aufklappen: ") + w.bezeichnung;
         var g = svgEl("g", { class: "balken-gruppe", tabindex: "0", role: "button",
-          "aria-expanded": offen ? "true" : "false" }, [rect, lbl, titelEl]);
+          "aria-expanded": offen ? "true" : "false" },
+          // unsichtbare Flaeche, damit auch neben Schrift und Balken getippt werden kann
+          (schmal ? [svgEl("rect", { x: 0, y: oberkante, width: breite, height: y + balkenHoehe - oberkante + 4, fill: "transparent" })] : [])
+            .concat([rect, lbl, titelEl]));
         g.addEventListener("click", function () {
           offeneHauptgruppe = offen ? null : w.schluessel;
           baueDiagrammHauptgruppen();
@@ -729,7 +747,7 @@
             var glossarCode = u.gruppe ? u.gruppe.code : u.code;
             var glossar = GRUPPEN_GLOSSAR[glossarCode];
 
-            kinder.push(balken(linksRand + unterEinzug, y, ubw, unterHoehe, "var(--border-strong)"));
+            if (!schmal) kinder.push(balken(linksRand + unterEinzug, y, ubw, unterHoehe, "var(--border-strong)"));
             // Gruppenbezeichnung fett voran (die verstaendliche Kategorie),
             // die konkrete Untergruppe mit Betrag normal dahinter — bei
             // Ingolstadts eigenem PDF oft stark abgekuerzt und darum als
@@ -746,17 +764,33 @@
                 { text: ": " + mio(u.ansatz), klasse: "balken-label-klein" },
               ];
             }
-            var zeile = textMitTeilen(textX, y + unterHoehe / 2 + 4, teile);
-            kinder.push(zeile);
+            var zeile = null, markeY = y + unterHoehe / 2;
+            if (schmal) {
+              var x0 = linksRand + 10;
+              markeY = y + 12;
+              teile.forEach(function (teil) {
+                wortUmbruch(teil.text.replace(/^\s*[·:]\s*/, ""), 44).forEach(function (z) {
+                  y += 14;
+                  kinder.push(text(x0, y - 2, z, teil.klasse));
+                });
+              });
+              y += 2;
+              kinder.push(balken(x0, y, uAnteil * (maxBreite - 10), 8, "var(--border-strong)"));
+              y += 8 + 8 - unterHoehe - unterLuecke;
+            } else {
+              zeile = textMitTeilen(textX, y + unterHoehe / 2 + 4, teile);
+              kinder.push(zeile);
+            }
 
             if (glossar) {
               var infoOffen = offenesInfoCode === u.code;
-              var kreisY = y + unterHoehe / 2;
-              var kreis = svgEl("circle", { cx: 0, cy: 0, r: 7 });
+              var kreisY = markeY;
+              var kreis = svgEl("circle", { cx: 0, cy: 0, r: schmal ? 10 : 7 });
               var kreisText = text(0, 1, "i");
               var marke = svgEl("g", { class: "info-marke", tabindex: "0", role: "button",
                 "aria-expanded": infoOffen ? "true" : "false",
-                transform: "translate(0," + kreisY + ")" }, [kreis, kreisText]);
+                transform: "translate(" + (schmal ? breite - 14 : 0) + "," + kreisY + ")" },
+                (schmal ? [svgEl("rect", { x: -20, y: -16, width: 34, height: 34, fill: "transparent" })] : []).concat([kreis, kreisText]));
               var infoTitel = svgEl("title", {}, []);
               infoTitel.textContent = infoOffen ? "Erklärung schließen" : "Was bedeutet das?";
               marke.appendChild(infoTitel);
@@ -772,15 +806,15 @@
                 }
               });
               kinder.push(marke);
-              markenZuMessen.push({ marke: marke, zeile: zeile, y: kreisY });
+              if (!schmal) markenZuMessen.push({ marke: marke, zeile: zeile, y: kreisY });
             }
 
             y += unterHoehe + unterLuecke;
 
             if (glossar && offenesInfoCode === u.code) {
-              var zeilen = wortUmbruch(glossar[leicht ? "l" : "n"], 92);
+              var zeilen = wortUmbruch(glossar[leicht ? "l" : "n"], schmal ? 46 : 92);
               zeilen.forEach(function (zeilenText) {
-                kinder.push(text(linksRand + unterEinzug + 8, y + 10, zeilenText, "info-erklaerung"));
+                kinder.push(text(linksRand + (schmal ? 10 : unterEinzug + 8), y + 10, zeilenText, "info-erklaerung"));
                 y += 15;
               });
               y += 4;
@@ -829,16 +863,17 @@
   // damit sie beim Umschalten auf Einfache Sprache mit neu gebaut wird.
 
   // ---------- Diagramm 2: Verwaltungshaushalt <-> Vermögenshaushalt ----------
-  (function () {
+  function baueDiagrammFluss() {
     var el = document.getElementById("diagramm-fluss");
-    var breite = 760, hoehe = 260;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 760, hoehe = schmal ? 366 : 260;
     var boxBreite = 260, boxHoehe = 110;
-    var vwhX = 20, vmhX = breite - boxBreite - 20, boxY = 40;
+    var vwhX = schmal ? 30 : 20, vmhX = schmal ? 30 : breite - boxBreite - 20, boxY = 40;
 
     var maxWert = Math.max(vwh.verwaltungshaushalt_ausgaben, vwh.verwaltungshaushalt_einnahmen,
       vwh.vermoegenshaushalt_ausgaben);
 
-    function box(x, titel, einn, ausg, farbeEinn, farbeAusg) {
+    function box(x, boxY, titel, einn, ausg, farbeEinn, farbeAusg) {
       var g = svgEl("g", {}, []);
       g.appendChild(svgEl("rect", { x: x, y: boxY, width: boxBreite, height: boxHoehe, rx: 8,
         fill: "none", stroke: "var(--border-strong)" }));
@@ -853,20 +888,24 @@
       return g;
     }
 
-    var vwhBox = box(vwhX, "Verwaltungshaushalt", vwh.verwaltungshaushalt_einnahmen,
+    var vwhBox = box(vwhX, boxY, "Verwaltungshaushalt", vwh.verwaltungshaushalt_einnahmen,
       vwh.verwaltungshaushalt_ausgaben, "var(--einnahmen-1)", "var(--ausgaben-1)");
-    var vmhBox = box(vmhX, "Vermögenshaushalt", vwh.vermoegenshaushalt_einnahmen,
+    var vmhBox = box(vmhX, schmal ? 216 : boxY, "Vermögenshaushalt", vwh.vermoegenshaushalt_einnahmen,
       vwh.vermoegenshaushalt_ausgaben, "var(--einnahmen-2)", "var(--ausgaben-2)");
 
     var pfeilY = boxY + boxHoehe + 45;
-    var pfeil = svgEl("g", {}, [
+    var pfeil = schmal ? svgEl("g", {}, [
+      svgEl("line", { x1: breite - 60, y1: 214, x2: breite - 60, y2: boxY + boxHoehe + 6, class: "achse-linie",
+        "marker-end": "url(#pfeilspitze)" }),
+      text(breite - 70, boxY + boxHoehe + 30, "Zuführung", "balken-label", "end"),
+    ]) : svgEl("g", {}, [
       svgEl("line", { x1: vmhX, y1: pfeilY, x2: vwhX + boxBreite, y2: pfeilY, class: "achse-linie",
         "marker-end": "url(#pfeilspitze)" }),
       text((vwhX + boxBreite + vmhX) / 2, pfeilY - 8, "Zuführung", "balken-label", "middle"),
     ]);
 
     var luecke = vwh.zuschussbedarf;
-    var luecketext = text(breite / 2, pfeilY + 30,
+    var luecketext = text(breite / 2, schmal ? 352 : pfeilY + 30,
       "Zuschussbedarf Verwaltungshaushalt: " + mio(luecke), "balken-wert", "middle");
 
     var defs = svgEl("defs", {}, [
@@ -889,7 +928,7 @@
     fuss.className = "diagramm-fuss";
     fuss.id = "fuss-fluss";
     el.appendChild(fuss);
-  })();
+  }
 
   // ---------- Diagramm 1b (Reiter): Veraenderung zum Vorjahr ----------
   // Balkenlaenge = Veraenderung in Euro, nicht in Prozent: eine kleine
@@ -897,8 +936,9 @@
   function baueDiagrammVeraenderung() {
     var el = document.getElementById("diagramm-veraenderung");
     var hg = jahresDaten.hauptgruppen;
-    var breite = 820, zeileH = 36, balkenH = 16, linksRand = 4;
-    var plotX = 290, plotB = 300, nullX = plotX + plotB / 2, wertX = plotX + plotB + 18;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 820, zeileH = 36, balkenH = schmal ? 12 : 16, linksRand = 4;
+    var plotX = schmal ? 4 : 290, plotB = schmal ? breite - 8 : 300, nullX = plotX + plotB / 2, wertX = plotX + plotB + 18;
 
     function summe(liste, feld) { return liste.reduce(function (s, w) { return s + w[feld]; }, 0); }
     var gruppen = [
@@ -930,6 +970,24 @@
           kinder.push(svgEl("line", { x1: linksRand, y1: y + 1, x2: breite - 4, y2: y + 1, class: "achse-linie" }));
           y += 4;
         }
+        if (schmal) {
+          wortUmbruch(w.bezeichnung, 44).forEach(function (z) {
+            y += 15;
+            var kopf = text(linksRand, y, z, "balken-label");
+            if (w.istSumme) kopf.setAttribute("font-weight", "700");
+            kinder.push(kopf);
+          });
+          y += 15;
+          kinder.push(textMitTeilen(linksRand, y, [
+            { text: mioVz(delta) + (w.ansatz_vorjahr ? " (" + pctVz(delta, w.ansatz_vorjahr) + ")" : ""), klasse: "balken-label-fett" },
+            { text: "   " + mioKurz(w.ansatz_vorjahr) + " → " + mioKurz(w.ansatz) + " Mio. €", klasse: "balken-label-klein" }]));
+          var ebw = Math.max(2, Math.abs(delta) / maxAbs * (plotB / 2));
+          kinder.push(svgEl("rect", { x: delta < 0 ? nullX - ebw : nullX, y: y + 6, width: ebw, height: balkenH, rx: 3,
+            fill: w.istSumme ? g.summeFarbe : g.farbe }));
+          kinder.push(svgEl("line", { x1: nullX, y1: y + 4, x2: nullX, y2: y + 8 + balkenH, class: "achse-linie" }));
+          y += balkenH + 14;
+          return;
+        }
         var zeilen = wortUmbruch(w.bezeichnung, 38);
         var labelY = y + zeileH / 2 + 4 - (zeilen.length - 1) * 7;
         zeilen.forEach(function (z, n) {
@@ -949,7 +1007,7 @@
         kinder.push(svgEl("g", {}, [rect, wert, vonBis, titelEl]));
         y += zeileH;
       });
-      kinder.push(svgEl("line", { x1: nullX, y1: startY, x2: nullX, y2: y, class: "achse-linie" }));
+      if (!schmal) kinder.push(svgEl("line", { x1: nullX, y1: startY, x2: nullX, y2: y, class: "achse-linie" }));
       y += 10;
     });
 
@@ -1069,7 +1127,9 @@
       }).filter(function (p) { return p.wert !== null && p.wert !== undefined; });
     });
 
-    var breite = 760, hoehe = 300, randL = 92, randR = 30, randO = 30, randU = 40;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 760, hoehe = schmal ? 260 : 300, randL = schmal ? 44 : 92, randR = schmal ? 18 : 30,
+      randO = 30, randU = 40;
     var innenB = breite - randL - randR, innenH = hoehe - randO - randU;
     var maxWert = Math.max.apply(null, serien.map(function (s) {
       return Math.max.apply(null, s.punkte.map(function (p) { return p.wert; }));
@@ -1080,10 +1140,11 @@
 
     var svg = svgEl("svg", { viewBox: "0 0 " + breite + " " + hoehe, role: "img",
       "aria-label": "Entwicklung " + option.text + " von " + reihe[0].jahr + " bis " + reihe[reihe.length - 1].jahr });
+    if (schmal) svg.appendChild(text(0, 12, "Mio. €", "achse-text"));
     for (var w = 0; w <= achsenMax + 1; w += schritt) {
       svg.appendChild(svgEl("line", { x1: randL, y1: py(w), x2: randL + innenB, y2: py(w),
         stroke: w === 0 ? "var(--border-strong)" : "var(--border)", "stroke-width": 1 }));
-      svg.appendChild(text(randL - 10, py(w) + 4, zahl(w / 1e6) + " Mio. €", "achse-text", "end"));
+      svg.appendChild(text(randL - 10, py(w) + 4, zahl(w / 1e6) + (schmal ? "" : " Mio. €"), "achse-text", "end"));
     }
     reihe.forEach(function (z, i) {
       svg.appendChild(text(px(i), randO + innenH + 20, String(z.jahr), "achse-text", "middle"));
@@ -1107,11 +1168,12 @@
       var pts = serien[0].punkte;
       var hoch = pts.reduce(function (a, b) { return b.wert > a.wert ? b : a; });
       var beschriftet = [pts[0], pts[pts.length - 1]];
-      if (beschriftet.indexOf(hoch) === -1) beschriftet.push(hoch);
+      var nah = Math.min(hoch.i - pts[0].i, pts[pts.length - 1].i - hoch.i);
+      if (beschriftet.indexOf(hoch) === -1 && !(schmal && nah < 2)) beschriftet.push(hoch);
       beschriftet.forEach(function (p) {
         var anker = p === pts[0] ? "start" : p === pts[pts.length - 1] ? "end" : "middle";
         var dx = anker === "start" ? 6 : anker === "end" ? -2 : 0;
-        svg.appendChild(text(px(p.i) + dx, py(p.wert) - 12, mio(p.wert), "balken-wert", anker));
+        svg.appendChild(text(px(p.i) + dx, py(p.wert) - 12, schmal ? mioKurz(p.wert) : mio(p.wert), "balken-wert", anker));
       });
     }
 
@@ -1144,14 +1206,16 @@
       return;
     }
     var farbe = farbeFuer(option);
-    var breite = 760, balkenH = 18, innen = 4, blockAbstand = 22, linksRand = 58;
-    var maxBreite = breite - linksRand - 330;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 760, balkenH = schmal ? 14 : 18, innen = 4, blockAbstand = 22, linksRand = schmal ? 0 : 58;
+    var maxBreite = breite - linksRand - (schmal ? 0 : 330);
     var maxWert = Math.max.apply(null, zeilen.map(function (z) { return Math.max(z.plan, z.ergebnis); })) || 1;
 
     var kinder = [svgEl("defs", {}, [schraffur("schraffur-plan", farbe)])];
     var y = 4;
     zeilen.forEach(function (z) {
-      var jahrText = text(0, y + balkenH + innen / 2 + 5, String(z.jahr), "balken-label");
+      if (schmal) y += 16;
+      var jahrText = text(0, schmal ? y - 2 : y + balkenH + innen / 2 + 5, String(z.jahr), "balken-label");
       jahrText.setAttribute("font-weight", "700");
       kinder.push(jahrText);
       var wP = Math.max(2, z.plan / maxWert * maxBreite);
@@ -1161,11 +1225,12 @@
       tP.textContent = "Plan " + z.jahr + ": " + euro(z.plan) + " (Ansatz laut Haushaltsplan " + z.quelle + ")";
       var tE = svgEl("title", {}, []);
       tE.textContent = "Ergebnis " + z.jahr + ": " + euro(z.ergebnis);
+      if (schmal) y += 18;
       kinder.push(svgEl("g", {}, [
         svgEl("rect", { x: linksRand, y: y, width: wP, height: balkenH, rx: 3, fill: "url(#schraffur-plan)" }),
-        text(linksRand + wP + 8, y + balkenH / 2 + 4, t("Plan ", "Plan: ") + mio(z.plan), "balken-wert"), tP]));
-      y += balkenH + innen;
-      var eLabel = textMitTeilen(linksRand + wE + 8, y + balkenH / 2 + 4, [
+        text(schmal ? 0 : linksRand + wP + 8, schmal ? y - 4 : y + balkenH / 2 + 4, t("Plan ", "Plan: ") + mio(z.plan), "balken-wert"), tP]));
+      y += balkenH + innen + (schmal ? 16 : 0);
+      var eLabel = textMitTeilen(schmal ? 0 : linksRand + wE + 8, schmal ? y - 4 : y + balkenH / 2 + 4, [
         { text: t("Ergebnis ", "Echt: ") + mio(z.ergebnis), klasse: "balken-label" },
         { text: "   " + mioVz(diff) + " (" + pctVz(diff, z.plan) + ")", klasse: "balken-label-klein" },
       ]);
@@ -1198,7 +1263,8 @@
     var el = document.getElementById("diagramm-referate");
     if (!referate.length) { el.innerHTML = ""; return; }
 
-    var breite = 820, balkenH = 18, linksRand = 4, zeileH = 48, oben = 2;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 820, balkenH = 18, linksRand = 4, zeileH = 48, oben = 2;
     var maxBreite = breite - 2 * linksRand;
     var sortiert = referate.slice().sort(function (a, b) { return b.zuschussbedarf - a.zuschussbedarf; });
     var maxWert = Math.max.apply(null, sortiert.map(function (r) { return r.ausgaben; }));
@@ -1207,7 +1273,15 @@
     var y = oben;
     sortiert.forEach(function (r) {
       var bezeichnung = "Referat " + r.code + (r.name ? " · " + r.name : "");
-      var lbl = textMitTeilen(linksRand, y + 12, [
+      var mehr = 0, lbl;
+      if (schmal) {
+        var zl = wortUmbruch(bezeichnung, 44).map(function (z) { return [z, "balken-label-fett"]; }).concat(
+          wortUmbruch(t("Zuschuss " + mio(r.zuschussbedarf) + " von " + mio(r.ausgaben) + " Ausgaben",
+            "Zuschuss: " + mio(r.zuschussbedarf) + " · Ausgaben: " + mio(r.ausgaben)), 50)
+            .map(function (z) { return [z, "balken-label-klein"]; }));
+        lbl = svgEl("g", {}, zl.map(function (z, n) { return text(linksRand, y + 12 + n * 14, z[0], z[1]); }));
+        mehr = (zl.length - 1) * 14;
+      } else lbl = textMitTeilen(linksRand, y + 12, [
         { text: bezeichnung, klasse: "balken-label-fett" },
         { text: "   " + t("Zuschuss " + mio(r.zuschussbedarf) + " von " + mio(r.ausgaben) + " Ausgaben · " +
             pct(r.einnahmen, r.ausgaben) + " selbst gedeckt",
@@ -1215,7 +1289,7 @@
       ]);
       var wZ = Math.max(2, r.zuschussbedarf / maxWert * maxBreite);
       var wE = r.einnahmen / maxWert * maxBreite;
-      var balkenY = y + 19;
+      var balkenY = y + 19 + mehr;
       var teile = [lbl, svgEl("rect", { x: linksRand, y: balkenY, width: wZ, height: balkenH, rx: 3,
         fill: "var(--primary)" })];
       // 2px Luecke zwischen den beiden Teilen, damit sie sich auch ohne
@@ -1229,7 +1303,7 @@
         euro(r.ausgaben) + " Ausgaben, " + euro(r.zuschussbedarf) + " Zuschussbedarf";
       teile.push(titelEl);
       kinder.push(svgEl("g", {}, teile));
-      y += zeileH;
+      y += zeileH + mehr;
     });
 
     var svg = svgEl("svg", { viewBox: "0 0 " + breite + " " + y, role: "img", class: "breit",
@@ -1273,7 +1347,9 @@
       { daten: sJ, name: t("Schulden Kernhaushalt", "Schulden"), farbe: "var(--ausgaben-1)", muster: "schraffur-schulden" },
     ];
 
-    var breite = 760, hoehe = 300, randL = 76, randR = 10, randO = 24, randU = 46;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 760, hoehe = schmal ? 270 : 300, randL = schmal ? 34 : 76, randR = schmal ? 2 : 10,
+      randO = schmal ? 34 : 24, randU = 46;
     var innenB = breite - randL - randR, innenH = hoehe - randO - randU;
     var maxWert = 0;
     jahreListe.forEach(function (j) {
@@ -1286,12 +1362,13 @@
     var svg = svgEl("svg", { viewBox: "0 0 " + breite + " " + hoehe, role: "img",
       "aria-label": "Allgemeine Rücklage und Schulden des Kernhaushalts zum Jahresende" });
     svg.appendChild(svgEl("defs", {}, serien.map(function (s) { return schraffur(s.muster, s.farbe); })));
+    if (schmal) svg.appendChild(text(0, 12, "Mio. €", "achse-text"));
     for (var w = 0; w <= achsenMax; w += schritt) {
       svg.appendChild(svgEl("line", { x1: randL, y1: py(w), x2: breite - randR, y2: py(w),
         stroke: w === 0 ? "var(--border-strong)" : "var(--border)", "stroke-width": 1 }));
-      svg.appendChild(text(randL - 10, py(w) + 4, zahl(w / 1e6) + " Mio. €", "achse-text", "end"));
+      svg.appendChild(text(randL - (schmal ? 6 : 10), py(w) + 4, zahl(w / 1e6) + (schmal ? "" : " Mio. €"), "achse-text", "end"));
     }
-    var gruppeB = innenB / jahreListe.length, balkenB = Math.min(52, gruppeB * 0.3);
+    var gruppeB = innenB / jahreListe.length, balkenB = Math.min(52, gruppeB * (schmal ? 0.44 : 0.3));
     jahreListe.forEach(function (j, i) {
       var mitte = randL + gruppeB * (i + 0.5);
       serien.forEach(function (s, n) {
@@ -1388,7 +1465,11 @@
         "Städte so groß wie Ingolstadt"), farbe: "var(--primary)", strich: "5 4" },
     ];
 
-    var breite = 760, hoehe = 300, randL = 64, randR = 44, randO = 24, randU = 42;
+    var schmal = eng();
+    var breite = schmal ? ENG_B : 760, hoehe = schmal ? 270 : 300, randL = schmal ? 49 : 64, randR = schmal ? 4 : 44,
+      randO = 24, randU = schmal ? 26 : 42;
+    // Am Handy reicht der Platz nur fuer jedes zweite Jahr und jeden zweiten Wert.
+    function zeigt(i) { return !schmal || (reihe.length - 1 - i) % 2 === 0; }
     var innenB = breite - randL - randR, innenH = hoehe - randO - randU;
     var maxWert = 0;
     reihe.forEach(function (e) {
@@ -1406,7 +1487,7 @@
     for (var w = 0; w <= achsenMax; w += schritt) {
       svg.appendChild(svgEl("line", { x1: randL, y1: py(w), x2: breite - randR, y2: py(w),
         stroke: w === 0 ? "var(--border-strong)" : "var(--border)", "stroke-width": 1 }));
-      svg.appendChild(text(randL - 10, py(w) + 4, zahl(w) + " €", "achse-text", "end"));
+      svg.appendChild(text(randL - (schmal ? 5 : 10), py(w) + 4, zahl(w) + " €", "achse-text", "end"));
     }
     reihe.forEach(function (e, i) {
       var h = (e.ingolstadt / achsenMax) * innenH;
@@ -1415,11 +1496,11 @@
       svg.appendChild(svgEl("g", {}, [
         svgEl("rect", { x: mitte(i) - balkenB / 2, y: basis - h, width: balkenB, height: h, rx: 3,
           fill: e.art === "plan" ? "url(#schraffur-kopf)" : "var(--ausgaben-1)" }),
-        text(mitte(i), basis - h - 6, zahl(e.ingolstadt), "balken-wert", "middle"),
+        text(mitte(i), basis - h - 6, zeigt(i) ? zahl(e.ingolstadt) : "", "balken-wert", "middle"),
         titelEl,
       ]));
-      svg.appendChild(text(mitte(i), basis + 18, String(e.jahr), "achse-text", "middle"));
-      if (e.art === "plan") svg.appendChild(text(mitte(i), basis + 32, "(Plan)", "achse-text", "middle"));
+      if (zeigt(i)) svg.appendChild(text(mitte(i), basis + 18, String(e.jahr), "achse-text", "middle"));
+      if (e.art === "plan" && !schmal) svg.appendChild(text(mitte(i), basis + 32, "(Plan)", "achse-text", "middle"));
     });
     vergleiche.forEach(function (v) {
       var punkte = reihe.map(function (e, i) { return { e: e, i: i, wert: e[v.feld] }; })
@@ -1656,6 +1737,7 @@
 
   /* ---------------- Einfache-Sprache-Umschalter ---------------- */
   texteAnwenden();
+  MQ.addEventListener("change", texteAnwenden);
 
   var btnLeicht = document.getElementById("btn-leicht");
   btnLeicht.setAttribute("aria-pressed", leicht ? "true" : "false");

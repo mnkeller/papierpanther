@@ -75,13 +75,10 @@
     max-width: 100%; overflow-x: auto;
   }
   .diagramm svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
-  /* Wie auf der Haushaltsseite: Unter ~640px bleibt die Diagrammbreite
-     erhalten und der Kasten scrollt waagerecht, statt die Schrift in den
-     SVGs unlesbar klein zu skalieren. Die Klimastreifen haben keine Schrift
-     im Bild und duerfen mitschrumpfen. */
+  /* Unter 640px zeichnet das Skript eigene, schmale Diagramme (eng()), damit
+     die Schrift lesbar bleibt und niemand seitlich schieben muss. */
   @media (max-width: 640px) {
-    .diagramm svg { width: 760px; }
-    .diagramm svg.streifen { width: 100%; }
+    .diagramm { padding-left: .9rem; padding-right: .9rem; }
   }
 
   .kennzahlen {

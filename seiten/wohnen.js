@@ -63,11 +63,12 @@
         "Das steht auf dieser Seite. Die Zahlen kommen aus einer großen Zählung von 2022. " +
         "Wie viel Miete normal ist, steht auf der <a href=\"miete.html\">Seite zur Miete</a>.",
     },
-    "sprung-wohnform": { n: "Mieten oder besitzen?", l: "Miete oder Eigentum?" },
-    "sprung-eigentum": { n: "Wem gehören die Wohnungen?", l: "Wem gehören die Wohnungen?" },
-    "sprung-leerstand": { n: "Leerstand", l: "Leere Wohnungen" },
-    "sprung-miete": { n: "Zur Mieteseite →", l: "Zur Seite über Miete →" },
     "blick-h2": { n: "Auf einen Blick", l: "Das Wichtigste" },
+    "fragen-h2": { n: "Was dahintersteckt", l: "Fragen und Antworten" },
+    "miete-weiter": {
+      n: "Was für Ihre Wohnung ortsüblich ist, rechnet die <a href=\"miete.html\">Mieteseite</a> aus.",
+      l: "Was ist normal für Ihre Wohnung? Das rechnet die <a href=\"miete.html\">Seite zur Miete</a> aus.",
+    },
     "stichtag": {
       n: "Stand aller Zahlen: Zensus-Stichtag " + Z.stichtag + ". Neuere Zählungen dieser Art gibt es nicht.",
       l: "Die Zahlen sind vom " + Z.stichtag + ". Neuere Zahlen gibt es nicht.",
@@ -154,8 +155,8 @@
         "Laut " + lnk(D.fortschreibung.url, "Verwaltung") + " ist die Zahl der Wohnungen seither von rund " + zahl(D.fortschreibung.wohnungen_2022) +
         " auf rund " + zahl(D.fortschreibung.wohnungen_2025) + " (2025) gestiegen; wie viele davon leer stehen, zählt niemand. " +
         "Ferienwohnungen spielen in Ingolstadt kaum eine Rolle: " + zahl(N22.ferien) + " Wohnungen werden privat als Ferien- oder Freizeitwohnung genutzt. " +
-        "Ob die Stadt gegen Leerstand vorgehen darf, hat der Stadtentwicklungsausschuss im Juli 2026 beraten – " +
-        "anlässlich eines Antrags auf eine Zweckentfremdungssatzung. Das erklärt ein späterer Abschnitt dieser Seite.",
+        "Ob die Stadt gegen Leerstand vorgehen darf, hat der Stadtentwicklungsausschuss im Juli 2026 beraten, " +
+        "Anlass war ein Antrag auf eine Zweckentfremdungssatzung.",
       l: "Die Zahlen sagen nicht: Wie lange sind die Wohnungen schon leer? Und warum? " +
         "Die Zahlen sind von 2022. Neuere Zahlen zu leeren Wohnungen gibt es nicht. " +
         "Ferien-Wohnungen gibt es in Ingolstadt nur sehr wenige.",
@@ -163,8 +164,8 @@
 
     "fehlt-h2": { n: "Was hier noch fehlt", l: "Was noch fehlt" },
     "fehlt-p": {
-      n: "Diese Seite wächst. Als Nächstes kommt, was die Stadt beim Wohnen tun kann und was nicht, und was Wohnen mit dem städtischen Haushalt zu tun hat. " +
-        "Für einige Fragen fehlen hier noch offene Daten:",
+      n: "Noch nicht erklärt ist, was die Stadt beim Wohnen tun kann und was das den Haushalt kostet. " +
+        "Für einige Fragen fehlen offene Daten:",
       l: "Diese Seite ist noch nicht fertig. Für manche Fragen fehlen noch Zahlen:",
     },
   };
@@ -178,25 +179,32 @@
   };
 
   /* ---------------- Bausteine ---------------- */
-  function kacheln() {
-    var box = document.getElementById("kennzahlen");
+  function baueAntwort() {
+    document.getElementById("blick-zahl").textContent = pz(mieteAnteil);
+    document.getElementById("blick-satz").textContent = t(
+      "der Haushalte wohnen zur Miete, " + pz(IN.haushalte_eigentum) + " in der eigenen Wohnung oder im eigenen Haus.",
+      "der Haushalte wohnen zur Miete. Das sind ungefähr 6 von 10.");
+    var box = document.getElementById("blick-bild");
     box.innerHTML = "";
-    [
-      { label: t("Wohnungen", "Wohnungen"), wert: zahl(N22.gesamt),
-        unter: t("in Wohngebäuden und anderen Gebäuden mit Wohnraum", "in ganz Ingolstadt") },
-      { label: t("Haushalte zur Miete", "Haushalte wohnen zur Miete"), wert: pz(mieteAnteil),
-        unter: t(zahl(H22.miete) + " Haushalte; " + zahl(H22.eigentum) + " wohnen im Eigentum", "ungefähr 6 von 10 Haushalten") },
-      { label: t("Leer stehend", "Leere Wohnungen"), wert: pz(N22.leer / N22.gesamt * 100),
-        unter: t(zahl(N22.leer) + " Wohnungen; kurzfristig vermietbar: " + pz(Z.gesamt.leer_marktaktiv), zahl(N22.leer) + " Wohnungen") },
-      { label: t("Durchschnittliche Kaltmiete", "Miete im Durchschnitt"), wert: euro(Z.gesamt.miete) + "/m²",
-        unter: t("über alle laufenden Mietverträge, netto kalt", "pro Quadrat-Meter, ohne Heizung und Wasser") },
-    ].forEach(function (k) {
-      var d = el("div", "kachel");
-      d.appendChild(absatz("kachel-label", k.label));
-      d.appendChild(absatz("kachel-wert", k.wert));
-      d.appendChild(absatz("kachel-unter", k.unter));
-      box.appendChild(d);
+    [["miete", mieteAnteil, t("Miete: ", "Miete: ") + zahl(H22.miete)],
+     ["eigen", IN.haushalte_eigentum, t("Eigentum: ", "Eigene Wohnung: ") + zahl(H22.eigentum)]].forEach(function (x) {
+      var s = el("span", x[0], x[2]);
+      s.style.flex = x[1] + " 1 0";
+      box.appendChild(s);
     });
+  }
+
+  function baueKurz() {
+    function k(id, n, l) { document.getElementById("kurz-" + id).textContent = t(n, l); }
+    k("wohnform", "Der Anteil im Eigentum ist seit 2011 von " + pz(eigentumAnteil11) + " auf " + pz(IN.haushalte_eigentum) + " gesunken.",
+      "Heute wohnen mehr Haushalte zur Miete als 2011.");
+    k("eigentum", "Fast vier von fünf gehören Privatleuten, gut jede neunte der Stadt oder ihrer GWG.",
+      "Die meisten gehören einzelnen Menschen.");
+    k("kosten", euro(Z.gesamt.miete) + " kalt je Quadratmeter, bei Stadt und GWG " + euro(kommunal.miete) + ".",
+      euro(Z.gesamt.miete) + " pro Quadrat-Meter, ohne Heizung und Wasser.");
+    k("leerstand", zahl(N22.leer) + " Wohnungen, das sind " + pz(N22.leer / N22.gesamt * 100) + ".",
+      zahl(N22.leer) + " Wohnungen. Das ist ungefähr jede 25. Wohnung.");
+    k("fehlt", "Neuere Leerstandszahlen zum Beispiel, und Zahlen je Stadtbezirk.", "Zum Beispiel neue Zahlen.");
   }
 
   /* zeilen: [{ label, betont, spuren: [{ wert, klasse, anzeige }] }]; max: Skalenende */
@@ -373,7 +381,8 @@
       var e = document.getElementById("txt-" + id);
       if (e) e.innerHTML = TEXTE[id][leicht ? "l" : "n"];
     });
-    kacheln();
+    baueAntwort();
+    baueKurz();
     diagrammWohnform();
     diagrammEigentum();
     kastenGWG();

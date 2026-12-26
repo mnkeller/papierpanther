@@ -199,6 +199,10 @@
     });
   }
 
+  /* Unter 640 px eigene, schmale Diagramme statt seitlichem Schieben. */
+  var MQ = window.matchMedia("(max-width: 640px)");
+  function eng() { return MQ.matches; }
+
   /* ---------------- Reduktionspfad ---------------- */
   function bauePfad() {
     var el = document.getElementById("diagramm-pfad");
@@ -237,7 +241,8 @@
       "Wofür Ingolstadt " + e.jahr + " Energie verbraucht hat (rund " + zahl(gesamt) + " GWh)",
       "Wofür die Stadt " + e.jahr + " Energie gebraucht hat")));
     var farben = [farbe("--heiss"), farbe("--solar-dach"), farbe("--kalt")];
-    var W = 760, H = 34;
+    var schmal = eng();
+    var W = schmal ? 320 : 760, H = schmal ? 44 : 34;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
       "aria-label": e.gwh.map(function (x) { return x.sektor + " " + zahl(x.gwh) + " GWh"; }).join(", ") });
     var x = 0;
@@ -245,11 +250,14 @@
       var b = s.gwh / gesamt * W;
       svg.appendChild(svgEl("rect", { x: x, y: 0, width: Math.max(b - 2, 1), height: H, rx: 3, fill: farben[i] },
         [titel(s.sektor + ": " + zahl(s.gwh) + " GWh")]));
-      var tx = text(x + 10, H / 2 + 4, s.sektor + " " + Math.round(s.gwh / gesamt * 100) + " %", "", "start");
-      tx.setAttribute("fill", "#fff");
-      tx.setAttribute("font-size", "13");
-      tx.setAttribute("font-weight", "600");
-      svg.appendChild(tx);
+      var anteil = Math.round(s.gwh / gesamt * 100) + " %";
+      (schmal ? [s.sektor, anteil] : [s.sektor + " " + anteil]).forEach(function (zeile, n) {
+        var tx = text(x + (schmal ? 3 : 10), schmal ? 18 + n * 15 : H / 2 + 4, zeile, "", "start");
+        tx.setAttribute("fill", i === 1 ? "#1c1c1c" : "#fff"); // Weiss auf Ocker waere zu schwach
+        tx.setAttribute("font-size", schmal ? "11" : "13");
+        tx.setAttribute("font-weight", "600");
+        svg.appendChild(tx);
+      });
       x += b;
     });
     el.appendChild(svg);
@@ -279,7 +287,7 @@
     el.appendChild(absatz("diagramm-titel", t(
       "Jahresmitteltemperatur " + volle[0].jahr + " bis " + letztesVolles.jahr,
       "Jedes Jahr ein Streifen, von " + volle[0].jahr + " bis " + letztesVolles.jahr)));
-    var W = 760, H = 140, unten = 18;
+    var W = eng() ? 320 : 760, H = eng() ? 90 : 140, unten = 18;
     var b = W / volle.length;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + (H + unten), class: "streifen", role: "img",
       "aria-label": t("Klimastreifen: die Jahre werden von links nach rechts deutlich röter, also wärmer.",
@@ -296,7 +304,8 @@
     el.appendChild(absatz("diagramm-fuss", t(
       "Die fünf wärmsten Jahre seit " + volle[0].jahr + ": " + waermste.join(", ") +
       (seit2000 === 5 ? " – alle nach 2000." : ".") + " Mittel " + REF.von + "–" + REF.bis + ": " +
-      zahl(REF.mitteltemperatur, 1) + " °C. Bewegen Sie die Maus über einen Streifen für den genauen Wert. " +
+      zahl(REF.mitteltemperatur, 1) + " °C. " +
+      (eng() ? "" : "Bewegen Sie die Maus über einen Streifen für den genauen Wert. ") +
       "Quelle: Deutscher Wetterdienst, Station " + D.klima.station + ".",
       "Die wärmsten Jahre waren " + waermste.join(", ") + ". Früher war es im Jahr im Schnitt " +
       zahl(REF.mitteltemperatur, 1) + " Grad warm.")));
@@ -306,7 +315,8 @@
      reihe: [{jahr, werte: [..], vorlaeufig}], serien: [{name, farbe}]
      optional: referenz {wert, text}, ziel {wert, text}, einheit, format */
   function saeulen(opts) {
-    var W = 760, H = 280, L = 52, R = 16, O = 22, U = 26;
+    var schmal = eng();
+    var W = schmal ? 320 : 760, H = schmal ? 230 : 280, L = schmal ? 44 : 52, R = schmal ? 2 : 16, O = 22, U = 26;
     var innenB = W - L - R, innenH = H - O - U;
     var reihe = opts.reihe;
     var summen = reihe.map(function (z) { return z.werte.reduce(function (s, w) { return s + w; }, 0); });
@@ -324,7 +334,7 @@
       svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: py(w), y2: py(w), class: "gitter" }));
       svg.appendChild(text(L - 6, py(w) + 4, fmt(w), "achse-text", "end"));
     }
-    var beschriftungsAbstand = reihe.length > 40 ? 10 : reihe.length > 15 ? 5 : reihe.length > 8 ? 2 : 1;
+    var beschriftungsAbstand = reihe.length > 40 ? (schmal ? 20 : 10) : reihe.length > 15 ? 5 : reihe.length > 8 ? 2 : 1;
     reihe.forEach(function (z, i) {
       var x = L + i * b;
       var y = py(0);
@@ -342,17 +352,19 @@
       var letzte = i === reihe.length - 1;
       var nahAmEnde = !letzte && reihe.length - 1 - i < Math.max(2, beschriftungsAbstand / 2);
       if ((z.jahr % beschriftungsAbstand === 0 && !nahAmEnde) || letzte) {
-        svg.appendChild(text(x + b / 2, H - 8, String(z.jahr), "achse-text", "middle"));
+        var amRand = schmal && letzte;
+        svg.appendChild(text(amRand ? W : x + b / 2, H - 8, String(z.jahr), "achse-text", amRand ? "end" : "middle"));
       }
     });
     if (opts.wertLetzte) {
       var li = reihe.length - 1;
-      svg.appendChild(text(L + li * b + b / 2, py(summen[li]) - 5, fmt(summen[li]), "wert-text", "middle"));
+      svg.appendChild(text(schmal ? W : L + li * b + b / 2, py(summen[li]) - 5, fmt(summen[li]), "wert-text", schmal ? "end" : "middle"));
     }
     [opts.referenz, opts.ziel].forEach(function (r) {
       if (!r) return;
       svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: py(r.wert), y2: py(r.wert), class: "ref-linie" }));
-      svg.appendChild(text(L + 6, py(r.wert) - 5, r.text, "ref-text", "start"));
+      // am Handy steht der Wert in der Legende, ueber den schmalen Saeulen waere er kaum lesbar
+      if (!schmal) svg.appendChild(text(L + 6, py(r.wert) - 5, r.text, "ref-text", "start"));
     });
     svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: py(0), y2: py(0), class: "achse-linie" }));
     return svg;
@@ -379,7 +391,8 @@
       });
       el.appendChild(legende([
         { farbe: farbe(k.farbe), text: t("gemessen", "gemessen") },
-        { klasse: "linie", text: t("Durchschnitt " + REF.von + "–" + REF.bis, "Durchschnitt früher") },
+        { klasse: "linie", text: t("Durchschnitt " + REF.von + "–" + REF.bis, "Durchschnitt früher") +
+          (eng() ? ": " + zahl(REF[k.feld], 1) : "") },
       ].concat(laufend ? [{ farbe: farbe(k.farbe), klasse: "plan", text: t(laufend.jahr + " bis " + laufend.bis + ", vorläufig", laufend.jahr + " bis jetzt") }] : [])));
       el.appendChild(saeulen({
         id: k.id, reihe: reihe, serien: [{ name: k.n, farbe: farbe(k.farbe) }],
@@ -577,6 +590,7 @@
 
   /* ---------------- Einfache-Sprache-Umschalter ---------------- */
   texteAnwenden();
+  MQ.addEventListener("change", texteAnwenden);
 
   var btnLeicht = document.getElementById("btn-leicht");
   btnLeicht.setAttribute("aria-pressed", leicht ? "true" : "false");
