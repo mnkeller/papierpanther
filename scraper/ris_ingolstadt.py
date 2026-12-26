@@ -389,13 +389,16 @@ def parse_beratungen(seite, basis, endung="php"):
         01.07.2026 Ausschuss fuer Sport ... TOP 3 oeffentlich - Vorberatung
     Die Rolle ("Vorberatung", "Entscheidung", "Bekanntgabe", ...) wird als
     Rohstring uebernommen — unbekannte Rollen sollen nicht verlorengehen.
+    Untergeordnete Punkte (Antraege, Stellungnahmen, ueberarbeitete Vorlagen)
+    haben dort keine Nummer: "TOP oeffentlich - Entscheidung". Bis 26.12.2026
+    fielen sie deshalb heraus und standen als "nichts entschieden" im Feed.
     """
     if not seite:
         return []
 
     kopf_muster = re.compile(
         r'aria-controls="smcacchead\d+"\s*>\s*'
-        r"(\d{2}\.\d{2}\.\d{4})\s+(.*?)\s+TOP\s+([\w.]+)\s+"
+        r"(\d{2}\.\d{2}\.\d{4})\s+(.*?)\s+TOP(?:\s+(?!öffentlich|nicht)([\w.]+))?\s+"
         r"(nicht öffentlich|öffentlich)\s*-\s*([^<\n]+?)\s*(?:<|$)",
         re.S,
     )
@@ -418,7 +421,7 @@ def parse_beratungen(seite, basis, endung="php"):
                 "datum": f"{jahr}-{monat}-{tag}",
                 "datum_anzeige": datum_de,
                 "gremium": re.sub(r"\s+", " ", gremium).strip(),
-                "top_nr": top_nr,
+                "top_nr": top_nr or "",
                 "oeffentlich": sichtbarkeit == "öffentlich",
                 "rolle": re.sub(r"\s+", " ", rolle).strip(),
                 "sitzung_url": sitzung_url,

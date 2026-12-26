@@ -50,6 +50,11 @@ STAND_ANGEKUENDIGT = "Steht auf der Tagesordnung"
 STAND_BZA_KOMMT = "Kommt im Bezirksausschuss"
 STAND_BZA_BEHANDELT = "Im Bezirksausschuss behandelt"
 
+# Vorberatung lange vorbei und keine weitere Station im Beratungsweg: Haushalte
+# von 2024 standen so noch 2026 als "Noch offen, Sie koennen mitreden" da.
+STAND_VERSANDET = "Vorberaten, Ausgang unbekannt"
+VORBERATUNG_OFFEN_TAGE = 180
+
 # Reihenfolge bestimmt die Sortierung der Filterachse "Stand"
 STAND_REIHENFOLGE = [
     "Noch nicht terminiert",  # siehe antraege_offen.py — noch keiner Sitzung zugeteilt
@@ -60,6 +65,7 @@ STAND_REIHENFOLGE = [
     "Teilweise beschlossen",  # einzelne Ziffern abgelehnt, andere genehmigt
     "Abgelehnt",     # — der Nachfolgezustand von "Entscheidung angesetzt"
     "Bekanntgabe",
+    STAND_VERSANDET,
     STAND_BZA_KOMMT,
     STAND_ANGEKUENDIGT,
     STAND_BZA_BEHANDELT,
@@ -347,9 +353,9 @@ def stand_ableiten(top, heute_iso, sitzung=None):
 
     vorberatungen = [s for s in beratungen if rolle_art(s["rolle"]) == "vorberatung"]
     if vorberatungen:
-        return "Wird noch beraten", max(
-            vorberatungen, key=lambda s: s["datum"]
-        )["datum_anzeige"]
+        letzte = max(vorberatungen, key=lambda s: s["datum"])
+        tage = (date.fromisoformat(heute_iso) - date.fromisoformat(max(s["datum"] for s in beratungen))).days
+        return (STAND_VERSANDET if tage > VORBERATUNG_OFFEN_TAGE else "Wird noch beraten"), letzte["datum_anzeige"]
 
     bekanntgaben = [s for s in beratungen if rolle_art(s["rolle"]) == "bekanntgabe"]
     if bekanntgaben:
@@ -527,6 +533,11 @@ def main():
             )
         ) or (
             stand == STAND_OHNE_ENTSCHEIDUNG and top.get("vorlage") and not top.get("beratungen")
+        ) or (
+            # Als Bekanntgabe angesetzt, laut Niederschrift der Stadt aber abgestimmt:
+            # Das Protokoll ist die Beobachtung, die Rolle nur der Plan.
+            stand == "Bekanntgabe" and stand_datum == sitzung["datum_anzeige"]
+            and sitzung.get("quelle", "stadt") == "stadt"
         )
         if beschluss and (beschluss.get("empfehlung") or not entscheidungssitzung):
             beschluss = None

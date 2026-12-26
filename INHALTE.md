@@ -142,12 +142,12 @@ Adresse: https://schanzer-papierpanther.de/beratungen.html
 
 **Was man dort tun kann:** Filter nach Bezirk, Lebenslage und Stand; Orte an Einträgen anklickbar (`#ort=`); „In meiner Nähe“ mit Umkreis; Vorgangsketten der Bezirksausschüsse (`#kette=`); Unfallzahlen an Verkehrsthemen; Baustellen der nächsten 14 Tage. Bis Dezember 2026 war das die Startseite.
 
-**Zahlen** (Daten abgerufen 14.12.2026, Feed gebaut 14.12.2026):
+**Zahlen** (Daten abgerufen 14.12.2026, Feed gebaut 26.12.2026):
 
 - 677 Sitzungen und 6.720 Tagesordnungspunkte ausgelesen (2023-11 bis 2027-02), davon 4.374 als Eintrag in Klartext
 - Einträge je Quelle: Stadtrat und Ausschüsse 2.216, Bezirksausschüsse 1.582, Bezirk Oberbayern 576
 - 1.753 Einträge auch in Einfacher Sprache
-- Stand der Einträge: Im Bezirksausschuss behandelt 1.564, Nur besprochen, nichts entschieden 1.302, Beschlossen 633, Bekanntgabe 341, Entscheidung angesetzt 323, Noch nicht terminiert 137, Wird noch beraten 42, Kommt im Bezirksausschuss 18, Abgelehnt 13, Teilweise beschlossen 1
+- Stand der Einträge: Im Bezirksausschuss behandelt 1.582, Nur besprochen, nichts entschieden 1.038, Beschlossen 636, Entscheidung angesetzt 499, Bekanntgabe 423, Noch nicht terminiert 137, Vorberaten, Ausgang unbekannt 37, Abgelehnt 13, Wird noch beraten 8, Teilweise beschlossen 1
 - 892 von 3.798 Einträgen tragen einen Ort (498 verschiedene Orte)
 - Unfallatlas 2021–2025: 3.326 Unfälle mit Verletzten im Stadtgebiet
 - Einträge je Stadtbezirk: stadtweit 1.108, I-Mitte 360, IV-Südost 214, II-Nordwest 178, V-Südwest 170, VII-Etting 146, XII-Münchener Straße 144, III-Nordost 141, X-Süd 132, XI-Friedrichshofen/Hollerstauden 105, VI-West 96, VIII-Oberhaunstadt 47, IX-Mailing/Feldkirchen 36
@@ -406,7 +406,7 @@ Adresse: https://schanzer-papierpanther.de/mobilitaet.html
 
 **Was man dort tun kann:** Verkehrsmittel je Bezirk vergleichen; Termine der Beratung; Zieltabelle; Liste dessen, was die Berichte offen lassen.
 
-**Zahlen** (Stand 24.11.2026, Befragung MiD 2023):
+**Zahlen** (Stand 26.12.2026, Befragung MiD 2023):
 
 - Anteil an allen Wegen: Auto und Motorrad 48 %, zu Fuß 26 %, Rad 19 %, Bus und Bahn 8 %
 - Zu Fuß je Bezirk: Mailing 61 %, Nordost 31 %, West 28 %, Münchener Straße 28 %, Friedrichshofen-Hollerstauden 27 %, Mitte 26 %, Oberhaunstadt 25 %, Nordwest 24 %, Etting 21 %, Südost 19 %, Südwest 17 % (Süd fehlt im Bericht)
@@ -415,11 +415,11 @@ Adresse: https://schanzer-papierpanther.de/mobilitaet.html
 
 **Schaubild:** Szene „mobilitaet“ (Karte der Bezirke und eine Straße, deren Spuren so breit sind wie die Anteile).
 
-**Quellen und Lizenz:** Beschlussvorlage V0690/26 der Stadt Ingolstadt mit Anlagen: MiD 2023 Regionalbericht (infas u. a. im Auftrag des BMV), Analysebericht (Planersocietät), Zielkonzept. Zahlen übernommen, Diagramme eigene Darstellung; keine Abbildungen aus den Berichten verwenden.
+**Quellen und Lizenz:** Beschlussvorlage V0690/26/1 der Stadt Ingolstadt mit Anlagen: MiD 2023 Regionalbericht (infas u. a. im Auftrag des BMV), Analysebericht (Planersocietät), Zielkonzept. Zahlen übernommen, Diagramme eigene Darstellung; keine Abbildungen aus den Berichten verwenden.
 
-**Vorsicht:** Bezirkswerte beruhen teils auf unter 100 Fällen; Mailing (61 % zu Fuß) nicht als Schlagzeile. Süd fehlt. Fahrer und Mitfahrer je Bezirk passen nicht zum Stadtwert, deshalb nur die Summe nennen. Einpendler sind nicht befragt. Vergleich 2017/2023 nur bedingt möglich. Online-Befragung nicht repräsentativ. Erklären, nicht bewerten: Der Plan ist noch nicht beschlossen, Maßnahmen gibt es noch keine.
+**Vorsicht:** Bezirkswerte beruhen teils auf unter 100 Fällen; Mailing (61 % zu Fuß) nicht als Schlagzeile. Süd fehlt. Fahrer und Mitfahrer je Bezirk passen nicht zum Stadtwert, deshalb nur die Summe nennen. Einpendler sind nicht befragt. Vergleich 2017/2023 nur bedingt möglich. Online-Befragung nicht repräsentativ. Erklären, nicht bewerten: Der Plan ist nicht fertig. Das Ergebnis der Sitzung am 10.12.2026 ist nicht bekannt, die acht Maßnahmen sind nur Beispiele.
 
-**Ideen für Posts:** „8 von 100 Wegen mit dem Bus“; „So ist dein Bezirk unterwegs“; was am 10.12. beschlossen wird; frühere Ziele und Stand heute.
+**Ideen für Posts:** „8 von 100 Wegen mit dem Bus“; „So ist dein Bezirk unterwegs“; was sich an den Zielen vor dem 10.12. geändert hat; frühere Ziele und Stand heute.
 
 ### Deine 15 Minuten
 
@@ -471,12 +471,10 @@ Adresse: https://schanzer-papierpanther.de/beteiligen.html
 
 ## Aktuell aus dem Rat
 
-Stand 14.12.2026. Veraltet schnell, vor einem Post auf der Seite gegenprüfen.
+Stand 26.12.2026. Veraltet schnell, vor einem Post auf der Seite gegenprüfen.
 
 ### Kommende Sitzungen
 
-- 17.12.2026 19:00 Uhr: Bezirksausschuss IV-Südost
-- 22.12.2026 19:00 Uhr: Bezirksausschuss V-Südwest
 - 19.01.2027 16:00 Uhr: Jugendhilfeausschusses
 - 20.01.2027 18:30 Uhr: Bürgerversammlung III - Nordost
 - 26.01.2027 16:00 Uhr: Ausschusses für Sport, Veranstaltungen und Freizeit
@@ -516,7 +514,7 @@ Ein Ergebnis steht erst fest, wenn die Niederschrift erschienen ist; das dauert 
 - 01.07.2026, Ausschuss für Sport, Veranstaltungen und Freizeit: Außenbestuhlung für zwei Lokale in der Altstadt (Gegen 1 Stimme) – [Quelle](https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22916)
 - 16.06.2026, Ausschuss für Finanzen und Personal: Container-Krippe „Schatztruhe“ bleibt bis 2027 (Mit allen Stimmen) – [Quelle](https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22922)
 - 11.06.2026, Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit: Neue Straße im Gewerbegebiet südlich der Manchinger Straße wird gewidmet (Mit allen Stimmen) – [Quelle](https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22930)
-- … und 411 ältere, siehe beratungen.html
+- … und 414 ältere, siehe beratungen.html
 
 ## Weiterlesen im Repository
 

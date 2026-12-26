@@ -71,12 +71,12 @@
 
     "beschluss-h2": { n: "Was steht im Mobilitätsplan, und wer entscheidet?", l: "Was steht im Plan?" },
     "beschluss-p1": {
-      n: "Die " + lnk(V.url, "Vorlage " + esc(V.nr)) + " hat drei Teile. Zwei Berichte werden dem Stadtrat nur bekannt gegeben: die Befragung " +
-        "„Mobilität in Deutschland“ für Ingolstadt und die Bestandsanalyse des Planungsbüros. Zur Entscheidung stehen das Leitbild und das Zielkonzept. " +
+      n: "Die " + lnk(V.url, "Vorlage " + esc(V.nr)) + " legt zwei Berichte vor. Sie werden dem Stadtrat nur bekannt gegeben: die Befragung " +
+        "„Mobilität in Deutschland“ für Ingolstadt und die Bestandsanalyse des Planungsbüros. Zur Entscheidung standen das Leitbild mit dem Zielkonzept und acht beispielhafte Maßnahmen. " +
         (VORBEI ? "Auf der Tagesordnung stand sie am " + datumDE(entscheidung.datum) + ", das Ergebnis liegt uns noch nicht vor. " : "") +
-        "Konkrete Maßnahmen, etwa neue Buslinien, Radwege oder Parkregeln, enthält die Vorlage noch nicht.",
+        "Wo etwas gebaut oder geändert wird und was es kostet, steht noch nicht darin.",
       l: "Der Stadtrat bekommt zwei Berichte. Darin steht: So ist der Verkehr heute. " +
-        "Und der Stadtrat soll Ziele für den Verkehr beschließen. " +
+        "Und der Stadtrat soll Ziele und erste Ideen für den Verkehr beschließen. " +
         (VORBEI ? "Das war für den " + datumDE(entscheidung.datum) + " geplant. Das Ergebnis kennen wir noch nicht. " : "") +
         "Was genau gebaut oder geändert wird, steht noch nicht fest.",
     },
@@ -88,6 +88,11 @@
       l: "Die Stadt muss diesen Plan machen. Das ist eine Regel von der Europäischen Union. " +
         "Der Plan muss bis Ende 2027 fertig sein. " +
         "Im Jahr 2027 können die Menschen in Ingolstadt wieder mitreden.",
+    },
+    "vorschlaege-h3": { n: "Acht Vorschläge aus dem Stadtrat", l: "Ideen aus dem Stadtrat" },
+    "vorschlaege-p": {
+      n: "Neu in der zweiten Fassung ist " + lnk(V.anlagen[4].url, "Anlage 4") + ". Sie sammelt Stichworte aus dem Workshop vom 22.09.2026 und nennt sie selbst beispielhaft. Sie sollen die Grundlage für die weitere Planung sein.",
+      l: "Diese Ideen kamen bei einem Arbeits-Treffen zusammen. Es sind nur Beispiele."
     },
     "zielkonzept-h3": { n: "Das Zielkonzept: vier Oberziele, fünf Räume", l: "Die Ziele" },
     "zielkonzept-p": {
@@ -297,9 +302,9 @@
   /* Die Antwort in einem Satz, sichtbar auch bei geschlossener Frage. */
   function baueKurz() {
     function k(id, n, l) { document.getElementById("kurz-" + id).textContent = t(n, l); }
-    k("beschluss", VORBEI ? "Vier Oberziele, noch keine Maßnahmen. Ob der Stadtrat zugestimmt hat, wissen wir noch nicht." :
-      entscheidung.ergebnis ? "Vier Oberziele, noch keine Maßnahmen. Stadtrat am " + datumDE(entscheidung.datum) + ": " + entscheidung.ergebnis :
-      "Vier Oberziele, noch keine Maßnahmen. Der Stadtrat entscheidet am " + datumDE(entscheidung.datum) + ".",
+    k("beschluss", VORBEI ? "Vier Oberziele und acht Vorschläge, noch ohne Orte und Kosten. Ob der Stadtrat zugestimmt hat, wissen wir noch nicht." :
+      entscheidung.ergebnis ? "Vier Oberziele und acht Vorschläge, noch ohne Orte und Kosten. Stadtrat am " + datumDE(entscheidung.datum) + ": " + entscheidung.ergebnis :
+      "Vier Oberziele und acht Vorschläge, noch ohne Orte und Kosten. Der Stadtrat entscheidet am " + datumDE(entscheidung.datum) + ".",
       "4 große Ziele. Was gebaut wird, steht noch nicht fest.");
     k("unterwegs", "Mehr Wege zu Fuß (" + IN17.fuss + " auf " + pz(IN23.fuss) + "), weniger mit dem Rad (" + IN17.rad + " auf " + pz(IN23.rad) + ").",
       "Die Menschen gehen mehr zu Fuß. Sie fahren weniger Rad.");
@@ -406,6 +411,24 @@
       li.appendChild(d);
       ul.appendChild(li);
     });
+  }
+
+  /* Was sich zwischen den beiden Fassungen der Vorlage geaendert hat, dazu Anlage 4. */
+  function baueVorschlaege() {
+    var k = document.getElementById("kasten-geaendert"), ul = document.getElementById("vorschlaege");
+    k.textContent = ""; ul.textContent = "";
+    k.appendChild(el("h3", "", t("Nach der Beratung umformuliert", "Das wurde geändert")));
+    if (leicht) {
+      k.appendChild(el("p", "", "Im November haben Politiker über die Ziele gesprochen. Danach wurden 3 Ziele anders geschrieben."));
+    } else {
+      var p = el("p", "", "");
+      p.innerHTML = "Am 26.11.2026 beriet der Ausschuss die " + lnk(V.vorgaenger_url, "erste Fassung " + esc(V.vorgaenger)) + ". Danach änderte die Verwaltung drei Ziele:";
+      k.appendChild(p);
+      var l = el("ul", "", "");
+      D.ziele.geaendert.forEach(function (g) { l.appendChild(el("li", "", g.wo + ": aus „" + g.vorher + "“ wurde „" + g.jetzt + "“.")); });
+      k.appendChild(l);
+    }
+    D.vorschlaege.forEach(function (v) { ul.appendChild(el("li", "", nl(v))); });
   }
 
   function baueZielkonzept() {
@@ -625,7 +648,7 @@
     baueBlick();
     baueKurz();
     baueTermine();
-    baueZielkonzept();
+    baueZielkonzept(); baueVorschlaege();
     kastenBza();
     diagrammModal();
     diagrammZufrieden();

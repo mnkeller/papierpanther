@@ -54,17 +54,19 @@
     angenommen:  { n: 'Entschieden: angenommen', l: 'Das ist entschieden: Ja.' },
     abgelehnt:   { n: 'Entschieden: abgelehnt', l: 'Das ist entschieden: Nein.' },
     teilweise:   { n: 'Entschieden: teilweise angenommen', l: 'Das ist entschieden: zum Teil Ja, zum Teil Nein.' },
-    protokoll:   { n: 'Ergebnis steht im Protokoll', l: 'Das Ergebnis steht im Protokoll.' },
+    unbekannt:   { n: 'Vorberaten, Ausgang nicht bekannt', l: 'Darüber wurde geredet. Wie es ausging, wissen wir nicht.' },
+    protokoll:   { n: 'Zur Entscheidung angesetzt, das Ergebnis nennt das Protokoll', l: 'Der Stadt-Rat wollte darüber entscheiden. Das Ergebnis steht im Protokoll.' },
     info:        { n: 'Nur zur Information, keine Entscheidung', l: 'Nur eine Information. Es gibt keine Entscheidung.' }
   };
-  /* "Nur besprochen, nichts entschieden" ist der haeufigste Stand (185 von
-     391). Er fehlte hier, und die Karten fielen auf "noch nicht aufbereitet"
+  /* "Nur besprochen, nichts entschieden" war lange der haeufigste Stand (185 von
+     391, bis die Beratungswege ohne TOP-Nummer gelesen wurden). Er fehlte hier, und die Karten fielen auf "noch nicht aufbereitet"
      zurueck — auch wenn eine fertige Zusammenfassung darunter stand. */
   var STAND_ZU_STATUS = {
     'Noch nicht terminiert': ['offen', 'status-offen'],
     'Wird noch beraten': ['offen', 'status-offen'],
     'Entscheidung geplant': ['offen', 'status-offen'],
     'Nur besprochen, nichts entschieden': ['beraten', 'status-beraten'],
+    'Vorberaten, Ausgang unbekannt': ['unbekannt', 'status-beraten'],
     'Beschlossen': ['angenommen', 'status-entschieden'],
     'Abgelehnt': ['abgelehnt', 'status-entschieden abgelehnt'],
     'Teilweise beschlossen': ['teilweise', 'status-entschieden'],

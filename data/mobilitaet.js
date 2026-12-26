@@ -1,13 +1,17 @@
 /* Von Hand gepflegt: Daten fuer mobilitaet.html (Themenseite "Mobilitaetsplan").
 
-   Quelle: Beschlussvorlage V0690/26 der Stadt Ingolstadt (Amt fuer
-   Verkehrsmanagement und Geoinformation, 21.10.2026) mit drei Anlagen:
+   Quelle: Beschlussvorlage V0690/26/1 der Stadt Ingolstadt (Amt fuer
+   Verkehrsmanagement und Geoinformation, 07.12.2026) mit vier Anlagen. Sie hat
+   die V0690/26 vom 21.10.2026 nach der Beratung im Ausschuss ersetzt. Anlage 1
+   und 2 sind im Text gleich geblieben, das Zielkonzept wurde an drei Stellen
+   umformuliert ("geaendert"), Anlage 4 ist neu. Verglichen am 26.12.2026.
      Anlage 1: Mobilitaet in Deutschland 2023, Regionalbericht Stadt Ingolstadt
                (infas, DLR, IVT, infas 360 im Auftrag des BMV, Mai 2026)
      Anlage 2: Analysebericht zum Mobilitaetsplan Ingolstadt 2040+
                (Planersocietaet Frehn Steinberg Partner, Dortmund)
      Anlage 3: Zielkonzept
-   Abgerufen am 24.11.2026. Hinter jeder Zahl steht in "s" die Seite der
+     Anlage 4: Massnahmenvorschlaege aus dem Stadtratsworkshop am 22.09.2026
+   Abgerufen am 24.11.2026 (V0690/26) und 26.12.2026 (V0690/26/1). Hinter jeder Zahl steht in "s" die Seite der
    jeweiligen Anlage. Zahlen aus Grafiken und Tabellen (Bezirke, Teilraeume,
    Ziele, Wuensche) sind am Seitenbild gegengelesen, der Rest steht im Fliesstext.
 
@@ -17,28 +21,30 @@
    Fortschreiben: wenn der Stadtrat entschieden hat (beratung[].ergebnis), wenn
    der Foerderbescheid da ist, und 2027 mit der Massnahmenphase. */
 window.MOBILITAET_DATEN = {
-  stand: "2026-11-24",
+  stand: "2026-12-26",
 
   vorlage: {
-    nr: "V0690/26",
+    nr: "V0690/26/1",
     titel: "Zwischenbericht zum Mobilitätsplan Ingolstadt 2040+ und Endbericht zur Erhebung „Mobilität in Deutschland – MiD 2023“",
-    url: "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23451",
-    datum: "2026-10-21",
-    vorgaenger: "V0244/2026",
+    url: "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23567",
+    datum: "2026-12-07",
+    vorgaenger: "V0690/26",
+    vorgaenger_url: "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23451",
     beratung: [
       { gremium: "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit", l: "Ausschuss für Stadt-Entwicklung",
         datum: "2026-06-11", art: "Erste Beratung (V0244/2026), zurück in die Fraktionen", art_l: "Erste Beratung. Noch keine Entscheidung." },
       { gremium: "Workshop mit Stadtrat und Ortssprechern (nicht öffentlich)", l: "Arbeits-Treffen vom Stadtrat (nicht öffentlich)",
         datum: "2026-09-22", art: "Zielkonzept überarbeitet", art_l: "Die Ziele wurden überarbeitet." },
       { gremium: "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit", l: "Ausschuss für Stadt-Entwicklung",
-        datum: "2026-11-26", art: "Vorberatung", art_l: "Beratung" },
+        datum: "2026-11-26", art: "Vorberatung der ersten Fassung (V0690/26), danach überarbeitet", art_l: "Beratung. Danach wurden die Ziele noch einmal geändert." },
       { gremium: "Stadtrat", l: "Stadtrat", datum: "2026-12-10", art: "Entscheidung", art_l: "Entscheidung" }
     ],
     anlagen: [
-      { n: "Beschlussvorlage", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=254770&type=do" },
-      { n: "Anlage 1: MiD 2023, Regionalbericht Stadt Ingolstadt", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=254780&type=do" },
-      { n: "Anlage 2: Analysebericht zum Mobilitätsplan Ingolstadt 2040+", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=254781&type=do" },
-      { n: "Anlage 3: Zielkonzept", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=254782&type=do" }
+      { n: "Beschlussvorlage", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256117&type=do" },
+      { n: "Anlage 1: MiD 2023, Regionalbericht Stadt Ingolstadt", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256504&type=do" },
+      { n: "Anlage 2: Analysebericht zum Mobilitätsplan Ingolstadt 2040+", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256505&type=do" },
+      { n: "Anlage 3: Zielkonzept", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256506&type=do" },
+      { n: "Anlage 4: Maßnahmenvorschläge aus dem Stadtratsworkshop", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256507&type=do" }
     ],
     frist_eu: "2027-12-31",
     knoten_deutschland: 78,
@@ -51,23 +57,41 @@ window.MOBILITAET_DATEN = {
     leitbild: "Mobilität, die verbindet – für Menschen, Vielfalt und Teilhabe",
     ober: [
       { k: "A", n: "Erreichbarkeit sichern", l: "Alle sollen gut ans Ziel kommen" },
-      { k: "B", n: "Vorbild für nachhaltige Mobilität werden", l: "Vorbild sein für umwelt-freundlichen Verkehr" },
+      { k: "B", n: "Vorbild für zukunftsfähige Mobilität werden", l: "Vorbild sein für den Verkehr der Zukunft" },
       { k: "C", n: "Aufenthaltsqualität und Klimaanpassung verbinden", l: "Schöne Straßen und Plätze, die auch bei Hitze gut sind" },
       { k: "D", n: "Wirtschafts- und Innovationsstandort stärken", l: "Gut für Firmen und neue Technik" }
     ],
     raeume: [
       { n: "Gesamtstadt", l: "Die ganze Stadt",
-        u: ["Barrierefreie Mobilitätsangebote und sichere Straßenräume", "Starker Umweltverbund", "Resiliente Gestaltung des öffentlichen Straßenraums", "Nahtlose Mobilität durch Digitalisierung"] },
+        u: ["Barrierefreie Mobilitätsangebote und sichere Straßenräume", "Flexible und umweltverträgliche Mobilität", "Resiliente Gestaltung des öffentlichen Straßenraums", "Nahtlose Mobilität durch Digitalisierung"] },
       { n: "Altstadt", l: "Die Altstadt",
-        u: ["Vorrang für ÖPNV, Rad- und Fußverkehr", "Aktive Mobilität", "Lebendige Altstadt", "Innovationsraum Altstadt"] },
+        u: ["Attraktiver ÖPNV, Rad- und Fußverkehr", "Aktive Mobilität", "Lebendige Altstadt", "Innovationsraum Altstadt"] },
       { n: "Starke Zentren", l: "Die Stadt-Teile",
         u: ["Nahmobilität und Vernetzung der Verkehrsträger", "Leistungsstarke Achsen für alle Verkehrsmittel", "Lebenswerte Quartiere", "Starke Gewerbestandorte"] },
       { n: "Ortsteile", l: "Die Orts-Teile am Rand",
         u: ["Teilhabe für alle", "Mobility on Demand", "15-Minuten-Stadt und zukunftsfähige Mobilität", "Kleinräumiger Lieferverkehr"] },
       { n: "Region", l: "Das Umland",
         u: ["Überregionale Anbindung", "Regionale Kooperationen", "Stadt-Umland-Verflechtung", "Logistikdrehscheibe"] }
+    ],
+    /* Unterschiede zwischen V0690/26 und V0690/26/1, jeweils Anlage 3, S. 4 */
+    geaendert: [
+      { wo: "Oberziel B", vorher: "Vorbild für nachhaltige Mobilität werden", jetzt: "Vorbild für zukunftsfähige Mobilität werden" },
+      { wo: "Gesamtstadt", vorher: "Starker Umweltverbund", jetzt: "Flexible und umweltverträgliche Mobilität" },
+      { wo: "Altstadt", vorher: "Vorrang für ÖPNV, Rad- und Fußverkehr", jetzt: "Attraktiver ÖPNV, Rad- und Fußverkehr" }
     ]
   },
+
+  /* Anlage 4: "beispielhaft", ohne Ort, Kosten oder Zeitplan */
+  vorschlaege: [
+    { n: "Mehr Aufenthaltsqualität in der Altstadt", l: "Die Altstadt soll schöner werden" },
+    { n: "Autonomes Fahren", l: "Autos und Busse, die alleine fahren" },
+    { n: "Mobility Hubs", l: "Plätze zum Umsteigen, zum Beispiel vom Bus auf das Rad" },
+    { n: "Neuordnung und Bepreisung des Parkraums", l: "Neue Regeln und Preise für das Parken" },
+    { n: "Verkehrssicherheit: Vision Zero", l: "Niemand soll mehr im Verkehr sterben" },
+    { n: "Besseres Radverkehrsnetz und mehr Radsicherheit", l: "Bessere und sichere Rad-Wege" },
+    { n: "Digitalisierung und Echtzeitdaten", l: "Mehr aktuelle Infos auf dem Handy" },
+    { n: "Bedarfsorientierter ÖPNV mit On-Demand", l: "Busse, die man bestellen kann" }
+  ],
 
   /* Modal Split: Anteil an allen Wegen in Prozent (MiD, Anlage 1 S. 7, 10, 12).
      "staedte" = bundesweite Regiopolen und Grossstaedte (der Raumtyp, zu dem
@@ -202,15 +226,16 @@ window.MOBILITAET_DATEN = {
       ln: "Menschen von außerhalb", ld: "Viele Menschen kommen zum Arbeiten nach Ingolstadt. Sie wurden nicht befragt." },
     { n: "Unfallschwerpunkte", d: "Der Bericht nennt Unfallzahlen für die ganze Stadt, aber keine Kreuzungen oder Straßen, an denen sich Unfälle häufen.",
       ln: "Gefährliche Stellen", ld: "Der Bericht sagt nicht, wo die meisten Unfälle passieren." },
-    { n: "Maßnahmen und Kosten", d: "Was gebaut oder geändert wird, steht noch nicht fest. Die Maßnahmen sollen 2027 mit Beteiligung entstehen.",
+    { n: "Maßnahmen und Kosten", d: "Es gibt acht beispielhafte Vorschläge, aber keine Orte, Kosten oder Termine. Die Maßnahmen sollen 2027 mit Beteiligung entstehen.",
       ln: "Was genau gemacht wird", ld: "Das steht noch nicht fest. Darüber wird 2027 gesprochen." }
   ],
 
   quellen: [
-    { text: "Stadt Ingolstadt: Beschlussvorlage V0690/26 mit allen Anlagen (Ratsinformationssystem)", url: "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23451" },
-    { text: "infas, DLR, IVT und infas 360 (2026): Mobilität in Deutschland – Regionalbericht Stadt Ingolstadt, im Auftrag des BMV", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=254780&type=do" },
-    { text: "Planersocietät: Analysebericht zum Mobilitätsplan Ingolstadt 2040+", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=254781&type=do" },
-    { text: "Stadt Ingolstadt: Zielkonzept zum Mobilitätsplan Ingolstadt 2040+", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=254782&type=do" },
+    { text: "Stadt Ingolstadt: Beschlussvorlage V0690/26/1 mit allen Anlagen (Ratsinformationssystem)", url: "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23567" },
+    { text: "Stadt Ingolstadt: erste Fassung der Vorlage, V0690/26", url: "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23451" },
+    { text: "infas, DLR, IVT und infas 360 (2026): Mobilität in Deutschland – Regionalbericht Stadt Ingolstadt, im Auftrag des BMV", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256504&type=do" },
+    { text: "Planersocietät: Analysebericht zum Mobilitätsplan Ingolstadt 2040+", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256505&type=do" },
+    { text: "Stadt Ingolstadt: Zielkonzept zum Mobilitätsplan Ingolstadt 2040+", url: "https://www.ingolstadt.de/sessionnet/getfile.php?id=256506&type=do" },
     { text: "Verordnung (EU) 2024/1679 über das transeuropäische Verkehrsnetz", url: "https://eur-lex.europa.eu/eli/reg/2024/1679/oj" }
   ]
 };

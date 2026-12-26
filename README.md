@@ -478,11 +478,22 @@ verbinden und die Baustellen keine Kontaktadresse enthalten. Die Lärmkarte des
 Landesamts für Umwelt ist nicht eingebunden: Der Dienst liefert nur ein
 Kartenbild und an Hausadressen überwiegend keinen Wert.
 
+### Stand ohne TOP-Nummer
+
+Anträge, Stellungnahmen und überarbeitete Vorlagen stehen im Beratungsweg des
+Ratsinfoportals ohne Nummer („TOP öffentlich - Entscheidung“). Bis zum 26.12.2026
+übersprang `parse_beratungen` diese Zeilen, und 264 Einträge standen als „Nur
+besprochen, nichts entschieden“ im Feed. Liegt die letzte Beratung mehr als 180
+Tage zurück und war sie nur eine Vorberatung, heißt der Stand „Vorberaten, Ausgang
+unbekannt“ statt „Noch offen“.
+
 ### Mobilitätsplan (`mobilitaet.html`)
 
 Kein Skript: `data/mobilitaet.js` (window.MOBILITAET_DATEN) ist von Hand gepflegt.
-Quelle ist die Beschlussvorlage V0690/26 mit drei Anlagen (MiD 2023
-Regionalbericht, Analysebericht zum Mobilitätsplan Ingolstadt 2040+, Zielkonzept).
+Quelle ist die Beschlussvorlage V0690/26/1 mit vier Anlagen (MiD 2023
+Regionalbericht, Analysebericht zum Mobilitätsplan Ingolstadt 2040+, Zielkonzept,
+Maßnahmenvorschläge). Sie ersetzt die V0690/26; was sich geändert hat, steht unter
+`ziele.geaendert`.
 
 - Hinter jeder Zahl steht in der Datei die Seite der Anlage. Werte aus Grafiken
   und Tabellen (Bezirke, Teilräume, Ziele, Wünsche) sind am gerenderten Seitenbild

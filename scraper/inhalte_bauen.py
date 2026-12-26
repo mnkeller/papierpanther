@@ -457,14 +457,14 @@ SEITEN = [
                "Schwächen haben, Unfallzahlen, frühere Ziele und Stand heute, Wünsche aus der Online-Befragung.",
          kann="Verkehrsmittel je Bezirk vergleichen; Termine der Beratung; Zieltabelle; Liste dessen, was die Berichte offen lassen.",
          grafik="Szene „mobilitaet“ (Karte der Bezirke und eine Straße, deren Spuren so breit sind wie die Anteile).",
-         quellen="Beschlussvorlage V0690/26 der Stadt Ingolstadt mit Anlagen: MiD 2023 Regionalbericht (infas u. a. im Auftrag "
+         quellen="Beschlussvorlage V0690/26/1 der Stadt Ingolstadt mit Anlagen: MiD 2023 Regionalbericht (infas u. a. im Auftrag "
                  "des BMV), Analysebericht (Planersocietät), Zielkonzept. Zahlen übernommen, Diagramme eigene Darstellung; "
                  "keine Abbildungen aus den Berichten verwenden.",
          vorsicht="Bezirkswerte beruhen teils auf unter 100 Fällen; Mailing (61 % zu Fuß) nicht als Schlagzeile. Süd fehlt. "
                   "Fahrer und Mitfahrer je Bezirk passen nicht zum Stadtwert, deshalb nur die Summe nennen. Einpendler sind "
                   "nicht befragt. Vergleich 2017/2023 nur bedingt möglich. Online-Befragung nicht repräsentativ. "
-                  "Erklären, nicht bewerten: Der Plan ist noch nicht beschlossen, Maßnahmen gibt es noch keine.",
-         ideen="„8 von 100 Wegen mit dem Bus“; „So ist dein Bezirk unterwegs“; was am 10.12. beschlossen wird; "
+                  "Erklären, nicht bewerten: Der Plan ist nicht fertig. Das Ergebnis der Sitzung am 10.12.2026 ist nicht bekannt, die acht Maßnahmen sind nur Beispiele.",
+         ideen="„8 von 100 Wegen mit dem Bus“; „So ist dein Bezirk unterwegs“; was sich an den Zielen vor dem 10.12. geändert hat; "
                "frühere Ziele und Stand heute."),
     dict(href="wege.html", titel="Deine 15 Minuten",
          worum="Was man von einem Punkt in 5, 10 und 15 Minuten zu Fuß erreicht, für fünf Personen und unter Nacht- "

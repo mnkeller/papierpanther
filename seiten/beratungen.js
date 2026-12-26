@@ -358,6 +358,10 @@
         text = leicht ? 'Das Ergebnis steht bald im Protokoll.' + (d ? ' (Sitzung: ' + d + ')' : '')
                       : 'Ergebnis kommt mit dem Protokoll' + (d ? ' (Sitzung am ' + d + ')' : '');
       }
+    } else if (e.stand === 'Vorberaten, Ausgang unbekannt') {
+      klasse += 'info';
+      text = leicht ? 'Darüber wurde gesprochen' + (d ? ' (' + d + ')' : '') + '. Wie es ausging, wissen wir nicht.'
+                    : 'Vorberaten' + (d ? ' am ' + d : '') + ', eine Entscheidung haben wir nicht gefunden';
     } else if (e.stand === 'Im Bezirksausschuss behandelt') {
       /* Zu BZA-Punkten gibt es keine Vorlage und kein ausgelesenes Protokoll.
          Ob der Ausschuss etwas beschlossen hat (Buergerhaushalt, Antrag an
@@ -1410,7 +1414,7 @@
         var li = el('li');
         li.appendChild(el('span', 'weg-rolle', s.rolle));
         li.appendChild(document.createTextNode(
-          ' · ' + s.datum_anzeige + ' · ' + s.gremium + ' · TOP ' + s.top_nr
+          ' · ' + s.datum_anzeige + ' · ' + s.gremium + (s.top_nr ? ' · TOP ' + s.top_nr : '')
         ));
         if (s.sitzung_url) {
           var wl = el('a', 'weg-link', txt('quelleSitzung'));
