@@ -831,15 +831,7 @@ def main():
         json.dump(ausgabe, f, ensure_ascii=False, indent=2)
     print(f"Geschrieben: {ziel}")
 
-    # Die Daten liegen als eigene Skriptdatei neben der Seite, nicht mehr in ihr.
-    # Bewusst .js mit window.FEED statt .json per fetch(): ein klassisches
-    # <script src> laedt auch ueber file://, fetch() nicht. Damit laesst sich
-    # index.html weiterhin per Doppelklick oeffnen, ohne Webserver.
-    js_pfad = os.path.join(DATEN_VZ, "feed.js")
-    with open(js_pfad, "w", encoding="utf-8") as f:
-        f.write("/* Automatisch erzeugt von scraper/feed_bauen.py — nicht haendisch aendern. */\n")
-        f.write("window.FEED = " + json.dumps(ausgabe, ensure_ascii=False) + ";\n")
-    print(f"Geschrieben: {js_pfad} ({os.path.getsize(js_pfad) // 1024} KB)")
+    feed_js_schreiben(ausgabe)
     fabrik_js_schreiben(ausgabe)
     # Die Startseite laedt nur diesen kleinen Auszug, nicht die ganze feed.js.
     from titelseite_bauen import schreiben as titelseite_schreiben
@@ -914,6 +906,61 @@ def main():
         f"\n  {len(unkuratiert)} oeffentliche TOPs sind noch nicht aufbereitet "
         f"— 'python3 entwuerfe_bauen.py' erzeugt Vorschlaege dafuer."
     )
+
+
+# Felder, die erst beim Aufklappen einer Karte gebraucht werden. Sie stehen in
+# data/feed-details.js; die Seite laedt die Datei beim ersten Aufklappen.
+FEED_DETAILS = ("dokumente", "beratungsweg", "beschluss")
+# Felder, die keine Seite im Browser benutzt. In feed.json stehen sie weiter.
+FEED_NUR_JSON = ("auftritte", "thema")
+FEED_LISTEN = ("lebenslage", "bezirk", "ebene", "anlass", "ort")
+FEED_TEXTE = ("klartext_titel", "klartext", "klartext_titel_leicht", "klartext_leicht", "stand", "stand_datum",
+              "niederschrift_url", "top_nr", "vorlage", "vorlage_url", "antragsteller", "sitzung_kennung", "sitzung_url")
+
+
+def feed_js_teilen(ausgabe):
+    """(Liste, Details): der Inhalt von feed.js und feed-details.js.
+
+    Leere Felder fallen weg, ebenso ein amtlicher Titel, der dem Klartext-Titel
+    gleicht. feed.js setzt sie nach dem Laden wieder ein (FEED_NACHSATZ)."""
+    liste, details = [], {}
+    for e in ausgabe["eintraege"]:
+        kurz = {k: v for k, v in e.items() if k not in FEED_NUR_JSON and k not in FEED_DETAILS and v not in ("", [], None, False)}
+        if kurz.get("amtlicher_titel") == e["klartext_titel"]:
+            del kurz["amtlicher_titel"]
+        if e.get("beschluss"):
+            kurz["beschluss"] = True
+        liste.append(kurz)
+        mehr = {k: e[k] for k in FEED_DETAILS if e.get(k)}
+        if mehr:
+            details[e["ref"]] = mehr
+    return {**ausgabe, "eintraege": liste}, details
+
+
+FEED_NACHSATZ = """window.FEED.eintraege.forEach(function (e) {
+  %s.forEach(function (k) { if (!e[k]) e[k] = []; });
+  %s.forEach(function (k) { if (!e[k]) e[k] = ""; });
+  if (!e.amtlicher_titel) e.amtlicher_titel = e.klartext_titel;
+});
+""" % (json.dumps(FEED_LISTEN), json.dumps(FEED_TEXTE))
+
+
+def feed_js_schreiben(ausgabe):
+    """data/feed.js und data/feed-details.js.
+
+    Bewusst .js mit window.FEED statt .json per fetch(): ein klassisches
+    <script src> laedt auch ueber file://, fetch() nicht. Damit laesst sich die
+    Seite weiterhin per Doppelklick oeffnen, ohne Webserver."""
+    liste, details = feed_js_teilen(ausgabe)
+    kopf = "/* Automatisch erzeugt von scraper/feed_bauen.py — nicht haendisch aendern. */\n"
+    for name, inhalt in (
+        ("feed.js", "window.FEED = " + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";\n" + FEED_NACHSATZ),
+        ("feed-details.js", "window.FEED_DETAILS = " + json.dumps(details, ensure_ascii=False, separators=(",", ":")) + ";\n"),
+    ):
+        pfad = os.path.join(DATEN_VZ, name)
+        with open(pfad, "w", encoding="utf-8") as f:
+            f.write(kopf + inhalt)
+        print(f"Geschrieben: {pfad} ({os.path.getsize(pfad) // 1024} KB)")
 
 
 def fabrik_js_schreiben(ausgabe):

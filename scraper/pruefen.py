@@ -923,6 +923,22 @@ def p_oberflaeche(feed):
         fehlt(f"{len(ohne)} Eintraege ohne 'ebene'/'duenn': {ohne[:3]}")
 
 
+def p_feed_js(feed):
+    """data/feed.js und data/feed-details.js muessen zu feed.json passen, sonst
+    zeigt die Liste einen anderen Stand als die Daten (feed_bauen.py laeuft)."""
+    from feed_bauen import FEED_DETAILS, FEED_NACHSATZ, feed_js_teilen
+    liste, details = feed_js_teilen(feed)
+    for name, soll in (("feed.js", liste), ("feed-details.js", details)):
+        with open(os.path.join(DATEN_VZ, name), encoding="utf-8") as f:
+            text = f.read().split(" = ", 1)[1].replace(";\n" + FEED_NACHSATZ, "").rstrip(";\n")
+        if json.loads(text) != soll:
+            fehlt(f"data/{name} passt nicht zu feed.json: feed_bauen.py laufen lassen")
+    for e in feed["eintraege"]:
+        for k in FEED_DETAILS:
+            if e.get(k) and details[e["ref"]].get(k) != e[k]:
+                fehlt(f"feed-details.js: {e['ref']} verliert {k}")
+
+
 def p_titelseite(feed):
     """Die Startseite (index.html) zeigt eine redaktionelle Auswahl aus
     data/titelseite.json. Zusicherungen:
@@ -1079,6 +1095,7 @@ def main():
     p_orte(feed)
     p_oberflaeche(feed)
     p_titelseite(feed)
+    p_feed_js(feed)
     p_portal(feed)
     gruende = p_abdeckung(roh, feed["eintraege"])
 

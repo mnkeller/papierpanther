@@ -1492,8 +1492,8 @@
     kacheln.push({
       label: t("Ausgaben " + jahr, "So viel gibt die Stadt " + jahr + " aus"),
       wert: mio(ausgaben),
-      unter: einw ? t("Rund " + zahl(Math.round(ausgaben / einw / 10) * 10) + " € je Einwohnerin und Einwohner.",
-        "Das sind etwa " + zahl(Math.round(ausgaben / einw / 10) * 10) + " € für jede Person in Ingolstadt.") : "",
+      unter: einw ? t("Rund " + zahl(Math.round(ausgaben / einw)) + " € je Einwohnerin und Einwohner.",
+        "Das sind etwa " + zahl(Math.round(ausgaben / einw)) + " € für jede Person in Ingolstadt.") : "",
     });
     kacheln.push({
       label: t("Lücke im laufenden Betrieb", "So viel Geld fehlt"),

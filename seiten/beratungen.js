@@ -1231,6 +1231,35 @@
     });
   }
 
+  /* Dokumente, Beratungsweg und Beschlusstexte liegen in data/feed-details.js
+     und kommen erst, wenn jemand die erste Karte aufklappt. */
+  var detailsLaden = null;
+  function ladeDetails() {
+    detailsLaden = detailsLaden || new Promise(function (gut, schlecht) {
+      var sk = document.createElement('script');
+      sk.src = 'data/feed-details.js?v=' + daten.feed_gebaut_am;
+      sk.onload = gut;
+      sk.onerror = function () { detailsLaden = null; schlecht(); };
+      document.head.appendChild(sk);
+    });
+    return detailsLaden;
+  }
+  function beimAufklappen(det, body, bauen) {
+    var fertig = false;
+    det.addEventListener('toggle', function () {
+      if (!det.open || fertig) return;
+      body.textContent = leicht ? 'Bitte warten …' : 'Lade …';
+      ladeDetails().then(function () { return true; }, function () { return false; }).then(function (ok) {
+        if (fertig) return;
+        body.textContent = '';
+        if (ok) fertig = true;
+        else body.appendChild(el('p', null, leicht ? 'Das Laden hat nicht geklappt. Klappen Sie noch einmal auf.'
+          : 'Dokumente und Beratungsweg ließen sich nicht laden. Klappen Sie noch einmal auf, um es erneut zu versuchen.'));
+        bauen((ok && window.FEED_DETAILS[body.dataset.ref]) || {});
+      });
+    });
+  }
+
   function karte(e) {
     var c = el('article', 'card' + (e.quelle !== 'stadt' ? ' quelle-' + e.quelle : ''));
 
@@ -1274,7 +1303,10 @@
     if (e.beschluss) {
       var bd = el('details', 'beschluss-original');
       bd.appendChild(el('summary', null, txt('beschlussOriginalLabel')));
-      bd.appendChild(el('p', null, e.beschluss.text));
+      var bt = el('div');
+      bt.dataset.ref = e.ref;
+      bd.appendChild(bt);
+      beimAufklappen(bd, bt, function (d) { if (d.beschluss) bt.appendChild(el('p', null, d.beschluss.text)); });
       c.appendChild(bd);
     }
 
@@ -1353,6 +1385,15 @@
     det.appendChild(sum);
 
     var body = el('div', 'orig-body');
+    body.dataset.ref = e.ref;
+    det.appendChild(body);
+    beimAufklappen(det, body, function (mehr) { originalBody(body, e, mehr); });
+    c.appendChild(det);
+
+    return c;
+  }
+
+  function originalBody(body, e, mehr) {
     body.appendChild(el('span', 'orig-label', txt('origLabelTitel')));
     body.appendChild(el('div', 'orig-title', e.amtlicher_titel));
 
@@ -1362,10 +1403,10 @@
     }
 
     /* Beratungsweg: welches Gremium wann und in welcher Rolle befasst war */
-    if (e.beratungsweg && e.beratungsweg.length) {
+    if (mehr.beratungsweg) {
       body.appendChild(el('span', 'orig-label', txt('origLabelWeg')));
       var weg = el('ol', 'weg');
-      e.beratungsweg.forEach(function (s) {
+      mehr.beratungsweg.forEach(function (s) {
         var li = el('li');
         li.appendChild(el('span', 'weg-rolle', s.rolle));
         li.appendChild(document.createTextNode(
@@ -1411,17 +1452,13 @@
       neuerTabHinweis(a2);
       links.appendChild(a2);
     }
-    e.dokumente.forEach(function (d) {
+    (mehr.dokumente || []).forEach(function (d) {
       var a = el('a', 'quelle-link', d.titel);
       a.href = d.url; a.target = '_blank'; a.rel = 'noopener';
       neuerTabHinweis(a);
       links.appendChild(a);
     });
     body.appendChild(links);
-    det.appendChild(body);
-    c.appendChild(det);
-
-    return c;
   }
 
   /* Eine kompakte Karte fuer alle "duennen" Eintraege einer Sitzung (nur
