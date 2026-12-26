@@ -1,4 +1,9 @@
-/* Deine 15 Minuten — Erreichbarkeitskarte (wege.html), Blick 1 „Mein Punkt“.
+/* Deine 15 Minuten — Erreichbarkeitskarte (wege.html).
+
+   Die Seite beantwortet zuerst eine Frage: Was erreiche ich von hier? Zahl,
+   Karte und Liste zeigen dasselbe in denselben drei Farben (RINGE). Alles
+   Weitere (Personen im Vergleich, Bezirke, neuer Ort) oeffnet sich erst auf
+   Wunsch auf derselben Karte, siehe zeigeBlick().
 
    Die Wegsuche laeuft hier im Browser auf data/wege-netz.js: Jede Person hat
    eigene Kantengewichte, die bei jedem Umschalten neu berechnet werden.
@@ -6,6 +11,7 @@
    Browser, die Karte kommt aus karten/ingolstadt.pmtiles von derselben Domain.
    Plan und Herkunft der Werte: WEGE-KARTE-PLAN.md, Abschnitt 4. */
 import * as maplibregl from './vendor/maplibre-gl/maplibre-gl.mjs';
+import { zeichenSvg, zeichenBild } from './wege-zeichen.js';
 
 /* ------------------------------------------------------------- Konstanten
    Werte je Person und Bedingung stehen in data/wege-personen.json (von Hand
@@ -32,16 +38,17 @@ const NAMEN_LEICHT = {
   cafe: 'Café', sehenswuerdigkeit: 'Sehens-Wertes', hotel: 'Hotel', trinkwasser: 'Trink-Wasser', treff: 'Treff-Punkt',
   drogerie: 'Drogerie', kino: 'Kino', fitness: 'Fitness-Studio', leihrad: 'Leih-Fahrrad',
 };
-const ALPHA_STUFEN = [0.3, 0.2, 0.22];    // Einzelansicht: 5, 10, 15 Minuten, liegen uebereinander
+/* Drei Farben von nah nach weit, fuer jede Person und Verkehrsart gleich. Dieselben Werte stehen als
+   --r5, --r10, --r15 in wege.html. f: Flaeche, s: Zeichen darauf */
+const RINGE = [{ f: '#74356a', s: '#ffffff' }, { f: '#a9689d', s: '#ffffff' }, { f: '#dcb9d5', s: '#3d1737' }];
+const ALPHA_RING = 0.74;   // die Flaeche liegt unter den Strassen, darf also kraeftig sein
 const ALPHA_SCHICHT = 0.36;               // Schichtbild: Fläche (die oberste Schicht deckt)
 const ALPHA_RAND = 0.9;                   // Schichtbild: Rand jeder Fläche in ihrer Farbe
 const BUS_STUFEN_MIN = [10, 20, 30];      // Mit Bus: Ringe
 const BUS_WARTEN_MAX_MIN = 10;            // Warten an der Haltestelle: halber Takt, höchstens so viel
-const BUS_FARBE = '#8a5a00';
 const WEIT_RASTER_M = 24, WEIT_RASTER_MAX = 700;   // Raster fuer Bus und Rad, die weiter reichen
 const INSEL_KNOTEN_MIN = WP.allgemein.insel_knoten_min || 0;   // kleinere Netzstuecke: dort rastet niemand ein
 const RAD = (WP.verkehrsarten || {}).rad;   // Rad: schieben_kmh, treppe_s, nacht, hitze (gilt Bedingung auch auf dem Rad?)
-const RAD_FARBE = '#4f7a1f';
 
 /* ------------------------------------------------------- Einfache Sprache */
 const LS_KEY_LEICHT = 'papierpanther-leichte-sprache';
@@ -353,7 +360,7 @@ class Haufen {   // Minimum-Heap fuer (Zeit, Nummer)
    Mit g.kreuzung (Rad) merkt sich jeder Knoten die Kreuzung, an der der beste Weg zuletzt gewartet hat;
    ein weiterer Ampelknoten derselben Kreuzung kostet dann nichts. */
 function sucheKnoten(g, starts, grenze) {
-  const zeit = new Float64Array(nK).fill(Infinity), besucht = [];
+  const zeit = new Float64Array(nK).fill(Infinity), besucht = [], ab = new Int32Array(nK).fill(-1);
   const kr = g.kreuzung, gewartet = kr ? new Int32Array(nK).fill(-1) : null;
   const h = new Haufen();
   const setze = (k, z) => { if (z < zeit[k] && z <= grenze) { zeit[k] = z; h.rein(z, k); } };
@@ -372,12 +379,13 @@ function sucheKnoten(g, starts, grenze) {
       const warten = kr && kr[m] >= 0 && gewartet[k] === kr[m] ? 0 : g.knoten[m];
       const nz = z + (hin ? g.kante : g.kanteR)[kante] + warten;
       if (nz < zeit[m] && nz <= grenze) {
-        zeit[m] = nz; h.rein(nz, m);
+        zeit[m] = nz; ab[m] = k; h.rein(nz, m);
         if (kr) gewartet[m] = kr[m] >= 0 ? kr[m] : gewartet[k];
       }
     }
   }
-  return { zeit, besucht };
+  const weg = (k) => { const aus = []; for (; k >= 0; k = ab[k]) aus.push(k); return aus.reverse(); };   // Knoten vom Start bis k
+  return { zeit, besucht, weg };
 }
 
 /* Dijkstra ueber gerichtete Kanten mit Strassenseite (Kind). Haupt- und
@@ -388,12 +396,12 @@ function sucheKnoten(g, starts, grenze) {
    Zustand: (Kante, Richtung, Seite), Seite 0 links, 1 rechts, 2 frei/abseits.
    Ein Start an einem Knoten (Haltestelle) laeuft mit freier Seite los. */
 function sucheKanten(g, starts, grenze) {
-  const zs = new Float64Array(6 * nE).fill(Infinity);
+  const zs = new Float64Array(6 * nE).fill(Infinity), ab = new Int32Array(6 * nE).fill(-1), bester = new Int32Array(nK).fill(-1);
   const zeit = new Float64Array(nK).fill(Infinity), besucht = [];
   const h = new Haufen();
-  const rein = (e, rueck, sei, z) => {   // rueck 0: bei nach[e] angekommen, 1: bei von[e]
+  const rein = (e, rueck, sei, z, her = -1) => {   // rueck 0: bei nach[e] angekommen, 1: bei von[e]
     const s = (2 * e + rueck) * 3 + sei;
-    if (z < zs[s] && z <= grenze) { zs[s] = z; h.rein(z, s); }
+    if (z < zs[s] && z <= grenze) { zs[s] = z; ab[s] = her; h.rein(z, s); }
   };
   for (const st of starts) {
     if (st.k !== undefined) {
@@ -415,7 +423,7 @@ function sucheKanten(g, starts, grenze) {
     const z = h.raus(), s = h.zuletzt;
     if (z > zs[s]) continue;
     const sei = s % 3, ed = (s - sei) / 3, e = ed >> 1, n = ed & 1 ? von[e] : nach[e], vor = anderes(e, n);
-    if (z < zeit[n]) { if (zeit[n] === Infinity) besucht.push(n); zeit[n] = z; }
+    if (z < zeit[n]) { if (zeit[n] === Infinity) besucht.push(n); zeit[n] = z; bester[n] = s; }
     const te = TYPEN[typ[e]], knotenFrei = GESICHERT.has(querungKnoten[n]);
     for (let i = adjStart[n]; i < adjStart[n + 1]; i++) {
       const f = adjKante[i];
@@ -437,10 +445,15 @@ function sucheKanten(g, starts, grenze) {
       } else if (!frei && sei !== 2 && seite(vor, n, kx[m], ky[m]) !== sei) {
         continue;                                                  // Abbiegen auf die andere Strassenseite
       }
-      rein(f, von[f] === n ? 0 : 1, neu, nz + g.knoten[m]);
+      rein(f, von[f] === n ? 0 : 1, neu, nz + g.knoten[m], s);
     }
   }
-  return { zeit, besucht };
+  const weg = (k) => {
+    const aus = [];
+    for (let z = bester[k]; z >= 0; z = ab[z]) { const ed = (z - z % 3) / 3; aus.push(ed & 1 ? von[ed >> 1] : nach[ed >> 1]); }
+    return aus.reverse();
+  };
+  return { zeit, besucht, weg };
 }
 
 function naechsteOrte(g, zeit, ziele, ohne, grenze = STUFEN_MIN[2] * 60) {
@@ -607,35 +620,29 @@ const hexRGB = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
    damit der Rand nicht in Zellstufen erscheint. Grosse Raster (Bus) nur doppelt. */
 const ROH = document.createElement('canvas');
 function aufLeinwand(leinwand, bild, n) {
-  const faktor = n > 400 ? 2 : 3;
+  const faktor = n > 400 ? 2 : 4;
   ROH.width = n; ROH.height = n;
   ROH.getContext('2d').putImageData(bild, 0, 0);
   leinwand.width = n * faktor; leinwand.height = n * faktor;
   const ctx = leinwand.getContext('2d');
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  ctx.filter = 'blur(' + faktor * 0.6 + 'px)';
+  ctx.filter = 'blur(' + faktor * 0.45 + 'px)';
   ctx.drawImage(ROH, 0, 0, leinwand.width, leinwand.height);
   ctx.filter = 'none';
 }
 
-/* Schichten von unten nach oben ueber einander legen (Alpha-Mischung). */
-function male(leinwand, schichten, n) {
-  const bild = new ImageData(n, n), d = bild.data;
-  const r = new Float32Array(n * n), gg = new Float32Array(n * n), b = new Float32Array(n * n), a = new Float32Array(n * n);
-  for (const s of schichten) {
-    const [cr, cg, cb] = hexRGB(s.farbe), al = s.alpha;
-    for (let c = 0; c < n * n; c++) {
-      if (!s.maske[c]) continue;
-      const neu = al + a[c] * (1 - al);
-      r[c] = (cr * al + r[c] * a[c] * (1 - al)) / neu;
-      gg[c] = (cg * al + gg[c] * a[c] * (1 - al)) / neu;
-      b[c] = (cb * al + b[c] * a[c] * (1 - al)) / neu;
-      a[c] = neu;
-    }
-  }
-  for (let c = 0; c < n * n; c++) {
-    if (!a[c]) continue;
-    d[4 * c] = r[c]; d[4 * c + 1] = gg[c]; d[4 * c + 2] = b[c]; d[4 * c + 3] = Math.round(a[c] * 255);
+/* Drei Ringe: Jede Zelle bekommt die Farbe der innersten Stufe, dazwischen ein weisser Strich.
+   masken von innen nach aussen (5, 10, 15 Minuten). */
+function maleRinge(leinwand, masken, n) {
+  const bild = new ImageData(n, n), d = bild.data, stufe = new Uint8Array(n * n);
+  for (let c = 0; c < n * n; c++) stufe[c] = masken[0][c] ? 1 : masken[1][c] ? 2 : masken[2][c] ? 3 : 0;
+  const farben = RINGE.map((r) => hexRGB(r.f));
+  for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) {
+    const c = j * n + i, k = stufe[c];
+    if (!k) continue;
+    const rand = [stufe[c - 1], stufe[c + 1], stufe[c - n], stufe[c + n]].some((x) => x === 0 || x > k);
+    const f = rand ? [255, 255, 255] : farben[k - 1];
+    d[4 * c] = f[0]; d[4 * c + 1] = f[1]; d[4 * c + 2] = f[2]; d[4 * c + 3] = Math.round((rand ? 0.85 : ALPHA_RING) * 255);
   }
   aufLeinwand(leinwand, bild, n);
 }
@@ -780,7 +787,10 @@ function adressVorschlaege(eingabe) {
 /* ------------------------------------------------------------- Zustand */
 const zustand = {
   start: { lat: START.lat, lon: START.lon, name: START.name },
-  ansicht: 'eine', person: 'erwachsene', bed: { nacht: false, hitze: false },
+  ansicht: 'eine',   // eine (mein Punkt), alle (Personen im Vergleich), bezirk
+  neuerOrt: false,   // Blick „Ein neuer Ort“: gleiche Rechnung wie „eine“, andere Bedienung
+  detail: null,      // Kategorie, deren Kachel aufgeklappt ist
+  person: 'erwachsene', bed: { nacht: false, hitze: false },
   bezirk: { person: 'aeltere', kat: 'apotheke', luecken: false, nr: null },
   art: 'fuss',   // Verkehrsart in der Einzelansicht: fuss, bus (zu Fuss und mit Bus) oder rad
   bus: { fenster: 'mo_frueh' },
@@ -828,8 +838,8 @@ function rechne() {
       letztes = { fehler: true, bez };
     } else {
       const masken = stufenMasken(r.raster, STUFEN_MIN.map((m) => m * 60), r.startZelle);
-      male(leinwand, masken.slice().reverse().map((m, k) => ({ maske: m, farbe: RAD_FARBE, alpha: ALPHA_STUFEN[2 - k] })), r.raster.n);
-      letztes = { bez, raster: r.raster, g: r.g, zeit: r.such.zeit, orte: naechsteOrte(r.g, r.such.zeit, zieleVon(zustand.person)), rad: true };
+      maleRinge(leinwand, masken, r.raster.n);
+      letztes = { bez, raster: r.raster, g: r.g, zeit: r.such.zeit, weg: r.such.weg, orte: naechsteOrte(r.g, r.such.zeit, zieleVon(zustand.person)), rad: true };
     }
   } else if (zustand.ansicht === 'eine') {
     const r = rechnePerson(zustand.person, sx, sy);
@@ -838,16 +848,15 @@ function rechne() {
     } else if (artJetzt() === 'bus') {
       const rb = rechneBus(zustand.person, sx, sy), ziele = zieleVon(zustand.person);
       const masken = stufenMasken(rb.raster, BUS_STUFEN_MIN.map((m) => m * 60), rb.startZelle, true);
-      male(leinwand, masken.slice().reverse().map((m, k) => ({ maske: m, farbe: BUS_FARBE, alpha: ALPHA_STUFEN[2 - k] })), rb.raster.n);
+      maleRinge(leinwand, masken, rb.raster.n);
       const ziel = (zeit, o) => Math.min(...o[3].map((k, j) => zeit[k] + o[4][j] / rb.g.v));
       letztes = { bez, raster: rb.raster, g: r.g, zeit: r.such.zeit, orte: naechsteOrte(r.g, r.such.zeit, ziele),
         bus: { orte: naechsteOrte(rb.g, rb.zeit, ziele, undefined, BUS_STUFEN_MIN[2] * 60), genutzt: rb.genutzt,
           grosse: (ORTE.grosse_ziele || []).map((o) => ({ name: o[0], fuss: ziel(rb.fuss, o), bus: ziel(rb.zeit, o) })) } };
     } else {
       const masken = stufenMasken(r.raster, STUFEN_MIN.map((m) => m * 60));
-      const farbe = PERSONEN[zustand.person].farbe;
-      male(leinwand, masken.slice().reverse().map((m, k) => ({ maske: m, farbe, alpha: ALPHA_STUFEN[2 - k] })), N);
-      letztes = { bez, raster: r.raster, g: r.g, zeit: r.such.zeit, orte: naechsteOrte(r.g, r.such.zeit, zieleVon(zustand.person)) };
+      maleRinge(leinwand, masken, N);
+      letztes = { bez, raster: r.raster, g: r.g, zeit: r.such.zeit, weg: r.such.weg, orte: naechsteOrte(r.g, r.such.zeit, zieleVon(zustand.person)) };
     }
   } else {
     const schichten = [];
@@ -880,151 +889,236 @@ const esc = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({ '&':
 const katName = (kat) => (leicht ? NAMEN_LEICHT[kat] : KAT[kat].name);
 const personName = (p) => t(PERSONEN[p].name, PERSONEN[p].name_l);
 
+const KURZ = { erwachsene: ['Erwachsene', 'Erwachsene'], kind: ['Kind', 'Kind'], aeltere: ['Ältere', 'Ältere'], rollstuhl: ['Rollstuhl', 'Rollstuhl'], besucher: ['Besuch', 'Besuch'] };
+const WER = {   // „… erreichen Erwachsene von hier in 15 Minuten“
+  erwachsene: 'erreichen Erwachsene', kind: 'erreicht ein Kind', aeltere: 'erreicht eine ältere Person',
+  rollstuhl: 'erreicht man mit Rollstuhl oder Kinderwagen',
+};
+/* Die Blicke neben „mein Punkt“: Ueberschrift und ein Satz */
+const BLICKE = {
+  alle: [['Wer kommt wie weit?', 'Dieselben 15 Minuten zu Fuß, fünf verschiedene Reichweiten.'], ['Wer kommt wie weit?', 'Alle gehen 15 Minuten zu Fuß.']],
+  bezirk: [['Welchem Bezirk fehlt was?', 'So viele Menschen erreichen das Ziel in 15 Minuten zu Fuß.'], ['Wo fehlt etwas?', 'So viele Menschen kommen in 15 Minuten zu Fuß hin.']],
+  neu: [['Was würde ein neuer Ort ändern?', 'Wählen Sie, was dazukommen soll, und tippen Sie auf die Karte. Die Punkte zeigen, was es schon gibt.'],
+    ['Was wäre mit einem neuen Ort?', 'Wählen Sie etwas aus. Tippen Sie dann auf die Karte. Die Punkte zeigen, was es schon gibt.']],
+};
+const blickJetzt = () => (zustand.neuerOrt ? 'neu' : zustand.ansicht);
+
 function zeigePanel() {
-  const r = letztes;
-  $('start-ort').textContent = zustand.start.name || t('Gewählter Punkt', 'Ihr Punkt');
-  $('start-bezirk').textContent = r.bez
-    ? t('Bezirk ' + r.bez.bezname, 'Stadt-Bezirk ' + r.bez.bezname)
-    : t('außerhalb der Stadtbezirke', 'nicht in Ingolstadt');
-  const ans = zustand.ansicht;
-  $('einzel').hidden = ans !== 'eine';
-  $('schicht').hidden = ans !== 'alle';
-  $('bezirk-ansicht').hidden = ans !== 'bezirk';
-  $('start-block').hidden = ans === 'bezirk';
-  $('bed-block').hidden = ans === 'bezirk';
-  document.querySelectorAll('[data-ansicht]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ansicht === ans ? 'true' : 'false'));
-  if (ans === 'eine') zeigeListe(); else if (ans === 'alle') zeigeSchichten();
-  const rad = ans === 'eine' && artJetzt() === 'rad';
+  const blick = blickJetzt();
+  $('ergebnis').hidden = blick !== 'eine';
+  $('modus-kopf').hidden = blick === 'eine';
+  $('einzel').hidden = blick !== 'eine';
+  $('schicht').hidden = blick !== 'alle';
+  $('neu-block').hidden = blick !== 'neu';
+  $('bezirk-ansicht').hidden = blick !== 'bezirk';
+  $('wahl-block').hidden = blick !== 'eine' && blick !== 'neu';
+  $('bed-block').hidden = blick === 'bezirk';
+  $('art-bus').hidden = blick === 'neu';   // der neue Ort rechnet zu Fuss oder mit dem Rad
+  $('hbf').hidden = !(blick === 'eine' && zustand.person === 'besucher');
+  if (blick !== 'eine') [$('modus-titel').textContent, $('modus-text').textContent] = BLICKE[blick][leicht ? 1 : 0];
+  if (blick === 'eine') { zeigeErgebnis(); zeigeZiele(); zeigeGrosse(); } else if (blick === 'alle') zeigeSchichten();
+  zeigeHinweise();
+}
+
+function zeigeHinweise() {
+  const rad = zustand.ansicht === 'eine' && artJetzt() === 'rad', bus = zustand.ansicht === 'eine' && artJetzt() === 'bus';
+  const p = PERSONEN[zustand.person], B = window.WEGE_BUS;
+  const f = bus && B.fenster.find((x) => x.id === zustand.bus.fenster);
+  $('person-hinweis').innerHTML = rad
+    ? t('Mit dem Rad rechnet die Karte mit ' + zahlDE(p.rad_kmh) + ' km/h. Auf Gehwegen und in Fußgängerzonen wird geschoben.', 'Mit dem Fahrrad: Auf dem Geh-Weg schieben Sie.')
+    : bus ? t('Mit Bus zählen Gehen, Warten und Fahren zusammen, höchstens 30 Minuten. Fahrplan vom ' +
+      f.stichtag.slice(6) + '.' + f.stichtag.slice(4, 6) + '.' + f.stichtag.slice(0, 4) + '.',
+      'Mit dem Bus: Sie gehen zur Halte-Stelle. Sie warten. Sie fahren. Alles zusammen höchstens 30 Minuten.')
+      : zustand.person === 'erwachsene' ? t('Gerechnet mit 5 km/h.', p.warum_l)
+        : t('<strong>' + p.name + '</strong> ' + p.warum + '.', p.warum_l);
   $('bed-hitze').disabled = rad && !RAD.hitze;
   $('hinweis-bed').innerHTML = [
-    rad && !RAD.hitze ? t('Mit dem Rad rechnet die Karte ohne Hitze: Der Umweg über schattige Wege ist eine Regel für Fußgänger.',
-      'Mit dem Rad zählt Hitze hier nicht.') : '',
-    zustand.bed.nacht ? t('Nacht: Ob ein Weg beleuchtet ist, steht nur an etwa 3.200 von 17.000 Wegen. Pfade und Feldwege ohne Angabe gelten als dunkel.',
-      'Nachts: Die Karte weiß oft nicht, ob ein Weg Licht hat.') : '',
-    zustand.bed.hitze && !rad ? t('Hitze: Schatten ist aus Bäumen, Wald und Parks geschätzt; viele Straßenbäume fehlen in OpenStreetMap.',
-      'Hitze: Die Karte schätzt, wo Schatten ist.') : '',
-  ].filter(Boolean).join(' ');
+    rad && !RAD.hitze ? t('Mit dem Rad rechnet die Karte ohne Hitze.', 'Mit dem Rad zählt Hitze hier nicht.') : '',
+    zustand.bed.nacht ? t('Unbeleuchtete Wege zählen anderthalbfach, für das Kind sind sie gesperrt. Ob ein Weg Licht hat, ist nur an etwa 3.200 von 17.000 Wegen eingetragen.',
+      'Wege ohne Licht dauern länger. Die Karte weiß oft nicht, ob ein Weg Licht hat.') : '',
+    zustand.bed.hitze && !rad ? t('Wege ohne Schatten dauern hier länger. Der Schatten ist aus Bäumen, Wald und Parks geschätzt. Trinkwasserbrunnen stehen mit auf der Karte.',
+      'Wege ohne Schatten dauern länger. Die blauen Punkte sind Trink-Wasser.') : '',
+  ].filter(Boolean).join(' ') || t('Dann dauern manche Wege länger.', 'Dann dauern manche Wege länger.');
 }
 
-function zeigeListe() {
-  const ul = $('ziele');
-  ul.innerHTML = '';
-  const r = letztes;
-  // Legende: so dunkel wie die uebereinanderliegenden Stufen auf der Karte
-  const bus = r.bus, stufen = bus ? BUS_STUFEN_MIN : STUFEN_MIN;
-  const [cr, cg, cb] = hexRGB(bus ? BUS_FARBE : r.rad ? RAD_FARBE : PERSONEN[zustand.person].farbe);
-  let a = 0;
-  for (let k = 2; k >= 0; k--) {
-    a = ALPHA_STUFEN[k] + a * (1 - ALPHA_STUFEN[k]);
-    $('leg-' + STUFEN_MIN[k]).style.background = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + a.toFixed(2) + ')';
-    $('txt-legende-' + STUFEN_MIN[k]).textContent = stufen[k] + t(' Min', ' Minuten');
-  }
-  zeigeBus();
-  zeigeRad();
+/* Ziele der Person mit Entfernung, in den Stufen der gewaehlten Verkehrsart.
+   Mit Bus gilt der schnellere Weg, zu Fuss oder mit Bus. */
+function zieleGestuft() {
+  const r = letztes, stufen = r.bus ? BUS_STUFEN_MIN : STUFEN_MIN;
+  return zieleVon(zustand.person).map((kat) => {
+    const a = r.bus ? r.bus.orte[kat] : r.orte[kat];
+    return { kat, a, stufe: a ? stufen.findIndex((m) => a.z <= m * 60 + 1e-6) : -1 };
+  });
+}
+const nachZeit = (x, y) => (x.a ? x.a.z : 1e9) - (y.a ? y.a.z : 1e9);
+
+function zeigeErgebnis() {
+  const r = letztes, ort = zustand.start.name || t('Punkt auf der Karte', 'Ihr Punkt');
+  $('erg-punkte').innerHTML = '';
   if (r.fehler) {
-    const li = document.createElement('li');
-    li.className = 'ziel-fehler';
-    li.textContent = t('Hier ist kein begehbarer Weg in der Nähe. Bitte einen Punkt näher an einer Straße wählen.',
-      'Hier ist kein Weg. Bitte tippen Sie näher an eine Straße.');
-    ul.appendChild(li);
-    $('ziele-summe').textContent = '';
+    $('erg-zahl').textContent = '–';
+    $('erg-von').textContent = '';
+    $('erg-satz').textContent = t('Hier ist kein begehbarer Weg in der Nähe. Bitte näher an eine Straße tippen.', 'Hier ist kein Weg. Bitte tippen Sie näher an eine Straße.');
+    $('erg-ort').textContent = '';
     return;
   }
-  const ziele = zieleVon(zustand.person);
-  let erreicht = 0;
-  for (const kat of ziele) {
-    const a = r.orte[kat];
-    if (a) erreicht++;
-    const li = document.createElement('li');
-    li.className = a ? 'ziel' : 'ziel ziel-fehlt';
-    const name = document.createElement('span');
-    name.className = 'ziel-kat';
-    name.textContent = katName(kat);
-    const was = document.createElement('span');
-    was.className = 'ziel-was';
-    was.textContent = a ? (ORTE.orte[a.oi][1] || katName(kat)) : t('nicht in 15 Min', 'nicht in 15 Minuten');
-    const min = document.createElement('span');
-    min.className = 'ziel-min';
-    min.textContent = a ? minText(a.z) : '–';
-    li.append(name, was, min);
-    if (bus) {
-      const b = bus.orte[kat], m2 = document.createElement('span');
-      m2.className = 'ziel-min ziel-min-2';
-      m2.textContent = b ? minText(b.z) : '–';
-      m2.title = b ? t('mit Bus: ', 'mit Bus: ') + (ORTE.orte[b.oi][1] || katName(kat)) : '';
-      li.appendChild(m2);
+  const alle = zieleGestuft().sort(nachZeit), da = alle.filter((x) => x.a).length;
+  const min = r.bus ? BUS_STUFEN_MIN[2] : STUFEN_MIN[2];
+  const wie = r.bus ? t('mit Bus', 'mit dem Bus') : r.rad ? t('mit dem Rad', 'mit dem Fahrrad') : t('zu Fuß', 'zu Fuß');
+  $('erg-zahl').textContent = da;
+  $('erg-von').textContent = t('von ', 'von ') + alle.length;
+  $('erg-satz').textContent = t(
+    zustand.person === 'besucher' ? 'Zielen für einen Besuch liegen von hier höchstens ' + min + ' Minuten entfernt, gerechnet ' + wie + '.'
+      : 'Zielen des Alltags ' + WER[zustand.person] + ' von hier in ' + min + ' Minuten ' + wie + '.',
+    'Zielen sind nah. Nah heißt: höchstens ' + min + ' Minuten ' + wie + '.');
+  $('erg-punkte').innerHTML = alle.map((x) => (x.a ? '<i style="--f:' + RINGE[x.stufe].f + '"></i>' : '<i class="fehlt"></i>')).join('');
+  const M = (window.WEGE_MITTEL || {})[zustand.person], ohne = !r.bus && !r.rad && !zustand.bed.nacht && !zustand.bed.hitze;
+  $('erg-ort').innerHTML = '<strong>' + esc(ort) + '</strong>' +
+    (r.bez ? t(', Bezirk ', ', Stadt-Bezirk ') + esc(r.bez.bezname) : t(', außerhalb der Stadtbezirke', ', nicht in Ingolstadt')) + '. ' +
+    (M && ohne ? t('Im Stadtmittel sind es ' + zahlDE(M.mittel) + '.', 'In der ganzen Stadt sind es im Schnitt etwa ' + Math.round(M.mittel) + '.') : '');
+}
+
+function zeigeZiele() {
+  const box = $('ziele'), r = letztes;
+  box.innerHTML = '';
+  if (r.fehler) return;
+  const alle = zieleGestuft(), stufen = r.bus ? BUS_STUFEN_MIN : STUFEN_MIN;
+  [0, 1, 2, -1].forEach((k) => {
+    const teil = alle.filter((x) => x.stufe === k).sort(nachZeit);
+    if (!teil.length) return;
+    const band = document.createElement('section');
+    band.className = k < 0 ? 'band fehlt' : 'band';
+    if (k >= 0) { band.style.setProperty('--f', RINGE[k].f); band.style.setProperty('--s', RINGE[k].s); }
+    band.innerHTML = '<h3><i aria-hidden="true"></i>' + (k < 0 ? t('Weiter weg als ' + stufen[2] + ' Minuten', 'Zu weit weg')
+      : t('Bis ' + stufen[k] + ' Minuten', 'Bis ' + stufen[k] + ' Minuten')) + '</h3>';
+    const ul = document.createElement('ul');
+    for (const x of teil) {
+      const li = document.createElement('li'), b = document.createElement('button'), offen = zustand.detail === x.kat;
+      b.type = 'button';
+      b.className = 'ziel';
+      b.dataset.kat = x.kat;
+      b.setAttribute('aria-expanded', offen ? 'true' : 'false');
+      b.innerHTML = '<span class="rund">' + zeichenSvg(x.kat) + '</span><span class="name">' + esc(katName(x.kat)).replace('/', '/<wbr>') + '</span>' +
+        (x.a ? '<span class="min">' + minText(x.a.z) + '</span>' : '');
+      b.addEventListener('click', () => waehleZiel(offen ? null : x.kat));
+      li.appendChild(b);
+      ul.appendChild(li);
+      if (offen) ul.appendChild(detailZeile(x));
     }
-    if (a && kat !== 'trinkwasser' && !r.rad) {   // Was-wäre-wenn rechnet mit Gehminuten
-      const knopf = document.createElement('button');
-      knopf.type = 'button';
-      knopf.className = 'wenn-knopf';
-      knopf.textContent = zustand.wenn === a.oi ? t('Zurück', 'Zurück') : t('Wenn dieser Ort schließt', 'Was ist, wenn er zu macht?');
-      knopf.setAttribute('aria-pressed', zustand.wenn === a.oi ? 'true' : 'false');
-      /* Jede Zeile hat denselben Knopftext; der Ortsname macht ihn fuer
-         Screenreader unterscheidbar. Beginnt mit dem sichtbaren Text. */
-      knopf.setAttribute('aria-label', knopf.textContent + ': ' + (ORTE.orte[a.oi][1] || katName(kat)));
-      knopf.addEventListener('click', () => { zustand.wenn = zustand.wenn === a.oi ? null : a.oi; zeigeListe(); });
-      li.appendChild(knopf);
-      if (zustand.wenn === a.oi) li.appendChild(wennZeile(kat, a));
+    band.appendChild(ul);
+    box.appendChild(band);
+  });
+}
+
+/* Aufgeklappte Kachel: welcher Ort, der Weg dorthin, was ohne ihn waere */
+function detailZeile({ kat, a }) {
+  const r = letztes, li = document.createElement('li');
+  li.className = 'detail';
+  const wo = document.createElement('p'), was = document.createElement('p'), knoepfe = document.createElement('div');
+  wo.className = 'wo'; knoepfe.className = 'knoepfe';
+  const knopf = (text, tun, gedrueckt) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'textknopf'; b.textContent = text;
+    if (gedrueckt !== undefined) b.setAttribute('aria-expanded', gedrueckt ? 'true' : 'false');
+    b.addEventListener('click', tun);
+    knoepfe.appendChild(b);
+  };
+  li.append(wo, was, knoepfe);
+  if (!a) {
+    const min = r.bus ? BUS_STUFEN_MIN[2] : STUFEN_MIN[2];
+    wo.textContent = katName(kat);
+    was.textContent = t('In ' + min + ' Minuten ist von hier kein Eintrag dieser Art zu erreichen. Orte, die in OpenStreetMap fehlen, kennt die Karte nicht.',
+      'Das ist hier nicht in der Nähe. Manche Orte fehlen auf der Karte.');
+    if (kat !== 'trinkwasser') {
+      knopf(t('Wem fehlt das noch?', 'Wo fehlt das noch?'), () => {
+        zustand.bezirk = { ...zustand.bezirk, person: zustand.person, kat, luecken: false };
+        zeigeBlick('bezirk');
+      });
+      if (kat !== 'haltestelle') knopf(t('Hier einen neuen Ort ausprobieren', 'Einen neuen Ort ausprobieren'), () => { zustand.neu.kat = kat; zeigeBlick('neu'); });
     }
-    ul.appendChild(li);
+    return li;
   }
-  $('ziele-summe').textContent = r.rad ? t(
-    erreicht + ' von ' + ziele.length + ' Zielen liegen in 15 Minuten mit dem Rad (' + personName(zustand.person) + ').',
-    erreicht + ' von ' + ziele.length + ' Zielen sind nah. Nah heißt: in 15 Minuten mit dem Rad.') : t(
-    erreicht + ' von ' + ziele.length + ' Zielen liegen in 15 Minuten (' + personName(zustand.person) + ').',
-    erreicht + ' von ' + ziele.length + ' Zielen sind nah. Nah heißt: in 15 Minuten zu Fuß.');
+  wo.textContent = ORTE.orte[a.oi][1] || katName(kat);
+  const fuss = r.orte[kat];
+  was.textContent = r.bus && fuss && minText(fuss.z) === minText(a.z)
+    ? t(minText(a.z) + ' zu Fuß. Der Bus ist hier nicht schneller.', minText(a.z) + 'uten zu Fuß. Der Bus ist nicht schneller.')
+    : r.bus
+    ? t(minText(a.z) + ' mit Bus, zu Fuß ' + (fuss ? 'sind es zum nächsten Ort ' + minText(fuss.z) + '.' : 'liegt keiner in 15 Minuten.'),
+      minText(a.z) + 'uten. Zu Fuß: ' + (fuss ? minText(fuss.z) + 'uten.' : 'zu weit.'))
+    : t(minText(a.z) + (r.rad ? ' mit dem Rad' : ' zu Fuß') + '. Der Weg ist auf der Karte rot eingezeichnet.', minText(a.z) + 'uten. Der rote Strich auf der Karte ist der Weg.');
+  if (matchMedia('(max-width: 899px)').matches) knopf(t('Auf der Karte ansehen', 'Auf der Karte ansehen'), () => $('karte').scrollIntoView({ block: 'center', behavior: ruhig() ? 'auto' : 'smooth' }));
+  if (!r.bus && !r.rad && kat !== 'trinkwasser') {   // Was-waere-wenn rechnet mit Gehminuten
+    const an = zustand.wenn === a.oi;
+    knopf(t('Was wäre ohne diesen Ort?', 'Was ist, wenn es das nicht mehr gibt?'), () => { zustand.wenn = an ? null : a.oi; zeigeZiele(); fokusKachel(kat); }, an);
+    if (an) li.appendChild(wennZeile(kat, a));
+  }
+  return li;
+}
+const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fokusKachel = (kat) => { const b = $('ziele').querySelector('[data-kat="' + kat + '"]'); if (b) b.focus({ preventScroll: true }); };
+
+function waehleZiel(kat, vonKarte) {
+  zustand.detail = kat;
+  zustand.wenn = null;
+  zeigeZiele();
+  zeichneKarte();
+  if (vonKarte) return;
+  if (kat) fokusKachel(kat);
 }
 
-function zeigeRad() {
-  const r = letztes, rad = r && r.rad, p = PERSONEN[zustand.person];
-  $('txt-ziele-fuss').innerHTML = rad ? t('Minuten mit dem Rad zum nächsten Ort, aufgerundet. Der Weg vom Startpunkt bis zum nächsten Weg zählt mit.',
-    'So viele Minuten fahren Sie bis dorthin.') : TEXTE['ziele-fuss'][leicht ? 'l' : 'n'];
-  if (!rad) return;
-  $('hinweis-bus').innerHTML = t(
-    'Mit dem Rad (' + zahlDE(p.rad_kmh) + ' km/h): Auf Gehwegen und in Fußgängerzonen ohne Freigabe für Räder, gegen Einbahnstraßen und auf Treppen wird geschoben (' +
-    zahlDE(RAD.schieben_kmh) + ' km/h, Treppe +' + RAD.treppe_s + ' s). Für das Kind und für Rollstuhl oder Kinderwagen rechnet die Karte kein Rad.',
-    'Mit dem Rad: Manchmal müssen Sie schieben. Zum Beispiel auf dem Geh-Weg.');
+/* Knoten vom Start zum Ort als Linie; ohne Bus, denn dessen Linienweg kennt die Karte nicht */
+function wegLinie(kat) {
+  const r = letztes, a = r && r.orte && r.orte[kat];
+  if (!a || r.bus || !r.weg) return null;
+  const o = ORTE.orte[a.oi];
+  let k = -1, best = Infinity;
+  o[5].forEach((n, j) => { const z = r.zeit[n] + o[6][j] / r.g.v; if (z < best) { best = z; k = n; } });
+  if (k < 0) return null;
+  return [[zustand.start.lon, zustand.start.lat], ...r.weg(k).map((n) => zuGeo(kx[n], ky[n])), [o[3], o[2]]];
 }
 
-function zeigeBus() {
-  const r = letztes, bus = r && r.bus, B = window.WEGE_BUS;
-  $('ziele-kopf').hidden = !bus;
+/* Bus: Fahrzeiten zu den grossen Zielen der Stadt */
+function zeigeGrosse() {
+  const bus = letztes && letztes.bus;
   $('grosse-block').hidden = !bus;
-  $('hinweis-bus').innerHTML = '';
   if (!bus) return;
-  const f = B.fenster.find((x) => x.id === zustand.bus.fenster);
-  $('hinweis-bus').innerHTML = t(
-    'Mit Bus (' + f.name + ', Fahrplan vom ' + f.stichtag.slice(6) + '.' + f.stichtag.slice(4, 6) + '.' + f.stichtag.slice(0, 4) + '): Weg zur Haltestelle, ' +
-    'Warten (halber Takt, höchstens ' + BUS_WARTEN_MAX_MIN + ' Min), Fahrt mit 5 Min je Umstieg, Weg vom Ziel-Halt. ' + bus.genutzt +
-    ' Haltestellen liegen zu Fuß in Reichweite.',
-    'Mit Bus: Sie gehen zur Halte-Stelle. Sie warten. Sie fahren. Dann gehen Sie weiter. Alles zusammen höchstens 30 Minuten.');
-  $('grosse').innerHTML = bus.grosse.map((g) => '<li><span class="ziel-kat">' + esc(g.name) + '</span><span class="ziel-min">' +
-    (g.fuss <= BUS_STUFEN_MIN[2] * 60 ? minText(g.fuss) : t('über 30', 'weit')) + '</span><span class="ziel-min ziel-min-2">' +
-    (g.bus <= BUS_STUFEN_MIN[2] * 60 ? minText(g.bus) : t('über 30', 'weit')) + '</span></li>').join('');
+  const zeit = (z) => (z <= BUS_STUFEN_MIN[2] * 60 ? minText(z) : t('über 30', 'weit'));
+  $('grosse').innerHTML = bus.grosse.map((g) => '<li class="zwei-werte"><span>' + esc(g.name) + '</span><span>' + zeit(g.fuss) + '</span><span>' + zeit(g.bus) + '</span></li>').join('');
 }
 
 function zeigeSchichten() {
-  const ul = $('schichten');
+  const ul = $('schichten'), r = letztes;
   ul.innerHTML = '';
-  const r = letztes;
   if (r.fehler) {
     ul.innerHTML = '<li class="ziel-fehler">' + t('Hier ist kein begehbarer Weg in der Nähe.', 'Hier ist kein Weg.') + '</li>';
     return;
   }
-  const flaeche = Object.fromEntries(r.schichten.map((s) => [s.person, s.km2]));
-  for (const p of REIHE) {
-    const li = document.createElement('li');
-    const farbe = document.createElement('i');
-    farbe.style.background = PERSONEN[p].farbe;
-    const text = document.createElement('span');
-    text.innerHTML = '<strong>' + personName(p) + '</strong> ' + t(PERSONEN[p].warum, PERSONEN[p].warum_l);
-    const km = document.createElement('span');
-    km.className = 'schicht-km';
-    km.textContent = flaeche[p] !== undefined ? flaeche[p].toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' km²' : '–';
-    li.append(farbe, text, km);
+  const max = Math.max(...r.schichten.map((s) => s.km2));
+  for (const s of r.schichten) {   // groesste Reichweite zuerst
+    const li = document.createElement('li'), p = PERSONEN[s.person];
+    li.innerHTML = '<span class="rund" style="background:' + p.farbe + '">' + zeichenSvg(s.person) + '</span>' +
+      '<span class="name">' + personName(s.person) + ' <b>' + s.km2.toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' km²</b></span>' +
+      '<span class="balken" aria-hidden="true"><i style="width:' + (100 * s.km2 / max).toFixed(1) + '%;background:' + p.farbe + '"></i></span>' +
+      '<span class="klein">' + t(p.warum, p.warum_l) + '</span>';
     ul.appendChild(li);
   }
+}
+
+/* Zwischen den Blicken wechseln: eine, alle, bezirk, neu */
+function zeigeBlick(blick) {
+  zustand.neuerOrt = blick === 'neu';
+  zustand.ansicht = blick === 'neu' ? 'eine' : blick;
+  zustand.detail = zustand.wenn = null;
+  zustand.neu.setzen = zustand.neuerOrt && !zustand.neu.ort;   // gleich setzen koennen
+  if (zustand.neuerOrt && zustand.art === 'bus') {
+    zustand.art = 'fuss';
+    document.querySelector('input[name="art"][value="fuss"]').checked = true;
+    $('bus-fenster').disabled = $('bus-fenster').hidden = true;
+  }
+  rechne();
+  passeEin();
+  $('buehne').scrollIntoView({ block: 'start', behavior: ruhig() ? 'auto' : 'smooth' });
+  if (blick !== 'eine') $('modus-titel').focus({ preventScroll: true });
 }
 
 /* ------------------------------------------------------ Daten nachladen
@@ -1136,7 +1230,7 @@ function wennZeile(kat, a) {
 }
 
 /* ------------------------------------------------------ Ein neuer Ort
-   Gegenstueck zu „Wenn dieser Ort schliesst“: Ein gedachter Ort einer Kategorie
+   Gegenstueck zu „Was waere ohne diesen Ort?“: Ein gedachter Ort einer Kategorie
    kommt auf die Karte. Gezaehlt werden die Menschen, die bisher keinen Ort
    dieser Kategorie in 15 Minuten erreichen und mit dem neuen einen haetten,
    fuer die gewaehlte Person und Verkehrsart (zu Fuss oder Rad) und Bedingung.
@@ -1170,7 +1264,7 @@ function zellZeiten(g, einstieg, zeit) {   // Sekunden von jeder Zelle zum naech
 
 async function rechneNeu() {
   const n = zustand.neu, art = artJetzt();
-  if (!n.ort || art === 'bus' || zustand.ansicht !== 'eine') { neuErgebnis = null; zeigeNeu(); zeichneNeu(); return; }
+  if (!n.ort || !zustand.neuerOrt) { neuErgebnis = null; neuSchluessel = ''; zeigeNeu(); zeichneNeu(); return; }
   const bed = bedJetzt(), schl = [zustand.person, art, bed.nacht, bed.hitze, n.kat, n.ort.lat, n.ort.lon].join('|');
   if (schl === neuSchluessel && neuErgebnis) { zeigeNeu(); zeichneNeu(); return; }
   neuSchluessel = schl;
@@ -1200,9 +1294,7 @@ async function rechneNeu() {
 }
 
 function zeigeNeu() {
-  const n = zustand.neu, art = artJetzt(), aus = $('neu-ergebnis');
-  $('neu-block').hidden = art === 'bus';
-  if (art === 'bus') n.setzen = false;
+  const n = zustand.neu, aus = $('neu-ergebnis');
   const kats = neuKategorien(), sel = $('neu-kat');
   if (!kats.includes(n.kat)) n.kat = kats[0];
   const opts = kats.map((k) => '<option value="' + k + '">' + katName(k) + '</option>').join('');
@@ -1236,7 +1328,7 @@ function zeigeNeu() {
 function zeichneNeu() {
   if (!kartenBereit) return;
   const n = zustand.neu, r = neuErgebnis, Z = window.WEGE_ZELLEN, f = [];
-  if (n.ort && zustand.ansicht === 'eine' && artJetzt() !== 'bus') {
+  if (n.ort && zustand.neuerOrt) {
     if (r && r.zellen) {
       for (const i of r.zellen) {
         const ring = Z.ecken.map(([dla, dlo]) => [Z.lon[i] + dlo, Z.lat[i] + dla]);
@@ -1255,8 +1347,8 @@ function zeichneNeu() {
 
 /* ------------------------------------------------------------ Mein Bezirk */
 const ROEMISCH = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-// hell = gut versorgt, dunkel = schlecht; eine Farbe, fuenf Helligkeiten (auch ohne Farbsehen lesbar)
-const STUFEN_ANTEIL = [[90, '#eef4f5'], [75, '#cfe1e7'], [60, '#a6c6d3'], [45, '#78a5b8'], [30, '#4a7e97'], [0, '#1e4d64']];
+// wie auf der Hauptkarte: dunkel = viele erreichen es, hell = wenige; eine Farbe (auch ohne Farbsehen lesbar)
+const STUFEN_ANTEIL = [[90, '#54204c'], [75, '#74356a'], [60, '#965689'], [45, '#b980ae'], [30, '#d8b0d0'], [0, '#f3e4ef']];
 const STUFEN_LUECKE = [[40, '#9c3f28'], [15, '#c9733a'], [5, '#e3ad66'], [0.5, '#f2dfb5']];
 const stufenAusdruck = (feld, stufen) => ['step', ['get', feld]].concat(
   stufen.slice().reverse().flatMap(([g, f], k) => (k === 0 ? [f] : [g, f])));
@@ -1329,7 +1421,7 @@ function zeigeBezirke() {
 function zeigeBezirkDetail() {
   const b = zustand.bezirk, box = $('bz-detail');
   if (!b.nr || !bezirkWerte) {
-    box.innerHTML = '<p class="klein">' + t('Klicken Sie auf einen Bezirk in der Karte oder in der Rangliste.', 'Tippen Sie auf einen Stadt-Bezirk.') + '</p>';
+    box.innerHTML = '<p class="klein">' + t('Wählen Sie einen Bezirk in der Liste oder auf der Karte, dann sehen Sie hier alle Ziele.', 'Tippen Sie auf einen Stadt-Bezirk.') + '</p>';
     return;
   }
   const x = bezirkWerte[b.nr], art = PERSONEN[b.person].gewicht, Z = window.WEGE_ZELLEN;
@@ -1420,41 +1512,89 @@ function sparplan() {
 }
 
 /* --------------------------------------------------------------- Karte */
+/* Ruhige Grundkarte, damit die drei Ringe und die Zeichen nach vorn kommen */
+const KARTENTON = {
+  background: '#f1ede6', earth: '#f1ede6', water: '#b5d5e2', park_a: '#e0e8d6', park_b: '#dbe6d0', wood_a: '#d8e3cd', wood_b: '#d3e0c7',
+  scrub_a: '#e0e8d6', scrub_b: '#dbe6d0', buildings: '#e2dcd1', hospital: '#efe6e0', industrial: '#eae6df', school: '#efe9dc', pedestrian: '#f1ede6',
+  aerodrome: '#e8e5e0', zoo: '#e0e8d6', military: '#eae6df', railway: '#c5bfb4', other: '#fbf9f5', minor_service: '#fbf9f5', minor_a: '#fbf9f5',
+};
+const LEER = { type: 'FeatureCollection', features: [] };
+const sammlung = (features) => ({ type: 'FeatureCollection', features });
+const punkt = (lon, lat, properties) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties });
+let wahlEtikett = null;
+
+function markenBild(kat, k, gewaehlt) {   // Bild einmal malen, dann wiederverwenden
+  const id = 'z-' + kat + '-' + (gewaehlt ? 'wahl' : k);
+  if (!karte.hasImage(id)) {
+    const m = gewaehlt ? zeichenBild(kat, '#b00e2b', '#ffffff', 40) : zeichenBild(kat, RINGE[k].f, RINGE[k].s, 32);
+    karte.addImage(id, m.bild, { pixelRatio: m.dichte });
+  }
+  return id;
+}
+
 function zeichneKarte() {
   if (!kartenBereit) return;
   const bezirk = zustand.ansicht === 'bezirk';
   for (const id of ['bezirke-farbe', 'zellen', 'bezirk-auswahl']) karte.setLayoutProperty(id, 'visibility', bezirk ? 'visible' : 'none');
-  for (const id of ['start', 'ziele', 'wasser', 'neu-zellen', 'neu-ort']) karte.setLayoutProperty(id, 'visibility', bezirk ? 'none' : 'visible');
-  if (bezirk) { karte.setLayoutProperty('flaeche', 'visibility', 'none'); zeichneBezirke(); return; }
-  karte.getSource('start').setData({ type: 'FeatureCollection', features: [
-    { type: 'Feature', geometry: { type: 'Point', coordinates: [zustand.start.lon, zustand.start.lat] }, properties: {} }] });
-  const orte = [];
-  if (letztes && letztes.orte) {
-    for (const kat of zieleVon(zustand.person)) {
-      const a = letztes.orte[kat];
+  for (const id of ['start', 'ziele', 'ziele-bild', 'ziele-wahl', 'weg', 'weg-rand', 'wasser', 'neu-zellen', 'neu-ort']) karte.setLayoutProperty(id, 'visibility', bezirk ? 'none' : 'visible');
+  if (wahlEtikett) wahlEtikett.remove();
+  if (bezirk) { karte.setLayoutProperty('flaeche', 'visibility', 'none'); if (neuEtikett) neuEtikett.remove(); zeichneBezirke(); return; }
+  karte.getSource('start').setData(sammlung(zustand.neuerOrt ? [] : [punkt(zustand.start.lon, zustand.start.lat, {})]));
+
+  let orte = [], linie = null;
+  if (zustand.neuerOrt) {   // was es von dieser Art schon gibt
+    const kat = zustand.neu.kat || neuKategorien()[0];
+    orte = KAT[kat].orte.map((i) => ORTE.orte[i]).map((o) => punkt(o[3], o[2], { name: katName(kat) + (o[1] ? ': ' + o[1] : ''), farbe: RINGE[0].f, bild: markenBild(kat, 0), rang: 1 }));
+  } else if (letztes && letztes.orte) {
+    for (const { kat, a, stufe } of zieleGestuft()) {
       if (!a) continue;
-      const o = ORTE.orte[a.oi];
-      orte.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [o[3], o[2]] },
-        properties: { name: katName(kat) + (o[1] ? ': ' + o[1] : '') } });
+      const o = ORTE.orte[a.oi], an = zustand.detail === kat, name = katName(kat) + (o[1] ? ': ' + o[1] : '') + ', ' + minText(a.z);
+      orte.push(punkt(o[3], o[2], { kat, name, farbe: an ? '#b00e2b' : RINGE[stufe].f, bild: markenBild(kat, stufe, an), rang: an ? -1 : a.z }));
+      if (!an) continue;
+      linie = wegLinie(kat);
+      // Schild auf der Seite, die vom Startpunkt wegzeigt
+      wahlEtikett = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'karten-tipp', offset: 24, anchor: o[2] >= zustand.start.lat ? 'bottom' : 'top' });
+      wahlEtikett.setLngLat([o[3], o[2]]).setText(name).addTo(karte);
     }
   }
-  karte.getSource('ziele').setData({ type: 'FeatureCollection', features: orte });
-  const wasser = bedJetzt().hitze ? KAT.trinkwasser.orte.map((i) => ORTE.orte[i]).map((o) => ({ type: 'Feature',
-    geometry: { type: 'Point', coordinates: [o[3], o[2]] }, properties: { name: katName('trinkwasser') + (o[1] ? ': ' + o[1] : '') } })) : [];
-  karte.getSource('wasser').setData({ type: 'FeatureCollection', features: wasser });
+  karte.getSource('ziele').setData(sammlung(orte));
+  karte.getSource('weg').setData(sammlung(linie ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: linie }, properties: {} }] : []));
+  if (linie) {   // Ziel ausserhalb des Ausschnitts: Karte nachfuehren
+    const sicht = karte.getBounds();
+    if (!linie.every((p) => sicht.contains(p))) karte.fitBounds(grenzenVon(linie), { padding: 70, maxZoom: 16, duration: ruhig() ? 0 : 600 });
+  }
+  karte.getSource('wasser').setData(sammlung(bedJetzt().hitze && !zustand.neuerOrt ? KAT.trinkwasser.orte.map((i) => ORTE.orte[i])
+    .map((o) => punkt(o[3], o[2], { name: katName('trinkwasser') + (o[1] ? ': ' + o[1] : '') })) : []));
   zeichneNeu();
-  if (!letztes || letztes.fehler) { karte.setLayoutProperty('flaeche', 'visibility', 'none'); return; }
-  karte.setLayoutProperty('flaeche', 'visibility', 'visible');
+  const flaeche = letztes && !letztes.fehler && !zustand.neuerOrt;
+  karte.setLayoutProperty('flaeche', 'visibility', flaeche ? 'visible' : 'none');
+  if (!flaeche) return;
   const quelle = karte.getSource('flaeche');
   quelle.setCoordinates(ecken(letztes.raster));
   quelle.play(); quelle.pause();   // statische Leinwand: einmal neu einlesen
+}
+
+/* Ausschnitt an den Blick anpassen. Zu Fuss immer derselbe Massstab, damit
+   man beim Wechsel der Person sieht, wie die Flaeche waechst oder schrumpft. */
+function passeEin(sanft = true) {
+  if (!kartenBereit || !letztes) return;
+  const opt = { padding: 12, duration: sanft && !ruhig() ? 600 : 0 };
+  if (zustand.ansicht === 'bezirk' || zustand.neuerOrt) { karte.fitBounds(GRENZEN_STADT, opt); return; }
+  if (letztes.fehler || !letztes.raster) return;
+  if (letztes.bus || letztes.rad) { karte.fitBounds(grenzenVon(ecken(letztes.raster)), opt); return; }
+  zeigeUmgebung(zustand.start.lat, zustand.start.lon, 1150, opt.duration);
+}
+function zeigeUmgebung(lat, lon, r, duration = ruhig() ? 0 : 600) {   // r Meter in jede Richtung
+  const [x, y] = zuXY(lat, lon);
+  karte.fitBounds([zuGeo(x - r, y - r), zuGeo(x + r, y + r)], { padding: 12, duration });
 }
 
 function baueKarte() {
   const protokoll = new window.pmtiles.Protocol();
   maplibregl.addProtocol('pmtiles', protokoll.tile);
   const basis = new URL('.', location.href).href;
-  const ebenen = window.basemaps.layers('protomaps', window.basemaps.namedFlavor('light'), { lang: 'de' });
+  const ebenen = window.basemaps.layers('protomaps', { ...window.basemaps.namedFlavor('light'), ...KARTENTON }, { lang: 'de' })
+    .filter((e) => !['pois', 'roads_shields', 'roads_oneway', 'address_label'].includes(e.id));   // eigene Zeichen statt fremder
   const ersteSchrift = ebenen.find((e) => e.type === 'symbol');
   karte = new maplibregl.Map({
     container: 'karte',
@@ -1486,7 +1626,7 @@ function baueKarte() {
     const vor = ersteSchrift ? ersteSchrift.id : undefined;
     karte.addSource('flaeche', { type: 'canvas', canvas: leinwand, animate: false,
       coordinates: [[START.lon, START.lat], [START.lon + 0.001, START.lat], [START.lon + 0.001, START.lat - 0.001], [START.lon, START.lat - 0.001]] });
-    karte.addLayer({ id: 'flaeche', type: 'raster', source: 'flaeche', paint: { 'raster-opacity': 1, 'raster-resampling': 'linear', 'raster-fade-duration': 0 } }, vor);
+    karte.addLayer({ id: 'flaeche', type: 'raster', source: 'flaeche', paint: { 'raster-opacity': 1, 'raster-resampling': 'linear', 'raster-fade-duration': 0 } }, 'roads_tunnels_other_casing');
     karte.addSource('bezirke-werte', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     karte.addLayer({ id: 'bezirke-farbe', type: 'fill', source: 'bezirke-werte', layout: { visibility: 'none' },
       paint: { 'fill-color': stufenAusdruck('anteil', STUFEN_ANTEIL), 'fill-opacity': 0.72 } }, vor);
@@ -1502,21 +1642,29 @@ function baueKarte() {
     karte.addSource('wasser', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     karte.addLayer({ id: 'wasser', type: 'circle', source: 'wasser',
       paint: { 'circle-radius': 5, 'circle-color': '#1f8fd1', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
-    karte.addSource('ziele', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    karte.addSource('weg', { type: 'geojson', data: LEER });
+    karte.addLayer({ id: 'weg-rand', type: 'line', source: 'weg', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 8 } });
+    karte.addLayer({ id: 'weg', type: 'line', source: 'weg', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#b00e2b', 'line-width': 4 } });
+    /* Jedes Ziel ein kleiner Punkt; das runde Zeichen kommt dazu, wo Platz ist, beim Hineinzoomen an allen. */
+    karte.addSource('ziele', { type: 'geojson', data: LEER });
     karte.addLayer({ id: 'ziele', type: 'circle', source: 'ziele',
-      paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#00263a', 'circle-stroke-width': 2 } });
+      paint: { 'circle-radius': 4.5, 'circle-color': ['get', 'farbe'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+    karte.addLayer({ id: 'ziele-bild', type: 'symbol', source: 'ziele', filter: ['>=', ['get', 'rang'], 0],
+      layout: { 'icon-image': ['get', 'bild'], 'icon-padding': 0, 'symbol-sort-key': ['get', 'rang'] } });
+    karte.addLayer({ id: 'ziele-wahl', type: 'symbol', source: 'ziele', filter: ['<', ['get', 'rang'], 0], layout: { 'icon-image': ['get', 'bild'], 'icon-allow-overlap': true } });
     karte.addSource('neu', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     karte.addLayer({ id: 'neu-zellen', type: 'fill', source: 'neu', filter: ['==', ['geometry-type'], 'Polygon'],
       paint: { 'fill-color': NEU_FARBE, 'fill-opacity': 0.55, 'fill-outline-color': '#ffffff' } });
     karte.addLayer({ id: 'neu-ort', type: 'circle', source: 'neu', filter: ['==', ['geometry-type'], 'Point'],
       paint: { 'circle-radius': 8, 'circle-color': NEU_FARBE, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
-    karte.addSource('start', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    karte.addLayer({ id: 'start', type: 'circle', source: 'start',
-      paint: { 'circle-radius': 8, 'circle-color': '#b00e2b', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
+    karte.addSource('start', { type: 'geojson', data: LEER });
+    const h = zeichenBild('haus', '#b00e2b', '#ffffff', 40);
+    karte.addImage('start', h.bild, { pixelRatio: h.dichte });
+    karte.addLayer({ id: 'start', type: 'symbol', source: 'start', layout: { 'icon-image': 'start', 'icon-allow-overlap': true, 'icon-ignore-placement': false } });
 
     const tipp = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'karten-tipp', offset: 12 });
     karte.on('mousemove', (e) => {
-      const z = karte.queryRenderedFeatures(e.point, { layers: ['ziele', 'wasser', 'neu-ort'] })[0];
+      const z = karte.queryRenderedFeatures(e.point, { layers: ['ziele-wahl', 'ziele-bild', 'ziele', 'wasser', 'neu-ort'] })[0];
       const b = z ? null : karte.queryRenderedFeatures(e.point, { layers: ['bezirke-flaeche'] })[0];
       let text = z ? z.properties.name : b ? t('Bezirk ' + b.properties.bezname, 'Stadt-Bezirk ' + b.properties.bezname) : '';
       if (b && zustand.ansicht === 'bezirk' && bezirkWerte) {
@@ -1535,12 +1683,17 @@ function baueKarte() {
       if (zustand.neu.setzen) {   // gedachten Ort setzen statt Startpunkt
         zustand.neu = { ...zustand.neu, setzen: false, ort: { lat: e.lngLat.lat, lon: e.lngLat.lng } };
         rechneNeu();
+        zeigeUmgebung(e.lngLat.lat, e.lngLat.lng, 1500);
         return;
       }
+      const ziel = !zustand.neuerOrt && zustand.ansicht === 'eine' && karte.queryRenderedFeatures(e.point, { layers: ['ziele-wahl', 'ziele-bild', 'ziele'] })[0];
+      if (ziel) { waehleZiel(ziel.properties.kat, true); return; }
+      if (zustand.neuerOrt) return;   // hier zaehlt nur der neue Ort
       setzeStart(e.lngLat.lat, e.lngLat.lng, null);
     });
     kartenBereit = true;
     zeichneKarte();
+    passeEin(false);
   });
 }
 
@@ -1553,34 +1706,25 @@ const GRENZEN_STADT = grenzenVon(BEZ.features.flatMap((f) => (f.geometry.type ==
 
 function setzeStart(lat, lon, name) {
   zustand.start = { lat, lon, name };
-  zustand.wenn = null;
+  zustand.wenn = zustand.detail = null;
   rechne();
+  passeEin();
 }
 
 /* ------------------------------------------------------- Bedienelemente */
 function baueBedienung() {
   const wahl = $('personen');
   for (const p of REIHE) {
-    const label = document.createElement('label');
-    const r = document.createElement('input');
+    const label = document.createElement('label'), r = document.createElement('input');
     r.type = 'radio'; r.name = 'person'; r.value = p; r.checked = p === zustand.person;
-    r.addEventListener('change', () => { zustand.person = p; zustand.wenn = null; rechne(); });
-    r.dataset.radio = p;
-    const farbe = document.createElement('i');
-    farbe.className = 'punkt'; farbe.style.background = PERSONEN[p].farbe;
-    const text = document.createElement('span');
-    text.dataset.person = p;
-    label.append(r, farbe, text);
+    r.addEventListener('change', () => { zustand.person = p; zustand.wenn = null; if (!zieleVon(p).includes(zustand.detail)) zustand.detail = null; rechne(); });
+    label.innerHTML = zeichenSvg(p, 1.7) + '<span data-person="' + p + '"></span>';
+    label.prepend(r);
     wahl.appendChild(label);
   }
-  document.querySelectorAll('[data-ansicht]').forEach((b) => b.addEventListener('click', () => {
-    const vorher = zustand.ansicht;
-    zustand.ansicht = b.dataset.ansicht;
-    rechne();
-    if (!karte || vorher === zustand.ansicht) return;
-    if (zustand.ansicht === 'bezirk') karte.fitBounds(GRENZEN_STADT, { padding: 24, duration: 600 });
-    else if (vorher === 'bezirk' && letztes && letztes.raster) karte.fitBounds(grenzenVon(ecken(letztes.raster)), { padding: 12, duration: 600 });
-  }));
+  document.querySelectorAll('input[name="art"]').forEach((r) => r.insertAdjacentHTML('afterend', zeichenSvg(r.value, 1.8)));
+  document.querySelectorAll('[data-blick]').forEach((b) => b.addEventListener('click', () => zeigeBlick(b.dataset.blick)));
+  $('zurueck').addEventListener('click', () => { zeigeBlick('eine'); $('adresse').focus({ preventScroll: true }); $('adresse').blur(); });
   $('bz-person').addEventListener('change', (e) => {
     const b = zustand.bezirk;
     b.person = e.target.value;
@@ -1599,20 +1743,19 @@ function baueBedienung() {
       document.querySelector('input[name="person"][value="' + zustand.person + '"]').checked = true;
     }
     personenBeschriften();
-    const zeigen = () => { if (karte && letztes && letztes.raster) karte.fitBounds(grenzenVon(ecken(letztes.raster)), { padding: 12, duration: 600 }); };
-    if (zustand.art !== 'bus' || window.WEGE_BUS) { rechne(); zeigen(); return; }
-    $('hinweis-bus').textContent = t('Lade Fahrplan …', 'Bitte warten …');
+    if (zustand.art !== 'bus' || window.WEGE_BUS) { rechne(); passeEin(); return; }
+    $('person-hinweis').textContent = t('Lade Fahrplan …', 'Bitte warten …');
     ladeSkript('data/wege-bus.js').then(() => {
       if (!busWahl.options.length) {
         busWahl.innerHTML = window.WEGE_BUS.fenster.map((f) => '<option value="' + f.id + '">' + t(f.name, f.name_l) + '</option>').join('');
         busWahl.value = zustand.bus.fenster;
       }
       rechne();
-      zeigen();
-    }).catch(() => { $('hinweis-bus').textContent = t('Der Fahrplan konnte nicht geladen werden.', 'Das geht gerade nicht.'); });
+      passeEin();
+    }).catch(() => { $('person-hinweis').textContent = t('Der Fahrplan konnte nicht geladen werden.', 'Das geht gerade nicht.'); });
   }));
   busWahl.addEventListener('change', () => { zustand.bus.fenster = busWahl.value; rechne(); });
-  $('neu-kat').addEventListener('change', (e) => { zustand.neu.kat = e.target.value; rechneNeu(); });
+  $('neu-kat').addEventListener('change', (e) => { zustand.neu.kat = e.target.value; rechneNeu(); zeichneKarte(); });
   $('neu-setzen').addEventListener('click', () => {
     zustand.neu.setzen = !zustand.neu.setzen;
     zeigeNeu();
@@ -1628,7 +1771,7 @@ function baueBedienung() {
   const waehle = (v) => {
     feld.value = v.text; vorschlag.innerHTML = ''; vorschlag.hidden = true;
     setzeStart(v.lat, v.lon, v.text);
-    if (karte) karte.easeTo({ center: [v.lon, v.lat], zoom: Math.max(karte.getZoom(), 14) });
+    feld.blur();   // Handy: Tastatur weg, Ergebnis sichtbar
   };
   feld.addEventListener('input', () => {
     aktuell = adressVorschlaege(feld.value);
@@ -1649,7 +1792,6 @@ function baueBedienung() {
 
   $('hbf').addEventListener('click', () => {
     setzeStart(HBF.lat, HBF.lon, t('Hauptbahnhof', 'Haupt-Bahnhof'));
-    if (karte) karte.easeTo({ center: [HBF.lon, HBF.lat], zoom: Math.max(karte.getZoom(), 13.6) });
   });
   $('standort').addEventListener('click', () => {
     const meldung = $('standort-meldung');
@@ -1663,7 +1805,6 @@ function baueBedienung() {
       }
       meldung.textContent = '';
       setzeStart(la, lo, t('Mein Standort', 'Mein Standort'));
-      if (karte) karte.easeTo({ center: [lo, la], zoom: Math.max(karte.getZoom(), 14) });
     }, () => {
       meldung.textContent = t('Der Standort ist nicht freigegeben. Klicken Sie stattdessen auf die Karte.',
         'Das hat nicht geklappt. Tippen Sie auf die Karte.');
@@ -1679,41 +1820,65 @@ const TEXTE = {
   },
   h1: { n: 'Deine 15 Minuten', l: 'Deine 15 Minuten' },
   lede: {
-    n: 'Dieselben 15 Minuten sind für ein Kind, eine ältere Frau, einen Vater mit Kinderwagen und eine Besucherin vier verschiedene Städte. Wählen Sie einen Punkt und sehen Sie, wie weit wer zu Fuß kommt, auch nachts oder bei Hitze.',
-    l: 'Wie weit kommen Sie zu Fuß in 15 Minuten? Das ist für jeden Menschen anders. Kinder kommen weniger weit. Ältere Menschen auch. Tippen Sie auf die Karte. Oder suchen Sie Ihre Adresse.',
+    n: 'Was erreichen Sie von zu Hause aus? Adresse eingeben oder auf die Karte tippen.',
+    l: 'Was ist in Ihrer Nähe? Geben Sie Ihre Adresse ein. Oder tippen Sie auf die Karte.',
   },
-  'start-h': { n: 'Startpunkt', l: 'Wo starten Sie?' },
-  'adresse-label': { n: 'Adresse suchen', l: 'Ihre Adresse' },
-  standort: { n: 'Mein Standort', l: 'Mein Standort' },
-  hbf: { n: 'Ab Hauptbahnhof', l: 'Ab Haupt-Bahnhof' },
-  'start-tipp': { n: 'Oder auf die Karte klicken bzw. tippen.', l: 'Oder tippen Sie auf die Karte.' },
-  'ansicht-eine': { n: 'Eine Person', l: 'Eine Person' },
-  'ansicht-alle': { n: 'Alle Personen', l: 'Alle Personen' },
-  'ansicht-bezirk': { n: 'Mein Bezirk', l: 'Mein Bezirk' },
-  'bz-h': { n: 'Wer kommt hin – je Bezirk', l: 'Wie gut ist mein Stadt-Bezirk?' },
+  'adresse-label': {
+    n: 'Ihre Adresse in Ingolstadt',
+    l: 'Ihre Adresse',
+  },
+  standort: {
+    n: 'Meinen Standort verwenden',
+    l: 'Meinen Standort nehmen',
+  },
+  hbf: {
+    n: 'Ab Hauptbahnhof starten',
+    l: 'Ab Haupt-Bahnhof starten',
+  },
   'bz-person-label': { n: 'Person', l: 'Wer geht?' },
   'bz-kat-label': { n: 'Ziel', l: 'Wohin?' },
-  'bz-luecken-label': { n: 'Wo trifft es Menschen?', l: 'Wo fehlt etwas?' },
-  'bz-rang-h': { n: 'Rangliste der Bezirke', l: 'Alle Stadt-Bezirke' },
+  'bz-luecken-label': {
+    n: 'Zeigen, wo die Menschen wohnen, die es weiter haben',
+    l: 'Zeigen: Wo wohnen die Menschen, die weit gehen müssen?',
+  },
   'sparplan-h2': { n: 'Was der Sparplan für Wege bedeutet', l: 'Was der Spar-Plan für Wege bedeutet' },
   'sparplan-p': {
     n: 'Das Haushaltssicherungskonzept der Stadt (<a href="hsk.html">Sparplan</a>) betrifft auch Orte, zu denen Menschen zu Fuß gehen. Hier die Maßnahmen, die sich eindeutig einem Ort zuordnen lassen, und wie viele Menschen in seiner Nähe wohnen. Keine dieser Maßnahmen schließt einen Ort.',
     l: 'Die Stadt muss Geld sparen. Das steht im <a href="hsk.html">Spar-Plan</a>. Manches davon betrifft Orte in der Stadt. Hier steht, wie viele Menschen in der Nähe wohnen.',
   },
-  'person-h': { n: 'Wer geht?', l: 'Wer geht zu Fuß?' },
-  'bed-h': { n: 'Bedingungen', l: 'Wann?' },
-  'bed-nacht-label': { n: 'Nacht', l: 'In der Nacht' },
-  'bed-hitze-label': { n: 'Hitze', l: 'Wenn es heiß ist' },
-  'legende-5': { n: '5 Min', l: '5 Minuten' },
-  'legende-10': { n: '10 Min', l: '10 Minuten' },
-  'legende-15': { n: '15 Min', l: '15 Minuten' },
-  'ziele-h': { n: 'Was liegt in Reichweite?', l: 'Was ist in der Nähe?' },
-  'art-h': { n: 'Unterwegs', l: 'Wie sind Sie unterwegs?' },
+  'person-h': {
+    n: 'Wer ist unterwegs?',
+    l: 'Wer ist unterwegs?',
+  },
+  'bed-h': {
+    n: 'Bei Nacht oder Hitze',
+    l: 'Nachts oder wenn es heiß ist',
+  },
+  'bed-nacht-label': {
+    n: 'Es ist dunkel',
+    l: 'Es ist dunkel',
+  },
+  'bed-hitze-label': {
+    n: 'Es ist heiß',
+    l: 'Es ist heiß',
+  },
+  'ziele-h': {
+    n: 'Ziele nach Entfernung',
+    l: 'Was ist in der Nähe?',
+  },
+  'art-h': {
+    n: 'Wie sind Sie unterwegs?',
+    l: 'Wie sind Sie unterwegs?',
+  },
   'art-fuss': { n: 'Zu Fuß', l: 'Zu Fuß' },
-  'bus-label': { n: 'Mit Bus', l: 'Mit dem Bus' },
-  'art-rad': { n: 'Mit dem Rad', l: 'Mit dem Fahrrad' },
-  'ziele-kopf-fuss': { n: 'zu Fuß', l: 'zu Fuß' },
-  'ziele-kopf-bus': { n: 'mit Bus', l: 'mit Bus' },
+  'bus-label': {
+    n: 'Bus',
+    l: 'Bus',
+  },
+  'art-rad': {
+    n: 'Rad',
+    l: 'Fahrrad',
+  },
   'grosse-h': { n: 'Große Ziele', l: 'Wichtige Orte in der Stadt' },
   'grosse-kopf-fuss': { n: 'zu Fuß', l: 'zu Fuß' },
   'grosse-kopf-bus': { n: 'mit Bus', l: 'mit Bus' },
@@ -1721,18 +1886,16 @@ const TEXTE = {
     n: 'Minuten bis zum Eingang, „über 30“: nicht in 30 Minuten. Das Audi-Werk ist mit dem Audi Forum vertreten, weil in OpenStreetMap kein Haupttor eingetragen ist.',
     l: 'So viele Minuten brauchen Sie bis dorthin.',
   },
-  'ziele-fuss': {
-    n: 'Gehminuten zum nächsten Ort, aufgerundet. Der Weg vom Startpunkt bis zum nächsten Weg zählt mit.',
-    l: 'So viele Minuten gehen Sie bis dorthin.',
-  },
-  'schicht-h': { n: 'Wie weit kommt wer in 15 Minuten?', l: 'Wie weit kommt wer in 15 Minuten?' },
   'schicht-fuss': {
-    n: 'Jede Farbe ist die Fläche einer Person. Die größte liegt unten, die kleinste oben. km²: Größe der Fläche.',
+    n: 'Jede Farbe ist die Fläche einer Person, die kleinste liegt oben.',
     l: 'Jede Farbe zeigt einen Menschen. Je kleiner die Farbe, desto weniger weit kommt er.',
   },
-  'wie-h2': { n: 'So rechnet die Karte', l: 'So rechnet die Karte' },
+  'wie-h2': {
+    n: 'So rechnet die Karte',
+    l: 'So rechnet die Karte',
+  },
   'wie-p1': {
-    n: 'Grundlage ist das Fußwegenetz aus OpenStreetMap: Gehwege, Pfade, Treppen und alle Straßen außer Autobahnen und Kraftfahrstraßen. Ihr Browser sucht von Ihrem Startpunkt aus die kürzesten Wege, wie ein Navigationsgerät, nur in alle Richtungen zugleich. Wege, auf denen Fußgänger ausdrücklich nicht gehen dürfen, bleiben für alle gesperrt.',
+    n: 'Grundlage ist das Fußwegenetz aus OpenStreetMap: Gehwege, Pfade, Treppen und alle Straßen außer Autobahnen und Kraftfahrstraßen. Ihr Browser sucht von Ihrem Startpunkt aus die schnellsten Wege, wie ein Navigationsgerät, nur in alle Richtungen zugleich. Wege, auf denen Fußgänger ausdrücklich nicht gehen dürfen, bleiben für alle gesperrt.',
     l: 'Die Karte kennt alle Fuß-Wege in Ingolstadt. Ihr Handy oder Computer rechnet: Wie lange dauert der kürzeste Weg? Das passiert nur auf Ihrem Gerät.',
   },
   'wie-p2': {
@@ -1751,11 +1914,22 @@ const TEXTE = {
     n: 'Mit dem Rad gilt dieselbe Rechnung wie zu Fuß, mit dem Tempo aus der Tabelle (15 Minuten bei 15 km/h sind knapp 4 Kilometer, ein üblicher Richtwert für flache Städte). Radwege, Radstreifen und Straßen ohne Radverbot sind fahrbar. Auf Gehwegen und in Fußgängerzonen ohne Freigabe für Räder, gegen Einbahnstraßen ohne Freigabe und auf Treppen wird geschoben; Kraftfahrstraßen und Straßen mit Radverbot ohne Gehweg sind gesperrt. An einer Ampelkreuzung wartet das Rad einmal, auch wenn es mehrere Ampeln derselben Kreuzung passiert. Nachts gilt wie zu Fuß der Umweg um dunkle Wege, Hitze zählt auf dem Rad nicht.',
     l: 'Mit dem Fahrrad sind Sie schneller. Auf dem Geh-Weg und in der Fußgänger-Zone schieben Sie. Gegen die Einbahn-Straße auch.',
   },
-  'neu-h': { n: 'Ein neuer Ort', l: 'Ein neuer Ort' },
-  'neu-p': {
-    n: 'Was fehlt? Art wählen, auf die Karte setzen: Die Zahl nennt, wie viele Menschen damit erstmals einen solchen Ort in 15 Minuten erreichen, die blaue Fläche zeigt, wo sie wohnen. Es zählt die gewählte Person, zu Fuß oder mit dem Rad.',
-    l: 'Was fehlt hier? Wählen Sie es aus. Tippen Sie dann auf die Karte. Die Karte zeigt: So viele Menschen hätten es dann nah.',
+  'wie-p6': {
+    n: 'Das Stadtmittel gibt an, wie viele ihrer Ziele die Menschen in Ingolstadt im Durchschnitt in 15 Minuten zu Fuß erreichen. Grundlage sind die bewohnten 100-Meter-Zellen aus dem Zensus 2022. Beim Kind zählen die unter 18-Jährigen, bei der älteren Person die Menschen ab 65.',
+    l: 'Wir vergleichen Ihre Adresse mit der ganzen Stadt. Die Zahlen dafür kommen aus der Volks-Zählung 2022.',
   },
+  zurueck: { n: '← Zurück zu meinem Ergebnis', l: '← Zurück' },
+  'blicke-h': { n: 'Mehr mit der Karte herausfinden', l: 'Das kann die Karte noch' },
+  'blick-alle-b': { n: 'Wer kommt wie weit?', l: 'Wer kommt wie weit?' },
+  'blick-alle-s': { n: 'Kind, ältere Person und Rollstuhl im Vergleich, vom selben Punkt aus.', l: 'Kinder, ältere Menschen und Menschen im Rollstuhl im Vergleich.' },
+  'blick-alle-l': { n: 'Vergleichen', l: 'Ansehen' },
+  'blick-bezirk-b': { n: 'Welchem Bezirk fehlt was?', l: 'Wo fehlt etwas?' },
+  'blick-bezirk-s': { n: 'Alle zwölf Bezirke und wie viele Menschen dort zum Beispiel eine Apotheke erreichen.', l: 'Alle Stadt-Bezirke im Vergleich.' },
+  'blick-bezirk-l': { n: 'Bezirke ansehen', l: 'Ansehen' },
+  'blick-neu-b': { n: 'Was würde ein neuer Ort ändern?', l: 'Was wäre mit einem neuen Ort?' },
+  'blick-neu-s': { n: 'Setzen Sie einen Supermarkt oder Spielplatz auf die Karte und sehen Sie, wem er hilft.', l: 'Setzen Sie zum Beispiel einen Spiel-Platz auf die Karte.' },
+  'blick-neu-l': { n: 'Ausprobieren', l: 'Ausprobieren' },
+  'neu-kat-label': { n: 'Was soll dazukommen?', l: 'Was soll neu sein?' },
   'neu-setzen': { n: 'Auf die Karte setzen', l: 'Auf die Karte setzen' },
   'neu-weg': { n: 'Entfernen', l: 'Weg-nehmen' },
   'luecken-h2': { n: 'Was die Karte nicht weiß', l: 'Was die Karte nicht weiß' },
@@ -1827,14 +2001,10 @@ function quellen() {
       'Alles bleibt auf Ihrem Gerät.') + '</p>';
 }
 
-/* Personen mit Tempo der gewaehlten Verkehrsart; ohne Rad (Kind, Rollstuhl) beim Rad nicht waehlbar. */
+/* Kurze Namen in der Auswahl; ohne Rad (Kind, Rollstuhl) beim Rad nicht waehlbar. */
 function personenBeschriften() {
-  const rad = zustand.art === 'rad';
-  document.querySelectorAll('[data-person]').forEach((e) => {
-    const p = PERSONEN[e.dataset.person], kmh = rad ? p.rad_kmh : p.kmh;
-    e.textContent = kmh ? t(p.name + ' (' + zahlDE(kmh) + ' km/h)', p.name_l) : t(p.name + ' – kein Rad', p.name_l + ' – kein Rad');
-  });
-  document.querySelectorAll('input[name="person"]').forEach((e) => { e.disabled = rad && !PERSONEN[e.value].rad_kmh; });
+  document.querySelectorAll('[data-person]').forEach((e) => { e.textContent = t(...KURZ[e.dataset.person]); });
+  document.querySelectorAll('input[name="person"]').forEach((e) => { e.disabled = zustand.art === 'rad' && !PERSONEN[e.value].rad_kmh; });
 }
 
 function texteAnwenden() {
@@ -1843,17 +2013,18 @@ function texteAnwenden() {
     if (e) e.innerHTML = TEXTE[id][leicht ? 'l' : 'n'];
   }
   personenBeschriften();
-  $('adresse').placeholder = t('z. B. Theresienstraße 22', 'zum Beispiel: Theresienstraße 22');
+  $('adresse').placeholder = t('z. B. Theresienstraße 22', 'Ihre Adresse');
   tabelle();
   quellen();
   sparplan();
+  $('standort').title = TEXTE.standort[leicht ? 'l' : 'n'];
   if (letztes) { zeigePanel(); zeichneKarte(); zeigeNeu(); }
   if (zustand.ansicht === 'bezirk') zeigeBezirke();
 }
 
 /* ---------------------------------------------------------------- Start */
 if (!NETZ || !ORTE || !BEZ || !ADR || !window.pmtiles || !window.basemaps) {
-  $('ziele').innerHTML = '<li class="ziel-fehler">' + t('Die Kartendaten konnten nicht geladen werden.', 'Die Karte geht gerade nicht.') + '</li>';
+  $('ziele').innerHTML = '<p class="ziel-fehler">' + t('Die Kartendaten konnten nicht geladen werden.', 'Die Karte geht gerade nicht.') + '</p>';
 } else {
   const btn = $('btn-leicht');
   btn.setAttribute('aria-pressed', leicht ? 'true' : 'false');
@@ -1867,6 +2038,12 @@ if (!NETZ || !ORTE || !BEZ || !ADR || !window.pmtiles || !window.basemaps) {
   texteAnwenden();
   rechne();       // Liste sofort, die Karte zeichnet nach, sobald sie geladen ist
   baueKarte();
+  const oeffneAnker = () => {   // wege.html#wie, #sparplan, #luecken
+    const d = $(location.hash.slice(1));
+    if (d && d.matches('details')) { d.open = true; d.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', oeffneAnker);
+  oeffneAnker();
   /* Von "Vor Ort" kommend: Adresse uebernehmen (seiten/portal.js, adresseUebergeben) */
   try {
     const v = JSON.parse(sessionStorage.getItem('papierpanther-adresse-uebergabe'));
@@ -1874,11 +2051,10 @@ if (!NETZ || !ORTE || !BEZ || !ADR || !window.pmtiles || !window.basemaps) {
     if (v && isFinite(v.lat) && isFinite(v.lon)) {
       $('adresse').value = v.text;
       setzeStart(v.lat, v.lon, v.text);
-      if (karte) karte.jumpTo({ center: [v.lon, v.lat], zoom: 14 });
     }
   } catch (err) { /* Storage kann gesperrt sein */ }
   window.WEGE_TEST = {   // fuer Pruefungen in der Vorschau
-    setzeStart, rechne, zustand, PERSONEN, karte: () => karte, letztes: () => letztes, neu: () => neuErgebnis,
+    setzeStart, rechne, zustand, waehleZiel, zeigeBlick, PERSONEN, karte: () => karte, letztes: () => letztes, neu: () => neuErgebnis,
     grosseRad: (person, lat, lon, jederKnoten) => {
       const [sx, sy] = zuXY(lat, lon), g = gewichte(person, { nacht: false, hitze: false }, 'rad');
       if (jederKnoten) delete g.kreuzung;

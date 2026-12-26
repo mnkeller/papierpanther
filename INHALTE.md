@@ -430,7 +430,7 @@ Adresse: https://schanzer-papierpanther.de/wege.html
 
 **Worum es geht:** Was man von einem Punkt in 5, 10 und 15 Minuten zu Fuß erreicht, für fünf Personen und unter Nacht- und Hitzebedingungen; Auswertung je Bezirk; Betroffene von Sparplan-Maßnahmen.
 
-**Was man dort tun kann:** Adresse oder Standort eingeben, Person wählen, Erreichbarkeit auf der Karte; „Alle Personen“ als Schichtbild; Wegsuche im Browser.
+**Was man dort tun kann:** Adresse eingeben und sehen, wie viele Ziele in 15 Minuten liegen, mit Stadtmittel als Vergleich; Weg zu jedem Ziel auf der Karte; zu Fuß, Rad oder Bus; Personen und Bezirke im Vergleich; einen neuen Ort auf die Karte setzen. Alles im Browser gerechnet.
 
 **Zahlen** (Zensus-Gitter 2022 und OpenStreetMap):
 

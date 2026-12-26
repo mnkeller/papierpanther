@@ -35,6 +35,8 @@ import base64, collections, heapq, io, itertools, json, math, os, re, socket, ss
     urllib.request, zipfile
 from datetime import date
 
+import wege_mittel
+
 HIER = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HIER, '.cache', 'wege')
 DATEN = os.path.join(HIER, '..', 'data')
@@ -1695,6 +1697,8 @@ def main():
         groessen['wege-zellen-%s.js' % pid] = schreibe(
             'wege-zellen-' + pid, 'WEGE_ZELLEN_' + pid.upper(), person_ausgabe(pid, ergebnis[pid], personen),
             'Gehminuten je Zensus-Zelle, Person %s; Zensus 2022 und © OpenStreetMap-Mitwirkende; erzeugt von scraper/wege_bauen.py' % pid)
+
+    wege_mittel.main()   # data/wege-mittel.js aus den eben geschriebenen Zellen
 
     rathaus = ab_rathausplatz(netz, raster, orte, personen)
     with open(os.path.join(DATEN, 'wege-rathausplatz.json'), 'w', encoding='utf-8') as f:

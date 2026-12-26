@@ -489,9 +489,22 @@ python3 scraper/karte_bauen.py         # Grundkarte, nur selten (z. B. zweimal i
 
 Die Seite zeigt, was man von einem Punkt aus in 5, 10 und 15 Minuten zu Fuß
 erreicht, für fünf Personen (Erwachsene, Kind, ältere Person, Rollstuhl oder
-Kinderwagen, Besucher:in) und unter zwei Bedingungen (Nacht, Hitze). Die
-Ansicht „Alle Personen“ legt die fünf 15-Minuten-Flächen als Schichtbild
-übereinander, die größte unten. Die Wegsuche (Dijkstra) läuft in `wege.js` im
+Kinderwagen, Besucher:in) und unter zwei Bedingungen (Nacht, Hitze).
+
+Aufbau: Zuerst nur eine Antwort („14 von 15 Zielen“), dieselben drei Farben in
+Zahl, Karte und Liste (`RINGE` in `wege.js`, `--r5/--r10/--r15` in `wege.html`).
+Ein Tipp auf ein Ziel zeigt den Weg dorthin (`wegLinie`, die Wegsuche merkt sich
+dafür den Vorgänger je Knoten) und „Was wäre ohne diesen Ort?“. Daneben steht das
+Stadtmittel aus `data/wege-mittel.js` (`scraper/wege_mittel.py`, läuft in
+`wege_bauen.py` mit und wird von `pruefen.py` nachgerechnet). Drei weitere Blicke
+öffnen sich auf derselben Karte (`zeigeBlick`): „Wer kommt wie weit?“ legt die fünf
+15-Minuten-Flächen übereinander, „Welchem Bezirk fehlt was?“ und „Was würde ein
+neuer Ort ändern?“. Sparplan, Rechenmodell und Lücken sind Aufklapper
+(`wege.html#wie` öffnet den passenden). Die Zeichen für Ziele und Personen sind
+selbst gezeichnet und stehen in `wege-zeichen.js`; ein neues Ziel braucht dort einen
+Eintrag.
+
+Die Wegsuche (Dijkstra) läuft in `wege.js` im
 Browser; für das Kind über gerichtete Kanten mit Straßenseite, damit es Haupt-
 und Sammelstraßen nur an Ampel oder Zebrastreifen quert. Alle Werte je Person
 und Bedingung stehen in `data/wege-personen.json` (in `wege.js` als `PERSONEN`,
@@ -530,17 +543,17 @@ Alles kommt von der eigenen Domain, kein Kartendienst:
   `python3 -m http.server` kann Range nicht, für die lokale Vorschau also einen
   Server mit Range-Unterstützung nehmen.
 
-Die Ansicht „Mein Bezirk“ färbt die zwölf Bezirke nach dem Anteil, der ein Ziel
+Der Blick „Welchem Bezirk fehlt was?“ färbt die zwölf Bezirke nach dem Anteil, der ein Ziel
 in 15 Minuten erreicht (je Person; beim Kind zählen die unter 18-Jährigen, bei
 der älteren Person die ab 65-Jährigen), zeigt auf Wunsch die bewohnten Zellen,
 in denen es Menschen trifft, und je Bezirk die letzten fünf Einträge des
 Bezirksausschusses aus `data/feed.js` (erst beim Anklicken geladen). In der
-Einzelansicht rechnet „Wenn dieser Ort schließt“ vor Ort neu und stadtweit über
+Ergebnisansicht rechnet „Was wäre ohne diesen Ort?“ vor Ort neu und stadtweit über
 die zweitnächsten Orte der Zellen. Darunter steht „Was der Sparplan für Wege
 bedeutet“ aus `data/wege-massnahmen.json` (von Hand gepflegt: Maßnahmen aus
 `data/hsk.json` mit eindeutigem Ort, Text in beiden Sprachen, Quelle).
 
-**Unterwegs: zu Fuß, mit Bus, mit dem Rad.** Die Einzelansicht hat drei
+**Unterwegs: zu Fuß, mit Bus, mit dem Rad.** Die Ergebnisansicht hat drei
 Verkehrsarten. **Mit dem Rad** nutzt dasselbe Netz und dieselbe Suche wie zu Fuß,
 mit eigenen Gewichten (`gewichteRad` in `wege.js`, `gewichte_rad` in
 `wege_bauen.py`): Tempo je Person aus `rad_kmh` in `data/wege-personen.json`
@@ -557,18 +570,18 @@ zuletzt gewartet hat, und rechnet für weitere Ampelknoten derselben Kreuzung
 keine Wartezeit (zu Fuß zählt weiter jeder Ampelknoten). Nacht gilt wie zu Fuß, Hitze
 nicht (die Regel ist ein Umweg über Schatten für Fußgänger). Ringe 5/10/15
 Minuten auf einem eigenen Raster über die erreichte Fläche (24 m), Ziel-Liste wie
-zu Fuß; „Wenn dieser Ort schließt“ gibt es nur zu Fuß, weil die Zellen Gehminuten
+zu Fuß; „Was wäre ohne diesen Ort?“ gibt es nur zu Fuß, weil die Zellen Gehminuten
 enthalten.
 
-**Ein neuer Ort** (Einzelansicht, zu Fuß und mit dem Rad): Man wählt eine Kategorie
+**Ein neuer Ort** (eigener Blick, zu Fuß und mit dem Rad): Man wählt eine Kategorie
 aus der Zielliste der Person und setzt einen gedachten Ort auf die Karte. Der
 Browser rechnet zweimal rückwärts zu den Zensus-Zellen (`rechneNeu` in `wege.js`):
 von allen bestehenden Orten der Kategorie zugleich und vom neuen Ort aus, mit den
 Gewichten der Person, der Verkehrsart und der Bedingung. Die Zahl sind die
 Menschen (beim Kind unter 18, bei der älteren Person ab 65), die vorher keinen
 Ort dieser Kategorie in 15 Minuten hatten und mit dem neuen einen hätten; ihre
-Zellen erscheinen blau. Das Gegenstück ist „Wenn dieser Ort schließt“. Bei „Mit
-Bus“ ist der Rechner ausgeblendet. Drogeriemarkt-Ketten (dm, Müller, Rossmann,
+Zellen erscheinen blau. Das Gegenstück ist „Was wäre ohne diesen Ort?“. Den Bus
+gibt es in diesem Blick nicht. Drogeriemarkt-Ketten (dm, Müller, Rossmann,
 Budni) zählen nur als Drogerie, auch wenn OSM sie als `shop=supermarket` führt;
 derselbe Ort zweimal (gleicher Name unter 50 m) zählt einmal.
 

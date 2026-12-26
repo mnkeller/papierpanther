@@ -469,8 +469,9 @@ SEITEN = [
     dict(href="wege.html", titel="Deine 15 Minuten",
          worum="Was man von einem Punkt in 5, 10 und 15 Minuten zu Fuß erreicht, für fünf Personen und unter Nacht- "
                "und Hitzebedingungen; Auswertung je Bezirk; Betroffene von Sparplan-Maßnahmen.",
-         kann="Adresse oder Standort eingeben, Person wählen, Erreichbarkeit auf der Karte; „Alle Personen“ als "
-              "Schichtbild; Wegsuche im Browser.",
+         kann="Adresse eingeben und sehen, wie viele Ziele in 15 Minuten liegen, mit Stadtmittel als Vergleich; Weg zu "
+              "jedem Ziel auf der Karte; zu Fuß, Rad oder Bus; Personen und Bezirke im Vergleich; einen neuen Ort "
+              "auf die Karte setzen. Alles im Browser gerechnet.",
          grafik="Szenen „wege“ und „wege-apotheke“.",
          quellen="OpenStreetMap (ODbL), Zensus-Gitter 2022 (dl-de/by-2-0), Fahrplan VGI (GTFS), Bezirke der Stadt.",
          vorsicht="Bezirkswerte hängen daran, ob OpenStreetMap ein Ziel kennt; 0 % in einem Bezirk nicht als "

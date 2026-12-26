@@ -30,6 +30,7 @@ DATEN_VZ = os.path.join(os.path.dirname(HIER), "data")
 sys.path.insert(0, HIER)
 from entwuerfe_bauen import ist_sammelueberschrift  # noqa: E402
 from referenzen import bare_positionen, ist_beteiligung, top_ref  # noqa: E402
+import wege_mittel  # noqa: E402
 from feed_bauen import KEIN_STADTBEZIRK, STAND_REIHENFOLGE, STATUS_ALLE  # noqa: E402
 
 fehler, warnungen = [], []
@@ -450,6 +451,17 @@ def p_wege_personen(zellen, orte):
         im_js = None
     if im_js != personen:
         fehlt("wege-personen.js passt nicht zu wege-personen.json (wege_bauen.py neu laufen lassen)")
+    # Stadtmittel neben dem Ergebnis der eigenen Adresse: muss zu den Zellen passen
+    with open(os.path.join(DATEN_VZ, "wege-mittel.js"), encoding="utf-8") as f:
+        js = f.read()
+    if json.loads(js[js.index("=") + 1:].strip().rstrip(";")) != wege_mittel.rechne():
+        fehlt("wege-mittel.js passt nicht zu den Zellen (scraper/wege_mittel.py laufen lassen)")
+    # jedes Ziel und jede Person braucht ein Zeichen (wege-zeichen.js)
+    with open(os.path.join(DATEN_VZ, "..", "wege-zeichen.js"), encoding="utf-8") as f:
+        zeichen = f.read()
+    for k in set(personen["reihe"]) | {z for p in personen["personen"].values() for z in p["ziele"]}:
+        if not re.search(r"^  " + re.escape(k) + r": '", zeichen, re.M):
+            fehlt(f"wege-zeichen.js: kein Zeichen fuer {k}")
     kats = {k["id"] for k in orte["kategorien"]}
     n_orte = len(orte["orte"])
     for pid in personen["reihe"]:
