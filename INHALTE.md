@@ -57,7 +57,7 @@ Adresse: https://schanzer-papierpanther.de/themen.html
 - 21 % der Adressen liegen in einem Gebiet, das der Wärmeplan für Fernwärme vorsieht, 69 % in einem Prüfgebiet mit Gasleitung. Was steht für Ihre Adresse drin?
 - 62,6 % der Haushalte wohnen zur Miete. Wem die Wohnungen gehören und wie viele leer stehen (Zensus 2022).
 - bis 31.10.2027 gilt der Mietspiegel. Rechnen Sie nach, was für Ihre Wohnung üblich ist – und wo die Mietpreisbremse greift.
-- 16 Pläne im Verfahren und 427 geltende Bebauungspläne: wie weit jeder ist, mit Planzeichnung, Gutachten und den Beratungen im Bezirksausschuss.
+- 17 Pläne im Verfahren und 427 geltende Bebauungspläne: wie weit jeder ist, mit Planzeichnung, Gutachten und den Beratungen im Bezirksausschuss.
 - 8 von 100 Wegen legen Ingolstädterinnen und Ingolstädter mit Bus und Bahn zurück, 48 mit dem Auto, 26 zu Fuß. Wie es in Ihrem Bezirk aussieht und was der Stadtrat beschließen soll.
 - 48 % der Menschen ab 65 erreichen in ihrem Tempo eine Apotheke in 15 Minuten zu Fuß, in Oberhaunstadt 0 %. Wie ist es bei Ihnen?
 - 12 Bezirksausschüsse vertreten die Stadtteile. Wer dort für Sie sitzt, der Mängelmelder und Projekte zum Mitmachen.
@@ -124,7 +124,7 @@ Adresse: https://schanzer-papierpanther.de/suche.html
 
 **Zahlen** (2026-12-14):
 
-- 2.310 Beratungen und 455 Bebauungspläne im Suchindex
+- 2.310 Beratungen und 456 Bebauungspläne im Suchindex
 
 **Schaubild:** Kein Schaubild.
 
@@ -329,9 +329,9 @@ Adresse: https://schanzer-papierpanther.de/wohnen.html
 **Kachel:** 62,6 % der Haushalte wohnen zur Miete. Wem die Wohnungen gehören und wie viele leer stehen (Zensus 2022).  
 *Einfache Sprache:* So viele Haushalte wohnen zur Miete. Und: Wem gehören die Wohnungen?
 
-**Worum es geht:** Mieten oder besitzen, wem die Wohnungen gehören, Leerstand, was die Stadt tun kann und was nicht, Wohnen im Haushalt, Stadtratsvorgänge. Erklärt statt fordert.
+**Worum es geht:** Mieten oder besitzen, wem die Wohnungen gehören, was sie im Schnitt kosten, Leerstand. Was die Stadt beim Wohnen tun kann, ist noch nicht erklärt.
 
-**Was man dort tun kann:** Vergleich Zensus 2011 und 2022; Werkzeuge der Stadt im festen Raster.
+**Was man dort tun kann:** Vergleich Zensus 2011 und 2022, Vergleich der acht bayerischen Großstädte.
 
 **Zahlen** (Zensus 2022 (Stichtag 15.05.2022), abgerufen 23.10.2026):
 
@@ -375,17 +375,17 @@ Adresse: https://schanzer-papierpanther.de/miete.html
 
 Adresse: https://schanzer-papierpanther.de/plaene.html
 
-**Kachel:** 16 Pläne im Verfahren und 427 geltende Bebauungspläne: wie weit jeder ist, mit Planzeichnung, Gutachten und den Beratungen im Bezirksausschuss.  
+**Kachel:** 17 Pläne im Verfahren und 427 geltende Bebauungspläne: wie weit jeder ist, mit Planzeichnung, Gutachten und den Beratungen im Bezirksausschuss.  
 *Einfache Sprache:* So viele Pläne für neue Bau-Gebiete macht die Stadt gerade. Hier sehen Sie: Wie weit ist jeder Plan?
 
 **Worum es geht:** Stand jedes Bebauungsplans: Grundsatz, Aufstellung, Entwurf, Satzung, in Kraft; mit Planzeichnung, Gutachten nach Alltagsfragen (Verkehr, Lärm, Natur …) und Beratungen im Bezirksausschuss. Angestoßen durch einen Antrag des BZA Friedrichshofen/Hollerstauden.
 
 **Was man dort tun kann:** Suche nach Plan, Bezirk und Stand; Umgriffe auf der Karte.
 
-**Zahlen** (Stand 10.11.2026):
+**Zahlen** (Stand 14.12.2026):
 
-- 16 Bebauungspläne im Verfahren, 427 in Kraft
-- Zuletzt bewegt: Nr. 935 Solarpark Winden südlich B16 (Süd, satzung, 29.10.2026); Nr. 114 M Ä II Südlich der Stinnesstraße (Nordwest, entwurf, 28.10.2026); Nr. 196 Friedrichshofen - Dachsberg (Friedrichshofen-Hollerst., entwurf, 27.10.2026); Nr. 107 H Am Samhof (Friedrichshofen-Hollerst., kraft, 27.10.2026); Nr. 120 C Ä I Wohnen an der Weningstraße (Südost, kraft, 08.10.2026)
+- 17 Bebauungspläne im Verfahren, 427 in Kraft
+- Zuletzt bewegt: Nr. 930 Ä III 3. Änderung Weiherfeld (ohne Bezirk, entwurf, 10.12.2026); Nr. 114 M Ä II Südlich der Stinnesstraße (Nordwest, entwurf, 19.11.2026); Nr. 935 Solarpark Winden südlich B16 (Süd, satzung, 29.10.2026); Nr. 196 Friedrichshofen - Dachsberg (Friedrichshofen-Hollerst., entwurf, 27.10.2026); Nr. 107 H Am Samhof (Friedrichshofen-Hollerst., kraft, 27.10.2026)
 
 **Schaubild:** Szene „plaene“ (Stadtkarte).
 

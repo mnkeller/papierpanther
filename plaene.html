@@ -22,8 +22,8 @@
 <link rel="preload" href="schrift/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schrift.css">
 <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
-<link rel="stylesheet" href="basis.css">
-<link rel="stylesheet" href="themenseite.css">
+<link rel="stylesheet" href="basis.css?v=2026-12-26">
+<link rel="stylesheet" href="themenseite.css?v=2026-12-26">
 <style>
   :root {
     /* Balken: Ingolstadt in Petrol, Vergleichsstaedte in Grau, der
@@ -206,6 +206,7 @@
   .mehr-knopf { font: inherit; font-size: .9rem; cursor: pointer; background: var(--card); border: 1px solid var(--border-strong); border-radius: 999px;
     padding: .4rem 1rem; margin: .5rem 0 0; color: var(--primary-dark); }
   .mehr-knopf:hover { background: var(--bg-warm); }
+  .plan-inhalt li a { display: inline-block; padding: 4px 0; }
 </style>
 </head>
 <body>
@@ -248,8 +249,6 @@
       <p class="stichtag" id="txt-stichtag"></p>
     </section>
 
-    <div class="kasten" id="kasten-test"></div>
-
     <section id="plaene">
       <h2 id="txt-plaene-h2"></h2>
       <p id="txt-plaene-p"></p>
@@ -273,6 +272,7 @@
     <section id="grenzen">
       <h2 id="txt-grenzen-h2"></h2>
       <ul class="fehlt-liste" id="grenzen-liste"></ul>
+      <div class="kasten" id="kasten-test"></div>
     </section>
 
     <div class="stand quellen" id="quellen-block"><p>Lade Quellenangaben …</p></div>
@@ -290,12 +290,12 @@
   </div>
 </footer>
 
-<script src="data/plaene.js"></script>
+<script src="data/plaene.js?v=2026-12-26"></script>
 <script src="seiten/hilfen.js"></script>
-<script src="seiten/plaene.js"></script>
+<script src="seiten/plaene.js?v=2026-12-26"></script>
 
-<script src="kopf.js" defer></script>
-<script src="grafik/kern.js" defer></script>
+<script src="kopf.js?v=2026-12-26" defer></script>
+<script src="grafik/kern.js?v=2026-12-26" defer></script>
 <script src="zaehler.js" defer></script>
 </body>
 </html>

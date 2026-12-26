@@ -45,7 +45,7 @@ GRAFIK.szene({
     api.szene.innerHTML =
       '<div class="leiste" id="mo-orte"><span class="etikett">Wo</span></div>' +
       '<div class="leiste" id="mo-modus"><span class="etikett">Karte zeigt</span></div>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Karte der Stadtbezirke und eine Straße, deren Spuren so breit sind wie die Anteile der Verkehrsmittel"></svg>';
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Karte der Stadtbezirke und eine Straße, deren Spuren so breit sind wie die Anteile der Verkehrsmittel"></svg>';
     var svg = api.szene.querySelector('svg');
     var defs = el('defs', {}, svg);
     var muster = el('pattern', { id: 'mo-schraffur', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);

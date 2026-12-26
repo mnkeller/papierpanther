@@ -106,6 +106,8 @@ function zurueckKnopf() {
 
 /* ------------------------------------------------------------ Ergebnis je Zustand */
 const PLANSTAND = { grundsatz: ['Grundsatzbeschluss', 'Die Stadt will hier planen'], aufstellung: ['in Aufstellung', 'Der Plan fängt an'], entwurf: ['Entwurf liegt vor', 'Es gibt einen Entwurf'], satzung: ['beschlossen, noch nicht in Kraft', 'Der Plan ist beschlossen'], kraft: ['in Kraft', 'Der Plan gilt'] };
+// Ohne Protokoll ist nur die Beratung belegt
+const PLANSTAND_OFFEN = { satzung: ['Satzung beraten', 'Über den Plan wurde gesprochen'], aufstellung: ['Aufstellung beraten', 'Über den Plan wurde gesprochen'], grundsatz: ['Grundsatz beraten', 'Über den Plan wurde gesprochen'] };
 const WAERME = {
   netz: ['Fernwärme ist hier vorgesehen', 'Hier ist Fern-Wärme geplant', 'Der Plan hält einen Anschluss für gut machbar. Eine Zusage ist das nicht.', 'Das ist aber kein Versprechen.', '#b8430f'],
   netz_spaeter: ['Fernwärme ist möglich, mit geringer Priorität', 'Fern-Wärme kommt vielleicht später', 'Das Netz müsste erst hierher gebaut werden. Einen Termin gibt es nicht.', 'Das Netz muss erst gebaut werden.', '#dba23a'],
@@ -200,7 +202,7 @@ async function adresseZeigen(nr) {
   const gesehen = new Set(), einmal = plaene.filter((x) => !gesehen.has(x.p.id) && gesehen.add(x.p.id));
   if (einmal.length) {
     liste(s, einmal.slice(0, 6).map((x) => textZeile(x.p.nr + ' ' + x.p.name,
-      (PLANSTAND[x.p.schritt] || ['', ''])[PP.istLeicht() ? 1 : 0] + (x.m ? ', ' + rund(x.m) : L(', gilt für diese Adresse', ', für Ihre Adresse')).replace(', gilt für', x.p.schritt === 'kraft' ? ', gilt für' : ', betrifft'), 'plaene.html#plan-' + x.p.id)));
+      ((x.p.offen && PLANSTAND_OFFEN[x.p.schritt]) || PLANSTAND[x.p.schritt] || ['', ''])[PP.istLeicht() ? 1 : 0] + (x.m ? ', ' + rund(x.m) : L(', gilt für diese Adresse', ', für Ihre Adresse')).replace(', gilt für', x.p.schritt === 'kraft' ? ', gilt für' : ', betrifft'), 'plaene.html#plan-' + x.p.id)));
   } else s.appendChild(el('p', null, L('Für diese Adresse gibt es im Landesportal keinen Bebauungsplan, und in der Umgebung ist keiner im Verfahren.', 'Hier gibt es keinen Bau-Plan.')));
   s.appendChild(el('p', 'quelle', L('Gebiete: Bauleitpläne Bayern, auf etwa zehn Meter genau. Verbindlich sind die Pläne der Stadt.', 'Die Karte ist nicht ganz genau.')));
 

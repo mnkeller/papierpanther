@@ -211,6 +211,8 @@
     offeneKarten.forEach(function (k) { if (k.classList.contains('offen') && !k.contains(ev.target)) k.classList.remove('offen'); });
   }, true);
   function ladeSkript(src) {
+    // Bringt die Seite die Datei schon mit (dort mit ?v=), nicht noch einmal laden
+    if (document.querySelector('script[src^="' + src + '?v="]')) return Promise.resolve();
     return new Promise(function (ok, fehler) {
       var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { fehler(new Error(src)); };
       document.head.appendChild(s);

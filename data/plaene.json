@@ -1,7 +1,7 @@
 {
  "erzeugt_von": "scraper/plaene_bauen.py",
- "erzeugt_am": "2026-11-14",
- "stand": "2026-11-10",
+ "erzeugt_am": "2026-12-26",
+ "stand": "2026-12-14",
  "zeitraum": {
   "alle_gremien_ab": "2023-11",
   "stadtrat_planungsausschuss_ab": "2014-01"
@@ -14,6 +14,468 @@
  },
  "plaene": [
   {
+   "id": "930-ae-iii",
+   "nr": "930 Ä III",
+   "name": "3. Änderung Weiherfeld",
+   "kurz": "",
+   "vorhabenbezogen": false,
+   "fnp": false,
+   "bezirk": "",
+   "bezirk_name": "",
+   "status": {
+    "schritt": "entwurf",
+    "datum": "2026-12-10",
+    "quelle": "rat",
+    "ergebnis_offen": true
+   },
+   "stationen": {
+    "entwurf": {
+     "datum": "2026-12-10",
+     "quelle": "rat"
+    }
+   },
+   "stand": {
+    "schritt": "entwurf",
+    "zusatz": "zugleich Aufstellungsbeschluss",
+    "datum": "2026-12-10",
+    "gremium": "Stadtrat",
+    "ergebnis": "",
+    "formel": "",
+    "vorlage": "V0672/26"
+   },
+   "amt": null,
+   "hinweis": "",
+   "hinweis_l": "",
+   "letzte_bewegung": "2026-12-10",
+   "im_rat": true,
+   "text": {
+    "titel": "Bebauungs- und Grünordnungsplan Nr. 930 Ä III \"3. Änderung Weiherfeld\"",
+    "n": "",
+    "titel_l": "",
+    "l": "",
+    "von_hand": false
+   },
+   "zeichnungen": [
+    {
+     "titel": "Anlage 02 Bebauungsplan",
+     "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255396&type=do",
+     "datum": "2026-12-10",
+     "schritt": "entwurf",
+     "vorlage": "V0672/26"
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": "entwurf",
+     "zusatz": "zugleich Aufstellungsbeschluss",
+     "datum": "2026-12-10",
+     "gremium": "Stadtrat",
+     "geplant": false,
+     "vorlage": "V0672/26",
+     "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=23431",
+     "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13557",
+     "titel": "Bebauungs- und Grünordnungsplan Nr. 930 Ä III \"3. Änderung Weiherfeld\" — - Änderungsbeschluss / Entwurfsgenehmigung -",
+     "ergebnis": "",
+     "formel": "",
+     "vorberatung": [
+      {
+       "datum": "2026-11-26",
+       "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit"
+      }
+     ],
+     "anlagen": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254599&type=do",
+       "art": "vorlage"
+      },
+      {
+       "titel": "Anlage 01 Begründung",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255395&type=do",
+       "art": "begruendung"
+      },
+      {
+       "titel": "Anlage 02 Bebauungsplan",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255396&type=do",
+       "art": "plan"
+      },
+      {
+       "titel": "Anlage 03 Freiflächengestaltungsplan",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255397&type=do",
+       "art": "sonst"
+      },
+      {
+       "titel": "Anlage 04 Auswirkungsanalyse",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=255398&type=do",
+       "art": "sonst"
+      }
+     ]
+    }
+   ],
+   "dazu": [],
+   "umgriff": false
+  },
+  {
+   "id": "114-m-ae-ii",
+   "nr": "114 M Ä II",
+   "name": "Südlich der Stinnesstraße",
+   "kurz": "",
+   "vorhabenbezogen": false,
+   "fnp": true,
+   "bezirk": "02",
+   "bezirk_name": "Nordwest",
+   "status": {
+    "schritt": "entwurf",
+    "datum": "2026-03-26",
+    "quelle": "rat"
+   },
+   "stationen": {
+    "aufstellung": {
+     "datum": "2024-04-10",
+     "quelle": "rat"
+    },
+    "entwurf": {
+     "datum": "2026-03-26",
+     "quelle": "rat"
+    }
+   },
+   "stand": {
+    "schritt": "entwurf",
+    "zusatz": "",
+    "datum": "2026-03-26",
+    "gremium": "Stadtrat",
+    "ergebnis": "beschlossen",
+    "formel": "Mit allen Stimmen",
+    "vorlage": "V0080/26"
+   },
+   "amt": null,
+   "hinweis": "",
+   "hinweis_l": "",
+   "letzte_bewegung": "2026-11-19",
+   "im_rat": true,
+   "text": {
+    "titel": "Neues Stadtquartier südlich der Stinnesstraße nimmt Form an",
+    "n": "Für das Gebiet südlich der Stinnesstraße, zwischen Hans-Stuck-Straße und Richard-Wagner-Straße, wird der Entwurf eines Bebauungsplans genehmigt. Das bisher als Kerngebiet festgesetzte Areal soll künftig als „Urbanes Gebiet“ ausgewiesen werden, das Wohnen und andere Nutzungen wie Gewerbe mischt. Hintergrund ist der anhaltende Druck auf den Wohnungsmarkt durch die wachsende Stadtbevölkerung; das Quartier soll eine Schnittstelle zwischen Piuspark und bestehender Wohnbebauung bilden.",
+    "titel_l": "Ein neues Stadt-Viertel an der Stinnes-Straße",
+    "l": "An der Stinnes-Straße soll ein neues Viertel entstehen. Dort können Menschen wohnen und arbeiten. Der Plan dafür ist ein Stück weiter. Der Grund für den Bau: Ingolstadt wächst und braucht mehr Wohnungen.",
+    "von_hand": false
+   },
+   "zeichnungen": [
+    {
+     "titel": "Anlage 3 Bebauungsplan",
+     "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247121&type=do",
+     "datum": "2026-03-26",
+     "schritt": "entwurf",
+     "vorlage": "V0080/26"
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": "aufstellung",
+     "zusatz": "",
+     "datum": "2024-04-10",
+     "gremium": "Stadtrat",
+     "geplant": false,
+     "vorlage": "V0083/24",
+     "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=18822",
+     "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10111",
+     "titel": "Bebauungs- und Grünordnungsplan Nr. 114 M Ä II \"Südlich der Stinnesstraße“ — - Änderungsbeschluss/Aufstellungsbeschluss und Anpassung des Flächennutzungsplans -",
+     "ergebnis": "beschlossen",
+     "formel": "Mit allen Stimmen",
+     "vorberatung": [
+      {
+       "datum": "2024-03-14",
+       "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit"
+      }
+     ],
+     "anlagen": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=214297&type=do",
+       "art": "vorlage"
+      },
+      {
+       "titel": "Beschluss StR",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216997&type=do",
+       "art": "beschluss"
+      },
+      {
+       "titel": "Vorberatung PLA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216433&type=do",
+       "art": "beschluss"
+      },
+      {
+       "titel": "Anlage 1 Begründung des Bebauungs- und Grünordnungsplans",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=214864&type=do",
+       "art": "natur"
+      },
+      {
+       "titel": "Anlage 2 Bebauungs- und Grünordnungsplan",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=214865&type=do",
+       "art": "natur"
+      }
+     ]
+    },
+    {
+     "schritt": "entwurf",
+     "zusatz": "",
+     "datum": "2026-03-26",
+     "gremium": "Stadtrat",
+     "geplant": false,
+     "vorlage": "V0080/26",
+     "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22822",
+     "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13513",
+     "titel": "Bebauungs- und Grünordnungsplan Nr. 114 M Ä II „Südlich der Stinnesstraße“; Entwurfsgenehmigung",
+     "ergebnis": "beschlossen",
+     "formel": "Mit allen Stimmen",
+     "vorberatung": [
+      {
+       "datum": "2026-03-12",
+       "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit"
+      }
+     ],
+     "anlagen": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247087&type=do",
+       "art": "vorlage"
+      },
+      {
+       "titel": "Beschluss StR",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=248523&type=do",
+       "art": "beschluss"
+      },
+      {
+       "titel": "Vorberatung PLA 12.03.26",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=248549&type=do",
+       "art": "beschluss"
+      },
+      {
+       "titel": "Anlage 1 Abwägung",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247119&type=do",
+       "art": "abwaegung"
+      },
+      {
+       "titel": "Anlage 2 Begründung B-Plan",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247120&type=do",
+       "art": "begruendung"
+      },
+      {
+       "titel": "Anlage 3 Bebauungsplan",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247121&type=do",
+       "art": "plan"
+      },
+      {
+       "titel": "Anlage 4 Lärmgutachten",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247122&type=do",
+       "art": "laerm"
+      },
+      {
+       "titel": "Anlage 5 Relevanzprüfung saP",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247123&type=do",
+       "art": "natur"
+      }
+     ]
+    }
+   ],
+   "dazu": [
+    {
+     "datum": "2026-11-19",
+     "gremium": "Ausschuss für Soziales, Gesundheit, Stiftungen und Familien",
+     "titel": "Einrichtung eines Stadtteilmanagements im Quartier \"Stinnesstraße\"",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13551",
+     "bza": false,
+     "geplant": false,
+     "dokumente": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=254764&type=do"
+      }
+     ]
+    },
+    {
+     "datum": "2026-11-18",
+     "gremium": "Bezirksausschuss II-Nordwest",
+     "titel": "Information durch das Stadtplanungsamt zum Entwurf des Bebauungs- und Grünordnungsplans \"Südlich der Stinnesstraße\", Verfahrensbeteiligung des BZA",
+     "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14357",
+     "bza": true,
+     "geplant": false,
+     "dokumente": [
+      {
+       "titel": "Su¨dlich der Stinnesstr.BZA II",
+       "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=255447&type=do"
+      }
+     ]
+    },
+    {
+     "datum": "2026-10-28",
+     "gremium": "Kommission Quartiersentwicklung Piusviertel",
+     "titel": "Quartier Stinnesstraße",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13765",
+     "bza": false,
+     "geplant": false,
+     "dokumente": []
+    },
+    {
+     "datum": "2024-10-23",
+     "gremium": "Kommission Quartiersentwicklung Piusviertel",
+     "titel": "Bauprojekt Stinnesstraße - Bayernheim Herr Rzezacz",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10309",
+     "bza": false,
+     "geplant": false,
+     "dokumente": []
+    },
+    {
+     "datum": "2024-10-23",
+     "gremium": "Kommission Quartiersentwicklung Piusviertel",
+     "titel": "Bauprojekt Stinnesstraße - GWG Herr Bendzko",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10309",
+     "bza": false,
+     "geplant": false,
+     "dokumente": []
+    },
+    {
+     "datum": "2024-07-24",
+     "gremium": "Bezirksausschuss II-Nordwest",
+     "titel": "Sachstandbericht: Karl Hofmann zum Quartiersmanagement in der Stinnesstraße",
+     "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=11738",
+     "bza": true,
+     "geplant": false,
+     "dokumente": []
+    },
+    {
+     "datum": "2024-07-24",
+     "gremium": "Bezirksausschuss II-Nordwest",
+     "titel": "Stellungnahme: Stadtplanungsamt zu BPlan 114 M ÄI – Südl. der Stinnesstraße",
+     "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=11738",
+     "bza": true,
+     "geplant": false,
+     "dokumente": []
+    },
+    {
+     "datum": "2024-06-04",
+     "gremium": "Stadtrat",
+     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10119",
+     "bza": false,
+     "geplant": false,
+     "dokumente": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
+      },
+      {
+       "titel": "Beschluss StR",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
+      },
+      {
+       "titel": "Vorberatung FWA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
+      },
+      {
+       "titel": "Vorberatung SGA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
+      },
+      {
+       "titel": "Vorberatung VPA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
+      }
+     ]
+    },
+    {
+     "datum": "2024-05-15",
+     "gremium": "Ausschuss für Verwaltung, Personal und Recht",
+     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10118",
+     "bza": false,
+     "geplant": false,
+     "dokumente": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
+      },
+      {
+       "titel": "Beschluss StR",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
+      },
+      {
+       "titel": "Vorberatung FWA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
+      },
+      {
+       "titel": "Vorberatung SGA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
+      },
+      {
+       "titel": "Vorberatung VPA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
+      }
+     ]
+    },
+    {
+     "datum": "2024-05-14",
+     "gremium": "Ausschuss für Finanzen und Personal",
+     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10117",
+     "bza": false,
+     "geplant": false,
+     "dokumente": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
+      },
+      {
+       "titel": "Beschluss StR",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
+      },
+      {
+       "titel": "Vorberatung FWA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
+      },
+      {
+       "titel": "Vorberatung SGA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
+      },
+      {
+       "titel": "Vorberatung VPA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
+      }
+     ]
+    },
+    {
+     "datum": "2024-04-30",
+     "gremium": "Ausschuss für Soziales, Gesundheit, Stiftungen und Familien",
+     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
+     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10114",
+     "bza": false,
+     "geplant": false,
+     "dokumente": [
+      {
+       "titel": "Vorlage",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
+      },
+      {
+       "titel": "Beschluss StR",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
+      },
+      {
+       "titel": "Vorberatung FWA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
+      },
+      {
+       "titel": "Vorberatung SGA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
+      },
+      {
+       "titel": "Vorberatung VPA",
+       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
+      }
+     ]
+    }
+   ],
+   "umgriff": true
+  },
+  {
    "id": "935",
    "nr": "935",
    "name": "Solarpark Winden südlich B16",
@@ -25,7 +487,8 @@
    "status": {
     "schritt": "satzung",
     "datum": "2026-10-29",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "entwurf": {
@@ -389,352 +852,6 @@
      "bza": true,
      "geplant": false,
      "dokumente": []
-    }
-   ],
-   "umgriff": true
-  },
-  {
-   "id": "114-m-ae-ii",
-   "nr": "114 M Ä II",
-   "name": "Südlich der Stinnesstraße",
-   "kurz": "",
-   "vorhabenbezogen": false,
-   "fnp": true,
-   "bezirk": "02",
-   "bezirk_name": "Nordwest",
-   "status": {
-    "schritt": "entwurf",
-    "datum": "2026-03-26",
-    "quelle": "rat"
-   },
-   "stationen": {
-    "aufstellung": {
-     "datum": "2024-04-10",
-     "quelle": "rat"
-    },
-    "entwurf": {
-     "datum": "2026-03-26",
-     "quelle": "rat"
-    }
-   },
-   "stand": {
-    "schritt": "entwurf",
-    "zusatz": "",
-    "datum": "2026-03-26",
-    "gremium": "Stadtrat",
-    "ergebnis": "beschlossen",
-    "formel": "Mit allen Stimmen",
-    "vorlage": "V0080/26"
-   },
-   "amt": null,
-   "hinweis": "",
-   "hinweis_l": "",
-   "letzte_bewegung": "2026-10-28",
-   "im_rat": true,
-   "text": {
-    "titel": "Neues Stadtquartier südlich der Stinnesstraße nimmt Form an",
-    "n": "Für das Gebiet südlich der Stinnesstraße, zwischen Hans-Stuck-Straße und Richard-Wagner-Straße, wird der Entwurf eines Bebauungsplans genehmigt. Das bisher als Kerngebiet festgesetzte Areal soll künftig als „Urbanes Gebiet“ ausgewiesen werden, das Wohnen und andere Nutzungen wie Gewerbe mischt. Hintergrund ist der anhaltende Druck auf den Wohnungsmarkt durch die wachsende Stadtbevölkerung; das Quartier soll eine Schnittstelle zwischen Piuspark und bestehender Wohnbebauung bilden.",
-    "titel_l": "Ein neues Stadt-Viertel an der Stinnes-Straße",
-    "l": "An der Stinnes-Straße soll ein neues Viertel entstehen. Dort können Menschen wohnen und arbeiten. Der Plan dafür ist ein Stück weiter. Der Grund für den Bau: Ingolstadt wächst und braucht mehr Wohnungen.",
-    "von_hand": false
-   },
-   "zeichnungen": [
-    {
-     "titel": "Anlage 3 Bebauungsplan",
-     "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247121&type=do",
-     "datum": "2026-03-26",
-     "schritt": "entwurf",
-     "vorlage": "V0080/26"
-    }
-   ],
-   "schritte": [
-    {
-     "schritt": "aufstellung",
-     "zusatz": "",
-     "datum": "2024-04-10",
-     "gremium": "Stadtrat",
-     "geplant": false,
-     "vorlage": "V0083/24",
-     "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=18822",
-     "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10111",
-     "titel": "Bebauungs- und Grünordnungsplan Nr. 114 M Ä II \"Südlich der Stinnesstraße“ — - Änderungsbeschluss/Aufstellungsbeschluss und Anpassung des Flächennutzungsplans -",
-     "ergebnis": "beschlossen",
-     "formel": "Mit allen Stimmen",
-     "vorberatung": [
-      {
-       "datum": "2024-03-14",
-       "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit"
-      }
-     ],
-     "anlagen": [
-      {
-       "titel": "Vorlage",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=214297&type=do",
-       "art": "vorlage"
-      },
-      {
-       "titel": "Beschluss StR",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216997&type=do",
-       "art": "beschluss"
-      },
-      {
-       "titel": "Vorberatung PLA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216433&type=do",
-       "art": "beschluss"
-      },
-      {
-       "titel": "Anlage 1 Begründung des Bebauungs- und Grünordnungsplans",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=214864&type=do",
-       "art": "natur"
-      },
-      {
-       "titel": "Anlage 2 Bebauungs- und Grünordnungsplan",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=214865&type=do",
-       "art": "natur"
-      }
-     ]
-    },
-    {
-     "schritt": "entwurf",
-     "zusatz": "",
-     "datum": "2026-03-26",
-     "gremium": "Stadtrat",
-     "geplant": false,
-     "vorlage": "V0080/26",
-     "vorlage_url": "https://www.ingolstadt.de/sessionnet/vo0050.php?__kvonr=22822",
-     "sitzung_url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13513",
-     "titel": "Bebauungs- und Grünordnungsplan Nr. 114 M Ä II „Südlich der Stinnesstraße“; Entwurfsgenehmigung",
-     "ergebnis": "beschlossen",
-     "formel": "Mit allen Stimmen",
-     "vorberatung": [
-      {
-       "datum": "2026-03-12",
-       "gremium": "Ausschuss für Stadtentwicklung, Bau, Umwelt und Nachhaltigkeit"
-      }
-     ],
-     "anlagen": [
-      {
-       "titel": "Vorlage",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247087&type=do",
-       "art": "vorlage"
-      },
-      {
-       "titel": "Beschluss StR",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=248523&type=do",
-       "art": "beschluss"
-      },
-      {
-       "titel": "Vorberatung PLA 12.03.26",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=248549&type=do",
-       "art": "beschluss"
-      },
-      {
-       "titel": "Anlage 1 Abwägung",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247119&type=do",
-       "art": "abwaegung"
-      },
-      {
-       "titel": "Anlage 2 Begründung B-Plan",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247120&type=do",
-       "art": "begruendung"
-      },
-      {
-       "titel": "Anlage 3 Bebauungsplan",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247121&type=do",
-       "art": "plan"
-      },
-      {
-       "titel": "Anlage 4 Lärmgutachten",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247122&type=do",
-       "art": "laerm"
-      },
-      {
-       "titel": "Anlage 5 Relevanzprüfung saP",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=247123&type=do",
-       "art": "natur"
-      }
-     ]
-    }
-   ],
-   "dazu": [
-    {
-     "datum": "2026-11-18",
-     "gremium": "Bezirksausschuss II-Nordwest",
-     "titel": "Information durch das Stadtplanungsamt zum Entwurf des Bebauungs- und Grünordnungsplans \"Südlich der Stinnesstraße\", Verfahrensbeteiligung des BZA",
-     "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=14357",
-     "bza": true,
-     "geplant": true,
-     "dokumente": [
-      {
-       "titel": "Su¨dlich der Stinnesstr.BZA II",
-       "url": "https://www.ingolstadt.de/sessionnetbza/getfile.php?id=255447&type=do"
-      }
-     ]
-    },
-    {
-     "datum": "2026-10-28",
-     "gremium": "Kommission Quartiersentwicklung Piusviertel",
-     "titel": "Quartier Stinnesstraße",
-     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=13765",
-     "bza": false,
-     "geplant": false,
-     "dokumente": []
-    },
-    {
-     "datum": "2024-10-23",
-     "gremium": "Kommission Quartiersentwicklung Piusviertel",
-     "titel": "Bauprojekt Stinnesstraße - Bayernheim Herr Rzezacz",
-     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10309",
-     "bza": false,
-     "geplant": false,
-     "dokumente": []
-    },
-    {
-     "datum": "2024-10-23",
-     "gremium": "Kommission Quartiersentwicklung Piusviertel",
-     "titel": "Bauprojekt Stinnesstraße - GWG Herr Bendzko",
-     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10309",
-     "bza": false,
-     "geplant": false,
-     "dokumente": []
-    },
-    {
-     "datum": "2024-07-24",
-     "gremium": "Bezirksausschuss II-Nordwest",
-     "titel": "Sachstandbericht: Karl Hofmann zum Quartiersmanagement in der Stinnesstraße",
-     "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=11738",
-     "bza": true,
-     "geplant": false,
-     "dokumente": []
-    },
-    {
-     "datum": "2024-07-24",
-     "gremium": "Bezirksausschuss II-Nordwest",
-     "titel": "Stellungnahme: Stadtplanungsamt zu BPlan 114 M ÄI – Südl. der Stinnesstraße",
-     "url": "https://www.ingolstadt.de/sessionnetbza/si0056.php?__ksinr=11738",
-     "bza": true,
-     "geplant": false,
-     "dokumente": []
-    },
-    {
-     "datum": "2024-06-04",
-     "gremium": "Stadtrat",
-     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
-     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10119",
-     "bza": false,
-     "geplant": false,
-     "dokumente": [
-      {
-       "titel": "Vorlage",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
-      },
-      {
-       "titel": "Beschluss StR",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
-      },
-      {
-       "titel": "Vorberatung FWA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
-      },
-      {
-       "titel": "Vorberatung SGA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
-      },
-      {
-       "titel": "Vorberatung VPA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
-      }
-     ]
-    },
-    {
-     "datum": "2024-05-15",
-     "gremium": "Ausschuss für Verwaltung, Personal und Recht",
-     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
-     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10118",
-     "bza": false,
-     "geplant": false,
-     "dokumente": [
-      {
-       "titel": "Vorlage",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
-      },
-      {
-       "titel": "Beschluss StR",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
-      },
-      {
-       "titel": "Vorberatung FWA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
-      },
-      {
-       "titel": "Vorberatung SGA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
-      },
-      {
-       "titel": "Vorberatung VPA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
-      }
-     ]
-    },
-    {
-     "datum": "2024-05-14",
-     "gremium": "Ausschuss für Finanzen und Personal",
-     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
-     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10117",
-     "bza": false,
-     "geplant": false,
-     "dokumente": [
-      {
-       "titel": "Vorlage",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
-      },
-      {
-       "titel": "Beschluss StR",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
-      },
-      {
-       "titel": "Vorberatung FWA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
-      },
-      {
-       "titel": "Vorberatung SGA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
-      },
-      {
-       "titel": "Vorberatung VPA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
-      }
-     ]
-    },
-    {
-     "datum": "2024-04-30",
-     "gremium": "Ausschuss für Soziales, Gesundheit, Stiftungen und Familien",
-     "titel": "Filiale des Quartiersmanagements Piusviertel im Nordwesten unter Einbezug des neuen Wohngebietes an der Stinnesstraße",
-     "url": "https://www.ingolstadt.de/sessionnet/si0056.php?__ksinr=10114",
-     "bza": false,
-     "geplant": false,
-     "dokumente": [
-      {
-       "titel": "Vorlage",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=216272&type=do"
-      },
-      {
-       "titel": "Beschluss StR",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219071&type=do"
-      },
-      {
-       "titel": "Vorberatung FWA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=218948&type=do"
-      },
-      {
-       "titel": "Vorberatung SGA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=220223&type=do"
-      },
-      {
-       "titel": "Vorberatung VPA",
-       "url": "https://www.ingolstadt.de/sessionnet/getfile.php?id=219567&type=do"
-      }
-     ]
     }
    ],
    "umgriff": true
@@ -3697,7 +3814,8 @@
    "status": {
     "schritt": "entwurf",
     "datum": "2026-02-11",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -5075,7 +5193,8 @@
    "status": {
     "schritt": "entwurf",
     "datum": "2022-12-08",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -5343,7 +5462,8 @@
    "status": {
     "schritt": "grundsatz",
     "datum": "2022-03-31",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {},
    "stand": {
@@ -5405,7 +5525,8 @@
    "status": {
     "schritt": "entwurf",
     "datum": "2022-03-31",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -5516,7 +5637,8 @@
    "status": {
     "schritt": "entwurf",
     "datum": "2021-12-14",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "entwurf": {
@@ -5927,7 +6049,8 @@
    "status": {
     "schritt": "satzung",
     "datum": "2020-12-14",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -6018,7 +6141,8 @@
    "status": {
     "schritt": "satzung",
     "datum": "2020-10-23",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -6109,7 +6233,8 @@
    "status": {
     "schritt": "aufstellung",
     "datum": "2020-10-23",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -6431,7 +6556,8 @@
    "status": {
     "schritt": "aufstellung",
     "datum": "2019-06-06",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -6498,7 +6624,8 @@
    "status": {
     "schritt": "aufstellung",
     "datum": "2018-03-20",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -6712,7 +6839,8 @@
    "status": {
     "schritt": "aufstellung",
     "datum": "2018-10-25",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -7534,7 +7662,8 @@
    "status": {
     "schritt": "aufstellung",
     "datum": "2018-02-08",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -7923,7 +8052,8 @@
    "status": {
     "schritt": "satzung",
     "datum": "2017-10-26",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "satzung": {
@@ -9804,7 +9934,8 @@
    "status": {
     "schritt": "entwurf",
     "datum": "2015-12-03",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "entwurf": {
@@ -9984,7 +10115,8 @@
    "status": {
     "schritt": "aufstellung",
     "datum": "2015-11-17",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -10246,7 +10378,8 @@
    "status": {
     "schritt": "aufstellung",
     "datum": "2014-12-03",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "aufstellung": {
@@ -10407,7 +10540,8 @@
    "status": {
     "schritt": "entwurf",
     "datum": "2014-10-22",
-    "quelle": "rat"
+    "quelle": "rat",
+    "ergebnis_offen": true
    },
    "stationen": {
     "entwurf": {

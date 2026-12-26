@@ -39,6 +39,20 @@
     kraft: { n: "In Kraft", l: "Plan gilt", farbe: "var(--s-kraft)" },
     offen: { n: "Stand offen", l: "Stand unbekannt", farbe: "var(--s-offen)" }
   };
+  /* Kein Protokoll, kein Ergebnis: Dann ist nur belegt, dass der Schritt auf der
+     Tagesordnung stand (status.ergebnis_offen aus plaene_bauen.py). */
+  var BERATEN = {
+    grundsatz: ["Grundsatz beraten", "Darüber wurde gesprochen"],
+    aufstellung: ["Aufstellung beraten", "Darüber wurde gesprochen"],
+    entwurf: ["Entwurf beraten", "Über den Entwurf wurde gesprochen"],
+    satzung: ["Satzung beraten", "Über den Plan wurde gesprochen"]
+  };
+  function etikett(p) {
+    var s = p.status, b = s.ergebnis_offen && BERATEN[s.schritt];
+    if (b) return t(b[0], b[1]);
+    if (s.schritt === "satzung" && !p.umgriff) return t("Als Satzung beschlossen", "Plan ist beschlossen");
+    return t(SCHRITT[s.schritt].n, SCHRITT[s.schritt].l);
+  }
   var SCHRITT_NAME = {
     grundsatz: ["Grundsatzbeschluss", "Erste Entscheidung"],
     aufstellung: ["Aufstellungsbeschluss", "Start vom Plan"],
@@ -144,7 +158,7 @@
     meta.push(p.bezirk_name ? t("Bezirk ", "Bezirk ") + esc(p.bezirk_name) : t("Bezirk noch nicht zugeordnet", "Bezirk unbekannt"));
     if (p.status.datum) meta.push((st === "kraft" ? t("seit ", "seit ") : t("Stand ", "Stand ")) + datumDE(p.status.datum));
     var html = "<summary><span class=\"plan-name\">" + titel + "</span><span class=\"plan-meta\">" + meta.join(" · ") +
-      "</span><span class=\"pille\">" + (st === "satzung" && !p.umgriff ? t("Als Satzung beschlossen", "Plan ist beschlossen") : t(s.n, s.l)) + "</span></summary><div class=\"plan-inhalt\">";
+      "</span><span class=\"pille\">" + etikett(p) + "</span></summary><div class=\"plan-inhalt\">";
 
     html += "<p class=\"stand-satz\">" + standSatz(p) + "</p>";
     var hin = t(p.hinweis, p.hinweis_l || p.hinweis);
@@ -235,6 +249,7 @@
 
   /* ---------------- Filter und Liste ---------------- */
   var fBezirk = document.getElementById("f-bezirk"), fStand = document.getElementById("f-stand"), fSuche = document.getElementById("f-suche");
+  var ERSTE = 8, zeigeAlleNeuen = false;
   var zeigeAlt = false;
   function option(sel, wert, text) { var o = document.createElement("option"); o.value = wert; o.textContent = text; sel.appendChild(o); }
   function baueFilter() {
@@ -247,7 +262,7 @@
     if (P.some(function (p) { return !p.bezirk; })) option(fBezirk, "-", t("Noch nicht zugeordnet", "Bezirk unbekannt"));
     option(fStand, "", t("Alle", "Alle"));
     option(fStand, "lauf", t("Im Verfahren", "Plan ist noch nicht fertig"));
-    option(fStand, "satzung", t("Beschlossen, noch nicht in Kraft", "Beschlossen, gilt noch nicht"));
+    option(fStand, "satzung", t("Satzung beraten oder beschlossen", "Fast fertig, gilt noch nicht"));
     option(fStand, "kraft", t("In Kraft", "Plan gilt"));
     fBezirk.value = b; fStand.value = s;
     fSuche.placeholder = t("z. B. Samhof oder 196", "zum Beispiel Samhof");
@@ -277,7 +292,11 @@
     var alt = alle.filter(function (p) { return !istNeu(p); });
     var sucht = !!fSuche.value.trim() || fStand.value === "kraft";
     var zeige = (zeigeAlt || sucht || alt.some(function (p) { return "plan-" + p.id === offen; })) ? neu.concat(alt) : neu;
-    zeige.forEach(function (p) {
+    // Ohne Filter beginnt die Liste mit acht Plänen, der Rest kommt auf Knopfdruck
+    var gefiltert = !!(fBezirk.value || fStand.value || fSuche.value.trim());
+    var gekuerzt = !gefiltert && !zeigeAlleNeuen && !zeigeAlt && zeige.length > ERSTE &&
+      !zeige.slice(ERSTE).some(function (p) { return "plan-" + p.id === offen; });
+    (gekuerzt ? zeige.slice(0, ERSTE) : zeige).forEach(function (p) {
       var d = steckbrief(p);
       if (d.id === offen) d.open = true;
       liste.appendChild(d);
@@ -288,6 +307,11 @@
     mehr.hidden = !(alt.length && zeige.length < alle.length);
     mehr.textContent = t("Auch die " + alt.length + " älteren Pläne zeigen",
       "Auch " + alt.length + " ältere Pläne zeigen");
+    if (gekuerzt) {
+      mehr.hidden = false;
+      mehr.textContent = t((zeige.length - ERSTE) + " weitere Pläne zeigen", (zeige.length - ERSTE) + " Pläne mehr zeigen");
+    }
+    mehr.dataset.stufe = gekuerzt ? "neu" : "alt";
     if (!zeige.length) {
       liste.innerHTML = "<p class=\"klein\">" + t("Kein Plan passt zu dieser Auswahl.", "Dazu gibt es hier keinen Plan.") + "</p>";
     }
@@ -295,7 +319,13 @@
   }
   [fBezirk, fStand].forEach(function (f) { f.addEventListener("change", baueListe); });
   fSuche.addEventListener("input", baueListe);
-  document.getElementById("mehr").addEventListener("click", function () { zeigeAlt = true; baueListe(); });
+  document.getElementById("mehr").addEventListener("click", function () {
+    var vorher = document.querySelectorAll("#liste details").length;
+    if (this.dataset.stufe === "neu") zeigeAlleNeuen = true; else zeigeAlt = true;
+    baueListe();
+    var naechster = document.querySelectorAll("#liste details > summary")[vorher];
+    if (naechster) naechster.focus();
+  });
   window.addEventListener("hashchange", function () { if (location.hash.indexOf("#plan-") === 0) baueListe(); });
 
   /* ---------------- Texte ---------------- */
@@ -372,8 +402,8 @@
   function kacheln() {
     var k = document.getElementById("kennzahlen");
     k.textContent = "";
-    [[String(nLauf), t("Pläne im Verfahren", "Pläne werden gerade gemacht"), t("vom Grundsatzbeschluss bis zum genehmigten Entwurf", "sie sind noch nicht fertig")],
-     [String(nSatz), t("beschlossen, noch nicht in Kraft", "sind beschlossen"), t("es fehlt die Bekanntmachung im Amtsblatt", "sie gelten noch nicht")],
+    [[String(nLauf), t("Pläne im Verfahren", "Pläne werden gerade gemacht"), t("vom Grundsatzbeschluss bis zum Entwurf", "sie sind noch nicht fertig")],
+     [String(nSatz), t("kurz vor dem Ziel", "sind fast fertig"), t("Satzung beraten oder beschlossen, aber noch nicht in Kraft", "sie gelten noch nicht")],
      [String(nKraftNeu), t("seit " + monatDE(ALT_AB) + " in Kraft getreten", "neue Pläne gelten"), t("laut Landesportal Bauleitpläne Bayern", "seit " + monatDE(ALT_AB))],
      [String(nKraft), t("geltende Pläne insgesamt", "Pläne gelten insgesamt"), t("der älteste von " + P.reduce(function (a, p) { return p.status.schritt === "kraft" && p.status.datum < a ? p.status.datum : a; }, "9").slice(0, 4), "in ganz Ingolstadt")]
     ].forEach(function (z) {

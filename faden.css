@@ -49,10 +49,13 @@
 
   .schritt {
     position: relative; min-height: 86vh; display: flex; flex-direction: column; justify-content: center;
-    opacity: .28; transform: translateY(14px);
+    /* Nur kommende Schritte sind blasser; Gelesenes bleibt voll lesbar. */
+    opacity: .5; transform: translateY(14px);
     transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1);
   }
   .schritt.aktiv { opacity: 1; transform: none; }
+  .schritt.erreicht { opacity: 1; }
+  @media (prefers-contrast: more) { .schritt { opacity: 1; } }
   .schritt::before {
     content: ""; position: absolute; left: calc(-2.6rem + .55rem - 6px); top: 50%;
     width: 14px; height: 14px; border-radius: 50%; margin-top: -7px;
@@ -137,6 +140,6 @@
     .schritt::before { left: calc(-1.9rem + .55rem - 6px); top: auto; bottom: calc(12vh + 3rem); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .schritt { transition: none; transform: none; }
+    .schritt { transition: none; transform: none; opacity: 1; }
     .auftakt .weiter span { animation: none; }
   }

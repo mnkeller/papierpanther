@@ -8,6 +8,9 @@
    Diagramm- und Themenfarben (--heiss, --ausgaben-1 ...) gehoeren nicht
    hierher, sie stehen im :root der Seite, die sie benutzt. */
 
+/* Ueberschriften erbten sonst die 1.65 vom Fliesstext und zerfielen in einzelne Zeilen. */
+h1, h2, h3, h4 { line-height: 1.25; }
+
 :root {
   --primary: #003e59;
   --primary-dark: #00263a;
@@ -172,7 +175,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 main:focus { outline: none; }
 
 /* Quellenangabe auf Karten (MapLibre): Links nicht nur an der Farbe erkennbar */
-.maplibregl-ctrl-attrib a { text-decoration: underline; }
+.maplibregl-map .maplibregl-ctrl-attrib a { text-decoration: underline; }
 
 /* Bereiche, die seitlich scrollen (breite Diagramme am Handy), sind per
    Tastatur erreichbar — kopf.js setzt tabindex, hier der sichtbare Fokus. */

@@ -338,6 +338,10 @@ def main():
             status = {"schritt": "kraft", "datum": a["inkraft"], "quelle": "land"}
         elif letzter:
             status = {"schritt": letzter["schritt"], "datum": letzter["datum"], "quelle": "rat"}
+            # Ohne Protokoll ist nur belegt, dass beraten wurde. Die Seiten duerfen dann
+            # nicht "beschlossen" oder "genehmigt" schreiben.
+            if not letzter["ergebnis"]:
+                status["ergebnis_offen"] = True
         elif a.get("stand") in RANG:
             status = {"schritt": a["stand"], "datum": a.get(a["stand"], ""), "quelle": "land"}
         else:

@@ -192,10 +192,11 @@ def bauen_suche(feed, orte):
             e["datum"], nr(gremien, e["gremium"]), nr(staende, e["stand"]),
             [nr(bezirke, b) for b in e["bezirk"] if b != "stadtweit"] or 0, ort or 0, 1 if e["duenn"] else 0,
         ])
-    plaene = [[p["id"], p["nr"], p["name"], p["bezirk_name"] or "", p["status"]["schritt"]] for p in lade("plaene.json")["plaene"]]
+    plaene = [[p["id"], p["nr"], p["name"], p["bezirk_name"] or "", p["status"]["schritt"]]
+              + ([1] if p["status"].get("ergebnis_offen") else []) for p in lade("plaene.json")["plaene"]]
     return {
         "format": "eintraege: [ref, titel, titel in Einfacher Sprache, datum, gremium, stand, bezirke, "
-                  "Ortsindizes in data/orte.js, 1 = nur Titel]. plaene: [id, nr, name, bezirk, schritt]",
+                  "Ortsindizes in data/orte.js, 1 = nur Titel]. plaene: [id, nr, name, bezirk, schritt, 1 = Ergebnis nicht belegt]",
         "gremien": gremien, "staende": staende, "bezirke": bezirke, "eintraege": zeilen, "plaene": plaene,
     }
 

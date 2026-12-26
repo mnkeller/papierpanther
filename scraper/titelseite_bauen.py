@@ -50,7 +50,9 @@ def _termin(t):
         "datum": t["datum"],
         "zeit": t.get("zeit") or "",
         "ort": ort,
-        "name": ("Sitzung " + t["artikel"] + " " + t["gremium"]) if t.get("artikel") else t["gremium"],
+        # "Sitzung des Stadtrates", aber "Buergerversammlung III - Nordost"
+        "name": ("Sitzung " + t["artikel"] + " " + t["gremium"])
+                if t.get("artikel") and not t["gremium"].startswith("Bürgerversammlung") else t["gremium"],
         "quelle": t.get("quelle") or "",
         "url": t.get("tagesordnung_url") or "",
     }

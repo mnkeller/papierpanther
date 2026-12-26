@@ -33,7 +33,7 @@
     energie: { farbe: '#276344', ton: '#dcebdf', n: 'Energie und Klima', l: 'Energie und Klima',
       text: 'Womit Ingolstadt heizt, wie warm es wird und wie viel Strom von der Sonne kommt.',
       text_l: 'Womit heizen wir? Wie ändert sich das Wetter?', filter: 'anlass=Klima%20%26%20Umwelt' },
-    unterwegs: { farbe: '#74356a', ton: '#efe0eb', n: 'Unterwegs', l: 'Unterwegs',
+    unterwegs: { farbe: '#74356a', ton: '#f3e7f0', n: 'Unterwegs', l: 'Unterwegs',
       text: 'Wie die Menschen in Ingolstadt vorankommen und was zu Fuß erreichbar ist.',
       text_l: 'Wie kommen die Menschen von Ort zu Ort?', filter: 'lebenslage=Unterwegs' }
   };

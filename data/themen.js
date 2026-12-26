@@ -77,7 +77,7 @@ window.THEMEN_DATEN = [
   "farbe": "#2f5f86",
   "titel": "Baugebiete und Pläne",
   "titel_l": "Bau-Gebiete und Pläne",
-  "zahl": "16 Pläne im Verfahren",
+  "zahl": "17 Pläne im Verfahren",
   "text": "und 427 geltende Bebauungspläne: wie weit jeder ist, mit Planzeichnung, Gutachten und den Beratungen im Bezirksausschuss.",
   "text_l": "So viele Pläne für neue Bau-Gebiete macht die Stadt gerade. Hier sehen Sie: Wie weit ist jeder Plan?"
  },

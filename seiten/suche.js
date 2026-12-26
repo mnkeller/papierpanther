@@ -11,6 +11,9 @@
   var ZUERST = 15, mehr = false, lauf = 0;
   var SCHRITT = { kraft: 'in Kraft', satzung: 'als Satzung beschlossen', entwurf: 'Entwurf', aufstellung: 'in Aufstellung', grundsatz: 'Grundsatzbeschluss' };
 
+  // Ohne Protokoll ist nur die Beratung belegt
+  var OFFEN = { satzung: 'Satzung beraten', aufstellung: 'Aufstellung beraten', grundsatz: 'Grundsatz beraten' };
+
   PP.texte({
     'disclaimer-text': [
       '<strong>Privates Projekt, kein Angebot der Stadt.</strong> Die Zusammenfassungen entstehen mit KI-Unterstützung und können Fehler enthalten. Verbindlich ist das verlinkte Original.',
@@ -77,7 +80,7 @@
         }
       }
       if (plaene.length) gruppe(L('Bebauungspläne', 'Bau-Pläne'), plaene.length, plaene.slice(0, 8).map(function (p) {
-        return zeile('plaene.html#plan-' + p.id, p.nr + ' ' + p.name, [p.bezirk, SCHRITT[p.schritt]].filter(Boolean).join(', '));
+        return zeile('plaene.html#plan-' + p.id, p.nr + ' ' + p.name, [p.bezirk, p.offen && OFFEN[p.schritt] || SCHRITT[p.schritt]].filter(Boolean).join(', '));
       }));
       var summe = seiten.length + adr.length + orte.length + eintr.length + plaene.length;
       var p = el('p', 'leer', summe ? L('Gesucht wurde in Titeln und Ortsnamen. ', '') : L('Dazu steht nichts in Titeln und Ortsnamen. ', 'Dazu haben wir nichts gefunden. '));

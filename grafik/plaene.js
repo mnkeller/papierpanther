@@ -10,10 +10,12 @@
   var FARBE = { grundsatz: '#7b7466', aufstellung: '#c2820f', entwurf: '#2f5f86', satzung: '#3f8f5f', kraft: '#14532d', offen: '#8f8779' };
   var NAME = { grundsatz: 'Grundsatzbeschluss', aufstellung: 'Aufstellung beschlossen', entwurf: 'Entwurf genehmigt',
     satzung: 'Beschlossen, noch nicht in Kraft', kraft: 'In Kraft', offen: 'Stand offen' };
+  // Ohne Protokoll ist nur die Beratung belegt (status.ergebnis_offen)
+  var BERATEN = { grundsatz: 'Grundsatz beraten', aufstellung: 'Aufstellung beraten', entwurf: 'Entwurf beraten', satzung: 'Satzung beraten' };
   // Gruppen der Legende: was sie zeigt und welche Pläne dazugehören
   var GRUPPEN = [
     ['lauf', 'Im Verfahren', '#2f5f86'],
-    ['satzung', 'Beschlossen, noch nicht in Kraft', FARBE.satzung],
+    ['satzung', 'Satzung beraten oder beschlossen', FARBE.satzung],
     ['neu', 'Neu in Kraft', FARBE.kraft],
     ['alt', 'Ältere geltende Pläne', '#9db3a4']
   ];
@@ -87,6 +89,7 @@ GRAFIK.szene({
       var rang = { offen: -1, grundsatz: 0, aufstellung: 1, entwurf: 2, satzung: 3, kraft: 4 };
       var hoch = rang[p.status.schritt], sta = p.stationen;
       function st(name, nr, k, sonst) {
+        if (nr === hoch && p.status.ergebnis_offen) name = BERATEN[k] || name;
         var d = sta[k], kl = hoch > nr ? 'fertig' : (hoch === nr ? 'jetzt' : '');
         return '<li class="' + kl + '"><strong>' + name + '</strong>' +
           (d ? datumDE(d.datum) + (d.quelle === 'land' ? ' (laut Landesportal)' : '') : (hoch >= nr ? 'Datum nicht in den Daten' : sonst || 'steht noch aus')) + '</li>';
@@ -100,7 +103,7 @@ GRAFIK.szene({
     function zeige(p) {
       var name = NF.esc(p.kurz || p.name);
       var html = '<div class="meta">Bebauungsplan Nr. ' + NF.esc(p.nr) + (p.bezirk_name ? ' · Bezirk ' + NF.esc(p.bezirk_name) : '') + '</div><h3>' + name + '</h3>' +
-        '<div class="augenbraue" style="color:' + FARBE[p.status.schritt] + '">' + NAME[p.status.schritt] +
+        '<div class="augenbraue" style="color:' + FARBE[p.status.schritt] + '">' + ((p.status.ergebnis_offen && BERATEN[p.status.schritt]) || NAME[p.status.schritt]) +
         (p.status.datum ? (p.status.schritt === 'kraft' ? ' seit ' : ', ') + datumDE(p.status.datum) : '') + '</div>' + weg(p);
       if (p.text.n) html += '<p>' + NF.esc(p.text.n) + '</p>';
       var z = p.amt && p.amt.plan_url ? [p.amt.plan_url, 'Geltende Planzeichnung (PDF)'] : (p.zeichnungen[0] ? [p.zeichnungen[0].url, NF.esc(p.zeichnungen[0].titel) + ' (PDF)'] : null);

@@ -131,7 +131,7 @@
         if (proOrt[i]) index.orte.push({ i: i, name: o[1], art: o[0], lat: o[2] / 1e5, lon: o[3] / 1e5, linien: o[4], eintraege: proOrt[i], s: ' ' + norm(o[1]) });
       });
       index.orte.sort(function (a, b) { return b.eintraege.length - a.eintraege.length; });
-      S.plaene.forEach(function (p) { index.plaene.push({ id: p[0], nr: p[1], name: p[2], bezirk: p[3], schritt: p[4], s: ' ' + norm(p[1] + ' ' + p[2] + ' Bebauungsplan') }); });
+      S.plaene.forEach(function (p) { index.plaene.push({ id: p[0], nr: p[1], name: p[2], bezirk: p[3], schritt: p[4], offen: !!p[5], s: ' ' + norm(p[1] + ' ' + p[2] + ' Bebauungsplan') }); });
       return index;
     });
   }

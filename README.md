@@ -67,7 +67,7 @@ scraper/
   entwuerfe_bauen.py  erzeugt Kurations-Vorschläge  -> data/kuration.json
   niederschriften_lesen.py  Beschlüsse aus Protokollen -> data/beschluesse.json
                             (+ data/niederschriften.json)
-  feed_bauen.py       Rohdaten + Kuration           -> data/feed.json + feed.js
+  feed_bauen.py       Rohdaten + Kuration           -> data/feed.json, feed.js, feed-details.js
   orte_bauen.py       Orte der Einträge, Unfälle, Baustellen -> data/orte.js, unfaelle.js, baustellen.js
   portal_bauen.py     Stadtbild, kleine Diagramme, Termine, Suchindex -> data/portal.js, suche.js
   wasser_bauen.py     Gewässer fürs Stadtbild aus der Grundkarte (selten) -> data/wasser.json
@@ -90,10 +90,12 @@ data/
   rohdaten.json       unveränderte Auslesung beider Quellen
   kuration.json       Klartext + Schlagworte, hand- und maschinengepflegt
   feed.json           erzeugt — nicht händisch ändern
-  feed.js             dasselbe als window.FEED, das lädt die Seite
+  feed.js             was die Liste braucht, als window.FEED
+  feed-details.js     Dokumente, Beratungsweg, Beschlusstexte (lädt erst beim Aufklappen)
 ```
 
-`feed_bauen.py` schreibt `data/feed.json` und `data/feed.js`. `beratungen.html` wird
+`feed_bauen.py` schreibt `data/feed.json`, `data/feed.js` und `data/feed-details.js`.
+`pruefen.py` (`p_feed_js`) vergleicht die drei. `beratungen.html` wird
 dabei **nicht** verändert — Gestaltung und Logik der Seite gehören dir allein.
 
 Die Trennung von `rohdaten.json` und `kuration.json` ist bewusst: Neu-Scrapen
@@ -164,6 +166,21 @@ Breite in der Kopfzeile:
 `kopf.js` baut daraus Navigation, Brotkrumen und je Themenseite die Reiter
 „Kurz erklärt | Zahlen und Details | Schaubild“, dazu auf langen Seiten eine
 klebende Abschnittsleiste aus den `<h2>` der Seite.
+
+**Aufbau langer Themenseiten:** oben eine Antwort (`section.antwort`: große Zahl,
+ein Satz, ein kleines Bild), darunter Fragen zum Aufklappen (`details.frage`).
+Jede Frage nennt ihre Antwort schon zugeklappt in einem Satz; die Sätze füllt
+`baueKurz()` im Skript der Seite aus den Daten. Die `id` steht am `<details>`,
+`kopf.js` öffnet es bei Links mit `#id` und lässt dort die Abschnittsleiste weg,
+beim Drucken gehen alle auf. Stile in `themenseite.css`. So gebaut sind Sparplan,
+Miete, Mobilitätsplan, Wärmeplan, Unternehmen der Stadt und Wohnen.
+
+**Diagramme am Handy:** unter 640 px zeichnen die Skripte eigene, schmale
+Fassungen (`eng()` in `haushalt.js` und `klima.js`, sonst `MQ`), statt breite
+Bilder seitlich schieben zu lassen.
+
+**Versionsangabe:** Nach Änderungen an Skripten oder Stilen `?v=` in den Seiten
+anheben, sonst mischen Browser bis zu zehn Minuten alte und neue Dateien.
 
 **Neue Themenseite aufnehmen:** eine Zeile in `SEITEN` in `kopf.js` (Bereich,
 Name in beiden Sprachen, Suchworte, `faden`, falls es eine Kurzfassung gibt),

@@ -426,9 +426,9 @@ SEITEN = [
                   "sind eigene Auswertung.",
          ideen="„Kommt Fernwärme in meine Straße?“; Mythos-Check 65-Prozent-Regel; Bezirksvergleich."),
     dict(href="wohnen.html", titel="Wohnen",
-         worum="Mieten oder besitzen, wem die Wohnungen gehören, Leerstand, was die Stadt tun kann und was nicht, "
-               "Wohnen im Haushalt, Stadtratsvorgänge. Erklärt statt fordert.",
-         kann="Vergleich Zensus 2011 und 2022; Werkzeuge der Stadt im festen Raster.",
+         worum="Mieten oder besitzen, wem die Wohnungen gehören, was sie im Schnitt kosten, Leerstand. Was die Stadt beim "
+               "Wohnen tun kann, ist noch nicht erklärt.",
+         kann="Vergleich Zensus 2011 und 2022, Vergleich der acht bayerischen Großstädte.",
          grafik="Szene „wohnen“.",
          quellen="Zensus 2022, © Statistische Ämter des Bundes und der Länder, dl-de/by-2-0.",
          vorsicht="Zensuszahlen von 2022, nächster Zensus 2031.",

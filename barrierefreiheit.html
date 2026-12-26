@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003E59'/%3E%3Cg transform='translate%286 8%29 scale%281.3%29'%3E%3Cpath d='M12.6 15 L9 4.5 L18.2 10.4 Z' fill='%23fff'/%3E%3Cpath d='M27.4 15 L31 4.5 L21.8 10.4 Z' fill='%23fff'/%3E%3Cellipse cx='20' cy='21' rx='11.5' ry='11' fill='%23fff'/%3E%3Ccircle cx='16' cy='19.5' r='2' fill='%23003E59'/%3E%3Ccircle cx='24' cy='19.5' r='2' fill='%23003E59'/%3E%3Cpath d='M18.4 24.2l1.6 2.2 1.6-2.2z' fill='%23B00E2B'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="schrift/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schrift.css">
-<link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="basis.css?v=2026-12-26">
 <style>
   .container { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
 
@@ -85,7 +85,7 @@
 <main id="hauptinhalt">
   <div class="container">
     <h1>Erklärung zur Barrierefreiheit</h1>
-    <p class="lede">Selbstprüfung vom 15. November 2026.</p>
+    <p class="lede">Selbstprüfung vom 26. Dezember 2026.</p>
 
     <div class="gut">
       <strong>Kurzfassung:</strong> Diese Seite soll für möglichst viele Menschen
@@ -115,10 +115,11 @@
     </p>
     <ul>
       <li>
-        Automatische Prüfung aller 17 Seiten mit axe-core 4.14 nach WCAG 2.0,
+        Automatische Prüfung aller 30 Seiten mit axe-core 4.14 nach WCAG 2.0,
         2.1 und 2.2 (Stufen A und AA). Jede Seite in fünf Zuständen: am
         großen Bildschirm, am Handy mit 390 Pixel Breite, bei 320 Pixel
-        Breite, in Einfacher Sprache und in der grafischen Fassung.
+        Breite, in Einfacher Sprache und, wo es sie gibt, in der grafischen
+        Fassung. Animationen waren dabei ausgeschaltet.
       </li>
       <li>
         Tastatur: auf jeder Seite die ersten 120 Stationen der
@@ -131,7 +132,7 @@
       </li>
       <li>
         Kontrast: Text erreicht mindestens 4,5 zu 1, soweit die automatische
-        Prüfung das messen kann.
+        Prüfung das messen kann. Eine Ausnahme sind die roten Fäden, siehe unten.
       </li>
     </ul>
     <p>
@@ -154,9 +155,17 @@
       auch in der Textfassung derselben Seite.
     </p>
 
+    <h3>Rote Fäden</h3>
+    <p>
+      In den Erklärungen unter „Kurz erklärt“ sind Abschnitte blasser, bis man
+      sie beim Scrollen erreicht. So lange liegt ihr Kontrast unter 4,5 zu 1
+      (WCAG 1.4.3). Wer im Gerät weniger Bewegung oder mehr Kontrast
+      eingestellt hat, sieht alle Abschnitte sofort in voller Stärke.
+    </p>
+
     <h3>Karten</h3>
     <p>
-      Die Karten auf „Deine 15 Minuten“, „Baugebiete und Pläne“ und
+      Die Karten auf „Vor Ort“, „Deine 15 Minuten“, „Baugebiete und Pläne“ und
       „Wärmeplan“ lassen sich mit Tastatur und Screenreader nur eingeschränkt
       nutzen. Jede dieser Seiten hat daneben eine Adresssuche oder eine Liste
       mit denselben Angaben.
@@ -209,7 +218,8 @@
       keines.
     </p>
 
-    <p class="stand">Diese Erklärung wurde am 15. November 2026 erstellt.</p>
+    <p class="stand">Diese Erklärung wurde am 15. November 2026 erstellt und am
+      26. Dezember 2026 überarbeitet.</p>
   </div>
 </main>
 
@@ -222,7 +232,7 @@
   </div>
 </footer>
 
-<script src="kopf.js" defer></script>
+<script src="kopf.js?v=2026-12-26" defer></script>
 <script src="zaehler.js" defer></script>
 </body>
 </html>

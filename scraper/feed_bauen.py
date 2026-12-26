@@ -913,7 +913,9 @@ def main():
 FEED_DETAILS = ("dokumente", "beratungsweg", "beschluss")
 # Felder, die keine Seite im Browser benutzt. In feed.json stehen sie weiter.
 FEED_NUR_JSON = ("auftritte", "thema")
-FEED_LISTEN = ("lebenslage", "bezirk", "ebene", "anlass", "ort")
+# "dokumente" steht nur leer dabei, damit ein noch zwischengespeichertes altes
+# Seitenskript nicht abbricht.
+FEED_LISTEN = ("lebenslage", "bezirk", "ebene", "anlass", "ort", "dokumente")
 FEED_TEXTE = ("klartext_titel", "klartext", "klartext_titel_leicht", "klartext_leicht", "stand", "stand_datum",
               "niederschrift_url", "top_nr", "vorlage", "vorlage_url", "antragsteller", "sitzung_kennung", "sitzung_url")
 
