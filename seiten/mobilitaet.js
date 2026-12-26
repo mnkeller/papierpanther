@@ -44,6 +44,9 @@
   var raumBest = O.teilraeume.reduce(function (m, r) { return r.schlecht < m.schlecht ? r : m; });
   var raumSchlecht = O.teilraeume.reduce(function (m, r) { return r.schlecht > m.schlecht ? r : m; });
 
+  /* Sitzung ist vorbei, ein Ergebnis steht aber noch nicht in data/mobilitaet.js. */
+  var VORBEI = entscheidung.datum < HEUTE && !entscheidung.ergebnis;
+
   var TEXTE = {
     "hinweis": {
       n: "<strong>PapierPanther ist kein Angebot der Stadt Ingolstadt.</strong> " +
@@ -53,20 +56,11 @@
     },
     "h1": { n: "Mobilitätsplan: Wie Ingolstadt unterwegs ist", l: "Der Plan für den Verkehr in Ingolstadt" },
     "lede": {
-      n: "Die Stadt arbeitet an einem Mobilitätsplan für die Zeit bis 2040 und darüber hinaus. Er soll festlegen, wie sich Auto, Bus und Bahn, " +
-        "Rad- und Fußverkehr entwickeln. Der Stadtrat entscheidet am " + datumDE(entscheidung.datum) + " über Leitbild und Ziele. " +
-        "Die Berichte dazu zeigen zum ersten Mal, wie die Menschen in den einzelnen Stadtbezirken unterwegs sind.",
-      l: "Die Stadt macht einen Plan für den Verkehr. Der Plan gilt bis zum Jahr 2040 und länger. " +
-        "Es geht um Autos, Busse, Fahrräder und Fuß-Wege. " +
-        "Am " + datumDE(entscheidung.datum) + " entscheidet der Stadtrat über die Ziele. " +
-        "Hier sehen Sie: So sind die Menschen in Ingolstadt unterwegs.",
+      n: "Die Stadt plant ihren Verkehr für die Zeit bis 2040 und darüber hinaus. Die Berichte dazu zeigen, womit die Menschen heute unterwegs sind.",
+      l: "Die Stadt macht einen Plan für den Verkehr. Hier sehen Sie: So sind die Menschen in Ingolstadt heute unterwegs.",
     },
-    "sprung-beschluss": { n: "Was beschlossen wird", l: "Was wird entschieden?" },
-    "sprung-bezirke": { n: "Ihr Bezirk", l: "Ihr Stadt-Teil" },
-    "sprung-bus": { n: "Bus und Bahn", l: "Bus und Bahn" },
-    "sprung-fussrad": { n: "Zu Fuß und mit dem Rad", l: "Zu Fuß und mit dem Rad" },
-    "sprung-sicherheit": { n: "Unfälle", l: "Unfälle" },
-    "sprung-ziele": { n: "Frühere Ziele", l: "Alte Ziele" },
+    "wo": { n: "Für welchen Bezirk?", l: "Welcher Stadt-Teil?" },
+    "fragen-h2": { n: "Mehr zum Verkehr und zum Plan", l: "Mehr zum Verkehr" },
     "blick-h2": { n: "Auf einen Blick", l: "Das Wichtigste" },
     "stichtag": {
       n: "Anteil an allen Wegen der Ingolstädterinnen und Ingolstädter. Erhebung „Mobilität in Deutschland“, " + M.stichprobe.zeitraum +
@@ -75,13 +69,15 @@
         "Dafür wurden " + zahl(M.stichprobe.personen) + " Menschen befragt.",
     },
 
-    "beschluss-h2": { n: "Was der Stadtrat beschließen soll", l: "Was entscheidet der Stadtrat?" },
+    "beschluss-h2": { n: "Was steht im Mobilitätsplan, und wer entscheidet?", l: "Was steht im Plan?" },
     "beschluss-p1": {
       n: "Die " + lnk(V.url, "Vorlage " + esc(V.nr)) + " hat drei Teile. Zwei Berichte werden dem Stadtrat nur bekannt gegeben: die Befragung " +
-        "„Mobilität in Deutschland“ für Ingolstadt und die Bestandsanalyse des Planungsbüros. Beschlossen werden sollen das Leitbild und das Zielkonzept. " +
+        "„Mobilität in Deutschland“ für Ingolstadt und die Bestandsanalyse des Planungsbüros. Zur Entscheidung stehen das Leitbild und das Zielkonzept. " +
+        (VORBEI ? "Auf der Tagesordnung stand sie am " + datumDE(entscheidung.datum) + ", das Ergebnis liegt uns noch nicht vor. " : "") +
         "Konkrete Maßnahmen, etwa neue Buslinien, Radwege oder Parkregeln, enthält die Vorlage noch nicht.",
       l: "Der Stadtrat bekommt zwei Berichte. Darin steht: So ist der Verkehr heute. " +
         "Und der Stadtrat soll Ziele für den Verkehr beschließen. " +
+        (VORBEI ? "Das war für den " + datumDE(entscheidung.datum) + " geplant. Das Ergebnis kennen wir noch nicht. " : "") +
         "Was genau gebaut oder geändert wird, steht noch nicht fest.",
     },
     "beschluss-p2": {
@@ -100,7 +96,7 @@
       l: "Es gibt 4 große Ziele. Für jeden Teil der Stadt gibt es dazu kleinere Ziele.",
     },
 
-    "unterwegs-h2": { n: "Wie Ingolstadt unterwegs ist", l: "So sind die Menschen unterwegs" },
+    "unterwegs-h2": { n: "Was hat sich seit 2017 geändert?", l: "Was ist heute anders?" },
     "unterwegs-p1": {
       n: "Jeden Tag legen die Ingolstädterinnen und Ingolstädter rund " + zahl(M.wege_tag) + " Wege zurück. Knapp die Hälfte davon mit Auto oder Motorrad (" +
         pz(IN23.auto) + "), gut ein Viertel zu Fuß (" + pz(IN23.fuss) + "), " + pz(IN23.rad) + " mit dem Rad und " + pz(IN23.oev) + " mit Bus und Bahn. " +
@@ -117,7 +113,7 @@
         "Zu Fuß gehen, Rad fahren und Auto fahren finden die meisten gut. Bus und Bahn finden viele nicht so gut.",
     },
 
-    "bezirke-h2": { n: "Ihr Bezirk: große Unterschiede", l: "So ist es in Ihrem Stadt-Teil" },
+    "bezirke-h2": { n: "Wie unterscheiden sich die Bezirke?", l: "So ist es in Ihrem Stadt-Teil" },
     "bezirke-p1": {
       n: "Die Bestandsanalyse wertet die Befragung auch nach Stadtbezirken aus. Der Anteil der Fußwege reicht von " + pz(bezMinFuss.fuss) + " in " +
         esc(bezMinFuss.n) + " bis " + pz(bezMaxFuss.fuss) + " in " + esc(bezMaxFuss.n) + ", der Radanteil von " + pz(bezMinRad.rad) + " in " + esc(bezMinRad.n) +
@@ -127,7 +123,7 @@
         "Für den Stadt-Teil " + esc(D.bezirk_fehlt) + " gibt es keine Zahlen.",
     },
 
-    "bus-h2": { n: "Bus und Bahn: das schwächste Glied", l: "Bus und Bahn" },
+    "bus-h2": { n: "Warum fahren so wenige Bus und Bahn?", l: "Bus und Bahn" },
     "bus-p1": {
       n: "Nur " + pz(IN23.oev) + " der Wege entfallen auf Bus und Bahn, in vergleichbaren Großstädten sind es " + pz(ST.oev) + ". " +
         pz(O.nie) + " der Befragten ab 14 Jahren fahren nie oder fast nie damit, " + pz(O.woechentlich) + " mindestens einmal pro Woche (bundesweit " +
@@ -160,7 +156,7 @@
         "Mehr dazu steht auf der Seite zum <a href=\"hsk.html\">Spar-Plan</a>.",
     },
 
-    "fussrad-h2": { n: "Zu Fuß und mit dem Rad", l: "Zu Fuß und mit dem Rad" },
+    "fussrad-h2": { n: "Wo hakt es zu Fuß und mit dem Rad?", l: "Zu Fuß und mit dem Rad" },
     "fussrad-p1": {
       n: "Die Altstadt ist zu Fuß in zehn Minuten durchquert, der Weg zum Hauptbahnhof dauert über 20 Minuten. Außerhalb der Altstadt sieht der Bericht Mängel: " +
         "In " + liste(F.ohne_nahversorgung.map(esc)) + " liegen zentrale Einrichtungen nicht innerhalb von 15 Gehminuten. " +
@@ -192,7 +188,7 @@
         " sind laut Bericht wegen der Entfernung nur mit E-Bike oder Pedelec an das Zentrum angebunden.",
       l: "Rad-Fahrer geben Ingolstadt die Schul-Note " + zahl(F.klimatest.note, 1) + ". In Ingolstadt kann man kein Fahrrad ausleihen.",
     },
-    "auto-h3": { n: "Auto", l: "Auto" },
+    "auto-h2": { n: "Wie viele Autos gibt es?", l: "Auto" },
     "auto-p": {
       n: "Mit " + zahl(A.pkw_je_1000) + " Pkw je 1.000 Einwohner hat Ingolstadt die höchste Pkw-Dichte in Bayern (Landesschnitt " + zahl(A.pkw_bayern) + "). " +
         "Über " + pz(A.gewerblich_prozent) + " der Fahrzeuge sind allerdings Firmen- und Dienstwagen, viele aus dem Umfeld von Audi. Aussagekräftiger ist die Befragung: " +
@@ -203,7 +199,7 @@
         "Fast 9 von 10 Haushalten haben ein Auto. Jeden Tag kommen ungefähr " + zahl(A.einpendler) + " Menschen zum Arbeiten in die Stadt.",
     },
 
-    "sicherheit-h2": { n: "Unfälle", l: "Unfälle" },
+    "sicherheit-h2": { n: "Wie sicher ist der Verkehr?", l: "Unfälle" },
     "sicherheit-p1": {
       n: "Die Polizei hat 2024 in Ingolstadt " + zahl(U[2024].unfaelle) + " Verkehrsunfälle aufgenommen. " + zahl(U[2024].verletzte) + " Menschen wurden verletzt, " +
         zahl(U[2024].schwer) + " davon schwer; getötet wurde niemand. Rund " + pz(U.rad_scooter_anteil_verletzte) + " der Verletzten waren mit dem Fahrrad oder dem E-Scooter unterwegs. " +
@@ -216,7 +212,7 @@
       l: "Wo passieren die Unfälle? Das zeigt die <a href=\"beratungen.html\">Liste aller Themen</a>.",
     },
 
-    "ziele-h2": { n: "Frühere Ziele und der Stand heute", l: "Alte Ziele und heute" },
+    "ziele-h2": { n: "Was wurde aus den früheren Zielen?", l: "Alte Ziele und heute" },
     "ziele-p1": {
       n: "Das neue Zielkonzept enthält keine Zahlen. Ältere Beschlüsse der Stadt schon. Die Bestandsanalyse stellt sie dem Stand der Befragung von 2023 gegenüber:",
       l: "In den neuen Zielen stehen keine Zahlen. In älteren Plänen von der Stadt schon. Hier sehen Sie die alten Ziele und den Stand heute:",
@@ -244,22 +240,80 @@
     },
   };
 
-  function kacheln() {
-    var box = document.getElementById("kennzahlen");
-    box.innerHTML = "";
-    var unter = {
-      fuss: t("2017: " + pz(IN17.fuss), "früher: " + IN17.fuss + " von 100"),
-      rad: t("2017: " + pz(IN17.rad), "früher: " + IN17.rad + " von 100"),
-      auto: t("2017: " + pz(IN17.auto) + ", bundesweit " + pz(M.auto_bund), "früher: " + IN17.auto + " von 100"),
-      oev: t("2017: " + pz(IN17.oev) + ", vergleichbare Städte " + pz(ST.oev), "früher: " + IN17.oev + " von 100"),
-    };
-    MITTEL.forEach(function (m) {
-      var d = el("div", "kachel");
-      d.appendChild(absatz("kachel-label", nl(m)));
-      d.appendChild(absatz("kachel-wert", leicht ? IN23[m.id] + " von 100" : pz(IN23[m.id])));
-      d.appendChild(absatz("kachel-unter", unter[m.id]));
-      box.appendChild(d);
+  /* Antwort oben: Anteile fuer die ganze Stadt oder einen gewaehlten Bezirk. */
+  var wo = "";
+  function baueBlick() {
+    var sel = document.getElementById("wo");
+    sel.innerHTML = "";
+    [""].concat(D.bezirke.map(function (b) { return b.n; })).forEach(function (n) {
+      var o = el("option", "", n || t("Ganz Ingolstadt", "Ganz Ingolstadt"));
+      o.value = n;
+      sel.appendChild(o);
     });
+    sel.value = wo;
+    zeigeBlick();
+  }
+  function spur(werte, klasse) {
+    var d = el("div", "spur" + (klasse || ""));
+    d.setAttribute("aria-hidden", "true");
+    MITTEL.forEach(function (m) {
+      var s = el("span", "teil-" + m.id);
+      s.style.flex = werte[m.id] + " 0 0";
+      d.appendChild(s);
+    });
+    return d;
+  }
+  function zeigeBlick() {
+    var b = D.bezirke.filter(function (x) { return x.n === wo; })[0];
+    var w = b ? { fuss: b.fuss, rad: b.rad, auto: b.fahrer + b.mitfahrer, oev: b.oev } : IN23;
+    document.getElementById("blick-zahl").textContent = leicht ? w.auto + " von 100" : pz(w.auto);
+    document.getElementById("blick-satz").textContent = b ?
+      t("der Wege aus dem Bezirk " + b.n + " werden mit Auto oder Motorrad gefahren. In ganz Ingolstadt sind es " + pz(IN23.auto) + ".",
+        "Wegen machen die Menschen dort mit dem Auto. In ganz Ingolstadt sind es " + IN23.auto + " von 100.") :
+      t("aller Wege fahren die Ingolstädterinnen und Ingolstädter mit Auto oder Motorrad, 2017 waren es " + pz(IN17.auto) + ".",
+        "Wegen machen die Menschen in Ingolstadt mit dem Auto.");
+    var box = document.getElementById("blick-bild");
+    box.innerHTML = "";
+    box.appendChild(spur(w));
+    var ul = el("ul", "anteile");
+    MITTEL.forEach(function (m) {
+      var li = el("li", "teil-" + m.id);
+      li.appendChild(el("b", "", pz(w[m.id])));
+      li.appendChild(document.createTextNode(nl(m)));
+      li.appendChild(el("small", "", b ? t("Stadt: ", "Ganze Stadt: ") + pz(IN23[m.id]) : t("2017: ", "Früher: ") + pz(IN17[m.id])));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if (b) {
+      box.appendChild(spur(IN23, " klein"));
+      box.appendChild(el("p", "spur-name", t("Zum Vergleich: ganz Ingolstadt", "Zum Vergleich: ganz Ingolstadt")));
+      if (b.faelle < 100) box.appendChild(el("p", "spur-name", t(
+        "Vorsicht, hier liegen dem Bericht nur " + b.faelle + " Fälle zugrunde. Der Wert ist ungenau.",
+        "Achtung: Hier wurden nur wenige Menschen befragt. Die Zahl ist ungenau.")));
+    }
+  }
+  document.getElementById("wo").addEventListener("change", function () { wo = this.value; zeigeBlick(); });
+
+  /* Die Antwort in einem Satz, sichtbar auch bei geschlossener Frage. */
+  function baueKurz() {
+    function k(id, n, l) { document.getElementById("kurz-" + id).textContent = t(n, l); }
+    k("beschluss", VORBEI ? "Vier Oberziele, noch keine Maßnahmen. Ob der Stadtrat zugestimmt hat, wissen wir noch nicht." :
+      entscheidung.ergebnis ? "Vier Oberziele, noch keine Maßnahmen. Stadtrat am " + datumDE(entscheidung.datum) + ": " + entscheidung.ergebnis :
+      "Vier Oberziele, noch keine Maßnahmen. Der Stadtrat entscheidet am " + datumDE(entscheidung.datum) + ".",
+      "4 große Ziele. Was gebaut wird, steht noch nicht fest.");
+    k("unterwegs", "Mehr Wege zu Fuß (" + IN17.fuss + " auf " + pz(IN23.fuss) + "), weniger mit dem Rad (" + IN17.rad + " auf " + pz(IN23.rad) + ").",
+      "Die Menschen gehen mehr zu Fuß. Sie fahren weniger Rad.");
+    k("bezirke", "Der Radanteil reicht von " + pz(bezMinRad.rad) + " in " + bezMinRad.n + " bis " + pz(bezMaxRad.rad) + " im Bezirk " + bezMaxRad.n + ".",
+      "In jedem Stadt-Teil ist es anders.");
+    var h = O.hindernisse.reduce(function (m, x) { return x.w > m.w ? x : m; });
+    k("bus", "Häufigster Grund der Befragten: " + h.n + " (" + pz(h.w) + ").", "Der häufigste Grund: " + h.l + ".");
+    k("fussrad", "Zu schmale Gehwege, Lücken im Radnetz und kein öffentliches Leihrad.", "Manche Wege sind zu schmal. Manche Rad-Wege hören plötzlich auf.");
+    k("auto", zahl(A.pkw_je_1000) + " Pkw je 1.000 Einwohner, die höchste Dichte in Bayern. Viele davon sind Firmenwagen.", "Sehr viele. Viele gehören Firmen.");
+    k("sicherheit", zahl(U[2024].verletzte) + " Verletzte im Jahr 2024, niemand wurde getötet.", "Im Jahr 2024 wurden " + zahl(U[2024].verletzte) + " Menschen verletzt.");
+    k("ziele", "Bus, Bahn und Rad sollten zulegen. Laut Bericht stagnieren sie oder gehen zurück.", "Die alten Ziele sind noch nicht erreicht.");
+    var w = B.wuensche.reduce(function (m, x) { return x.w > m.w ? x : m; });
+    k("wuensche", "Am häufigsten genannt: " + w.n + ".", "Am häufigsten: " + w.l + ".");
+    k("fehlt", D.fehlt.length + " Punkte lassen die Unterlagen offen.", D.fehlt.length + " Dinge stehen nicht darin.");
   }
 
   function legende(container, eintraege) {
@@ -348,7 +402,7 @@
       z.setAttribute("datetime", b.datum);
       li.appendChild(z);
       var d = el("div", "", t(b.gremium, b.l));
-      d.appendChild(el("span", "", b.ergebnis ? b.ergebnis : t(b.art, b.art_l)));
+      d.appendChild(el("span", "", b.ergebnis ? b.ergebnis : t(b.art, b.art_l) + (b === entscheidung && VORBEI ? t(", Ergebnis liegt uns noch nicht vor", ". Das Ergebnis kennen wir noch nicht.") : "")));
       li.appendChild(d);
       ul.appendChild(li);
     });
@@ -365,7 +419,7 @@
       return;
     }
     var rahmen = el("div", "tabelle-rahmen");
-    var tab = el("table", "zieltabelle");
+    var tab = el("table", "zieltabelle block");
     var kopf = document.createElement("tr");
     kopf.appendChild(el("th", "", "Teilraum"));
     D.ziele.ober.forEach(function (o) { var th = el("th", "", o.k + " · " + o.n); th.scope = "col"; kopf.appendChild(th); });
@@ -374,7 +428,7 @@
     D.ziele.raeume.forEach(function (r) {
       var tr = document.createElement("tr");
       var th = el("th", "", r.n); th.scope = "row"; tr.appendChild(th);
-      r.u.forEach(function (u) { tr.appendChild(el("td", "", u)); });
+      r.u.forEach(function (u, i) { var td = el("td", "", u); td.setAttribute("data-k", D.ziele.ober[i].n); tr.appendChild(td); });
       tb.appendChild(tr);
     });
     tab.appendChild(tb);
@@ -483,7 +537,7 @@
     container.innerHTML = "";
     container.appendChild(el("p", "diagramm-titel", titel));
     var rahmen = el("div", "tabelle-rahmen");
-    var tab = el("table", "zieltabelle");
+    var tab = el("table", "zieltabelle" + (kopf.length > 3 ? " block" : ""));
     var tr = document.createElement("tr");
     kopf.forEach(function (k, i) { var th = el("th", i > 0 && k.zahl ? "zahl" : "", k.t); th.scope = "col"; tr.appendChild(th); });
     var thead = document.createElement("thead"); thead.appendChild(tr); tab.appendChild(thead);
@@ -492,7 +546,7 @@
       var r = document.createElement("tr");
       z.forEach(function (c, i) {
         var zelle = el(i === 0 ? "th" : "td", kopf[i].zahl ? "zahl" : "", c);
-        if (i === 0) zelle.scope = "row";
+        if (i === 0) zelle.scope = "row"; else { zelle.setAttribute("data-k", kopf[i].t); if (!kopf[i].zahl) zelle.classList.add("kurzwert"); }
         r.appendChild(zelle);
       });
       tb.appendChild(r);
@@ -568,7 +622,8 @@
       var e = document.getElementById("txt-" + id);
       if (e) e.innerHTML = TEXTE[id][leicht ? "l" : "n"];
     });
-    kacheln();
+    baueBlick();
+    baueKurz();
     baueTermine();
     baueZielkonzept();
     kastenBza();

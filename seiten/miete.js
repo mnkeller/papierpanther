@@ -36,6 +36,8 @@
     });
     return div;
   }
+  var MQ = window.matchMedia("(max-width: 640px)");
+  function schmal() { return MQ.matches; }
   function farbe(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   function schraffur(id, f) {
     return svgEl("pattern", { id: id, width: 6, height: 6, patternUnits: "userSpaceOnUse",
@@ -68,26 +70,16 @@
     },
     "h1": { n: "Miete in Ingolstadt", l: "Miete in Ingolstadt" },
     "lede": {
-      n: "Wie viel Miete ist üblich, und wie viel darf ein Vermieter bei einer neuen Wohnung verlangen? " +
-        "In Ingolstadt gilt die Mietpreisbremse, und seit 2023 gibt es einen qualifizierten Mietspiegel. " +
-        "Diese Seite rechnet mit den offiziellen Tabellen, erklärt, wie die Zahlen entstehen, und zeigt, wo die Regeln Lücken haben.",
-      l: "Wie viel Miete ist normal? Wie viel darf ein Vermieter verlangen? " +
-        "Dafür gibt es in Ingolstadt zwei Dinge: den Mietspiegel und die Miet-Bremse. " +
-        "Hier können Sie Ihre Miete ausrechnen. Und Sie erfahren, wo die Regeln nicht gut funktionieren.",
+      n: "Was ist üblich, und wie viel darf ein Vermieter verlangen? Der Rechner nutzt die Tabellen des Mietspiegels für Ingolstadt.",
+      l: "Wie viel Miete ist normal? Wie viel darf ein Vermieter verlangen? Hier können Sie es ausrechnen.",
     },
-    "sprung-rechner": { n: "Rechner", l: "Rechner" },
-    "sprung-ablauf": { n: "So entsteht der Mietspiegel", l: "So entsteht der Mietspiegel" },
-    "sprung-profitiert": { n: "Wer profitiert?", l: "Wem hilft es?" },
-    "sprung-zahlen": { n: "Ingolstädter Zahlen", l: "Zahlen" },
-    "rechner-h2": { n: "Was darf meine Wohnung kosten?", l: "Was darf meine Wohnung kosten?" },
+    "rechner-h2": { n: "Mietspiegel-Rechner", l: "Miete ausrechnen" },
     "rechner-p": {
-      n: "Geben Sie Größe, Baujahr, Lage und Ausstattung ein. Der Rechner ermittelt die ortsübliche Vergleichsmiete " +
-        "(netto kalt, ohne Nebenkosten) nach dem Mietspiegel und daraus die Obergrenze der Mietpreisbremse. " +
-        "Ihre Eingaben bleiben bei Ihnen im Browser und werden nicht gespeichert oder übermittelt.",
-      l: "Geben Sie ein: Wie groß ist die Wohnung? Wann wurde das Haus gebaut? Was gibt es in der Wohnung? " +
-        "Der Rechner zeigt: So viel Miete ist üblich. Gemeint ist die Kalt-Miete. Das ist die Miete ohne Heizung und Wasser. " +
-        "Ihre Angaben bleiben bei Ihnen. Sie werden nicht gespeichert und nicht verschickt.",
+      n: "Alle Beträge netto kalt, ohne Nebenkosten. Ihre Eingaben bleiben im Browser und werden nicht gespeichert.",
+      l: "Kalt-Miete heißt: Miete ohne Heizung und Wasser. Ihre Angaben bleiben bei Ihnen.",
     },
+    "kette": { n: "So setzt sich der Wert zusammen", l: "So wird gerechnet" },
+    "fragen-h2": { n: "Mehr zur Miete", l: "Mehr zur Miete" },
     "f-modus": { n: "Worum geht es?", l: "Was möchten Sie wissen?" },
     "f-flaeche": { n: "Wohnfläche", l: "Wie groß ist die Wohnung?" },
     "f-baujahr": { n: "Baujahr des Gebäudes", l: "Wann wurde das Haus gebaut?" },
@@ -97,28 +89,28 @@
       l: "Das steht in einer Liste der Stadt: <a href=\"https://www.ingolstadt.de/mietspiegel\" rel=\"noopener noreferrer\" target=\"_blank\">Straßen-Verzeichnis</a>.",
     },
     "f-haus": { n: "Gebäudeart", l: "Was für ein Haus?" },
-    "f-merkmale": { n: "Ausstattung und Modernisierung", l: "Was gibt es in der Wohnung?" },
+    "f-merkmale": { n: "Ausstattung", l: "Was gibt es in der Wohnung?" },
     "f-miete-einheit": { n: "€ im Monat, kalt", l: "Euro im Monat, kalt" },
-    "check-h3": { n: "Greift die Bremse überhaupt?", l: "Gilt die Bremse für meine Wohnung?" },
+    "check-abschnitt-h2": { n: "Greift die Mietpreisbremse überhaupt?", l: "Gilt die Bremse für meine Wohnung?" },
     "check-p": {
       n: "Die Obergrenze gilt nicht für jede Wohnung. Beantworten Sie die Fragen, um zu sehen, an welcher Stelle eine Ausnahme greift.",
       l: "Die Bremse gilt nicht für jede Wohnung. Beantworten Sie die Fragen mit Ja oder Nein.",
     },
-    "raus-h3": { n: "Wie viele Wohnungen fallen raus?", l: "Für wie viele Wohnungen gilt die Bremse nicht?" },
+    "raus-h2": { n: "Wie viele Wohnungen sind ausgenommen?", l: "Für wie viele Wohnungen gilt die Bremse nicht?" },
     "raus-p": {
       n: "Wie viele Wohnungen unter eine Ausnahme fallen, zählt niemand. Für eine einzige Ausnahme, den Neubau, " +
         "erlaubt die amtliche Statistik eine Annäherung. Für alle anderen gibt es in Ingolstadt keine Daten.",
       l: "Das zählt niemand genau. Nur für neue Häuser gibt es Zahlen.",
     },
-    "ablauf-h2": { n: "Vom Fragebogen zur Obergrenze", l: "So entsteht der Mietspiegel" },
+    "ablauf-h2": { n: "Wie entsteht der Mietspiegel?", l: "Wie entsteht der Mietspiegel?" },
     "ablauf-p": {
       n: "Der Mietspiegel ist die Grundlage für fast alles: für Mieterhöhungen im laufenden Vertrag und für die Grenze bei neuen Verträgen. " +
         "So entsteht er, Schritt für Schritt, und an jeder Stelle hakt es.",
       l: "Der Mietspiegel ist sehr wichtig. Mit ihm wird entschieden: Wie viel darf die Miete steigen? " +
         "Hier steht Schritt für Schritt, wie er entsteht. Und was dabei nicht gut ist.",
     },
-    "zeit-h3": { n: "Zeitleiste", l: "Wann ist was passiert?" },
-    "profit-h2": { n: "Wer profitiert: Mieter oder Rendite?", l: "Wem hilft die Miet-Bremse?" },
+    "zeit-h2": { n: "Was gilt seit wann?", l: "Wann ist was passiert?" },
+    "profitiert-h2": { n: "Wer profitiert: Mieter oder Rendite?", l: "Wem hilft die Miet-Bremse?" },
     "profit-p": {
       n: "Die Bremse soll Mieter schützen. Ob sie das tut, hängt davon ab, wer man ist und wie man vermietet.",
       l: "Die Bremse soll Mietern helfen. Aber sie hilft nicht allen gleich.",
@@ -131,7 +123,7 @@
       l: "<strong>Kurz gesagt:</strong> Die Bremse gilt nicht für alle Wohnungen. Mieter müssen sich selbst wehren. " +
         "Große Vermieter nutzen die Ausnahmen. Und der Mietspiegel steigt von selbst.",
     },
-    "zahlen-h2": { n: "Was die Ingolstädter Zahlen zeigen", l: "Zahlen aus Ingolstadt" },
+    "zahlen-h2": { n: "Was macht eine Wohnung teuer?", l: "Was macht eine Wohnung teuer?" },
     "zahlen-p": {
       n: "Alle Werte stammen aus dem offiziellen Mietspiegel. Was neue Wohnungen in Inseraten kosten, ist nicht als offene Daten verfügbar " +
         "und fehlt deshalb hier.",
@@ -140,7 +132,7 @@
     "tab-flaeche": { n: "Nach Größe", l: "Nach Größe" },
     "tab-baujahr": { n: "Nach Baujahr", l: "Nach Baujahr" },
     "tab-merkmale": { n: "Lage und Ausstattung", l: "Lage und Ausstattung" },
-    "stadtrat-h3": { n: "Was der Stadtrat dazu beraten hat", l: "Was der Stadtrat dazu gesagt hat" },
+    "stadtrat-abschnitt-h2": { n: "Was hat der Stadtrat dazu beraten?", l: "Was hat der Stadtrat dazu gesagt?" },
     "stadtrat-p": {
       n: "Vorgänge zu Mietspiegel und Wohnraum aus dem Ratsinformationssystem. Mehr dazu in der " +
         "<a href=\"beratungen.html#q=Wohn\">Übersicht mit dem Suchwort „Wohn“</a>.",
@@ -216,6 +208,7 @@
       input.checked = o.id === wert;
       input.addEventListener("change", function () { beiAenderung(o.id); });
       var span = el("span", "", o.text);
+      if (o.unter) span.appendChild(el("small", "", o.unter));
       label.appendChild(input); label.appendChild(span);
       container.appendChild(label);
     });
@@ -238,10 +231,10 @@
     });
 
     wahlGruppe(document.getElementById("wahl-lage"), "lage", MS.lage.map(function (l) {
-      return { id: l.id, text: nl(l) + " " + proz(l.wert) };
+      return { id: l.id, text: nl(l), unter: proz(l.wert) };
     }), zustand.lage, function (v) { zustand.lage = v; aktualisiere(); });
     wahlGruppe(document.getElementById("wahl-haus"), "haus", MS.haustyp.map(function (h) {
-      return { id: h.id, text: nl(h) + " " + proz(h.wert) };
+      return { id: h.id, text: nl(h), unter: proz(h.wert) };
     }), zustand.haus, function (v) { zustand.haus = v; aktualisiere(); });
 
     var box = document.getElementById("merkmale");
@@ -323,28 +316,40 @@
   }
 
   function baueErgebnis(r) {
-    var fl = r.flaeche;
-    var liste = [
-      { label: t("Ortsübliche Vergleichsmiete", "Übliche Miete"), wert: euro(r.ovm) + "/m²",
-        unter: t("= " + euro(r.ovm * fl, 0) + " im Monat für " + zahl(fl, fl % 1 ? 1 : 0) + " m²", "Das sind " + euro(r.ovm * fl, 0) + " im Monat") },
-      { label: t("Spanne laut Mietspiegel", "Erlaubter Bereich"), wert: zahl(r.unten, 2) + "–" + zahl(r.oben, 2) + " €",
-        unter: t("je m², −" + Math.abs(MS.spanne.unten) + " % bis +" + MS.spanne.oben + " %", "pro Quadrat-Meter") },
-    ];
-    if (zustand.modus === "neu") {
-      liste.push({ label: t("Obergrenze Mietpreisbremse", "So viel darf die Miete höchstens sein"), wert: euro(r.grenze) + "/m²", betont: true,
-        unter: t("= " + euro(r.grenze * fl, 0) + " im Monat (Vergleichsmiete + 10 %)", "Das sind " + euro(r.grenze * fl, 0) + " im Monat") });
+    var fl = r.flaeche, ueblich = r.ovm * fl, zahlE, satz, mini;
+    var frei = zustand.modus === "neu" && r.neubau === "ja";
+    if (frei) {
+      zahlE = ueblich;
+      satz = t("sind für diese Wohnung im Monat üblich. Eine Obergrenze gibt es bei diesem Baujahr fast sicher nicht.",
+        "im Monat sind normal. Bei neuen Häusern darf der Vermieter mehr verlangen.");
+      mini = t("üblich, ohne Obergrenze", "sind normal");
+    } else if (zustand.modus === "neu") {
+      zahlE = r.grenze * fl;
+      satz = t("im Monat darf diese Wohnung bei Neuvermietung höchstens kosten, wenn keine Ausnahme gilt.",
+        "im Monat darf die Miete höchstens sein. Es gibt aber Ausnahmen.");
+      mini = t("im Monat höchstens", "im Monat höchstens");
+    } else if (r.miete) {
+      zahlE = Math.max(Math.min(ueblich, r.miete * (1 + BR.kappung / 100)), r.miete);
+      satz = t("im Monat sind nach einer Mieterhöhung höchstens erlaubt.", "im Monat darf Ihre Miete höchstens werden.");
+      mini = t("nach einer Erhöhung höchstens", "höchstens");
     } else {
-      var max = r.miete ? Math.min(r.ovm * fl, r.miete * (1 + BR.kappung / 100)) : null;
-      liste.push({ label: t("Höchstens nach Erhöhung", "So hoch darf die Miete höchstens werden"),
-        wert: max !== null ? euro(Math.max(max, r.miete), 0) : euro(r.ovm * fl, 0), betont: true,
-        unter: max !== null
-          ? t("Vergleichsmiete, aber höchstens +" + BR.kappung + " % in " + BR.kappung_jahre + " Jahren", "Höchstens " + BR.kappung + " Prozent mehr in " + BR.kappung_jahre + " Jahren")
-          : t("bis zur Vergleichsmiete; Kappungsgrenze +" + BR.kappung + " % in " + BR.kappung_jahre + " Jahren", "Aber höchstens " + BR.kappung + " Prozent mehr in " + BR.kappung_jahre + " Jahren") });
+      zahlE = ueblich;
+      satz = t("im Monat sind üblich. Bis dahin darf die Miete steigen, in " + BR.kappung_jahre + " Jahren aber um höchstens " + BR.kappung + " %.",
+        "im Monat sind normal. So hoch darf Ihre Miete werden. Aber nur langsam.");
+      mini = t("im Monat üblich", "im Monat normal");
     }
-    kacheln(document.getElementById("ergebnis-kacheln"), liste);
+    document.getElementById("erg-zahl").textContent = euro(zahlE, 0);
+    document.getElementById("erg-satz").textContent = satz;
+    document.getElementById("ergebnis-mini").innerHTML = "<b>" + euro(zahlE, 0) + "</b> " + mini;
+    document.getElementById("antwort").style.setProperty("--antwort", zustand.modus === "neu" && !frei ? "var(--grenze)" : "var(--vergleich)");
+    document.getElementById("ergebnis-mini").style.background = zustand.modus === "neu" && !frei ? "var(--grenze)" : "var(--vergleich)";
+    var n = aktiveMerkmale().length;
+    document.getElementById("merkmale-zahl").textContent = n ? t(n + " gewählt", n + " gewählt") : t("Küche, Bad, Dämmung …", "zum Beispiel Küche");
 
     var txt = document.getElementById("ergebnis-text");
-    var teile = [];
+    var teile = [t("Üblich sind <strong>" + euro(ueblich, 0) + "</strong> im Monat, das sind " + euro(r.ovm) + " je m² bei " + zahl(fl, fl % 1 ? 1 : 0) +
+      " m². Der Mietspiegel lässt eine Spanne von " + zahl(r.unten, 2) + " bis " + euro(r.oben) + " je m² zu.",
+      "Normal sind <strong>" + euro(ueblich, 0) + "</strong> im Monat. Das sind " + euro(r.ovm) + " für 1 Quadrat-Meter.")];
     if (r.ausserhalb) {
       teile.push(t("<strong>Hinweis:</strong> Der Mietspiegel gilt nur für Wohnungen von " + MS.flaeche_min + " bis " + MS.flaeche_max +
         " m². Für diese Fläche gerechnet wurde mit dem nächstgelegenen Tabellenwert.",
@@ -369,7 +374,7 @@
           var zuviel = (q - r.grenze) * r.flaeche;
           lage = t("liegt <strong>" + euro(zuviel, 0) + " im Monat über der Grenze</strong>. " +
             (q <= r.grenzeMax ? "Ein Teil davon kann zulässig sein, wenn der Vermieter besondere Merkmale nennt, die den Wert innerhalb der Spanne nach oben schieben. " : "") +
-            "Prüfen Sie unten, ob eine Ausnahme greift. Wenn nicht, können Sie die Miete rügen; wer das in den ersten 30 Monaten tut, " +
+            "Prüfen Sie unten bei „Greift die Mietpreisbremse überhaupt?“, ob eine Ausnahme gilt. Wenn nicht, können Sie die Miete rügen; wer das in den ersten 30 Monaten tut, " +
             "bekommt zu viel Gezahltes ab Vertragsbeginn zurück. Beratung gibt es beim Mieterverein.",
             "ist <strong>" + euro(zuviel, 0) + " im Monat zu hoch</strong>. Vielleicht gibt es eine Ausnahme. Das können Sie unten prüfen. " +
             "Wenn nicht: Sie können sich beim Vermieter beschweren. Hilfe gibt es beim Mieter-Verein.");
@@ -409,7 +414,7 @@
     if (r.mieteQm) eintr.push({ klasse: "", farbe: farbe("--text"), text: zustand.modus === "neu" ? t("verlangte Miete", "Ihre Miete") : t("Ihre Miete", "Ihre Miete") });
     box.appendChild(legende(eintr));
 
-    var W = 760, H = 120, L = 20, R = 20, Y = 40, BH = 34;
+    var W = 400, H = 112, L = 16, R = 16, Y = 30, BH = 30;
     var werte = [r.unten, r.grenzeMax];
     if (r.mieteQm) werte.push(r.mieteQm);
     var lo = Math.floor(Math.min.apply(null, werte) * 0.92);
@@ -419,22 +424,21 @@
       "aria-label": t("Vergleichsmiete " + euro(r.ovm) + " pro m², Spanne " + euro(r.unten) + " bis " + euro(r.oben) +
         (zustand.modus === "neu" ? ", Grenze der Bremse " + euro(r.grenze) : "") + (r.mieteQm ? ", Ihre Miete " + euro(r.mieteQm) : ""),
         "Übliche Miete " + euro(r.ovm) + " pro Quadrat-Meter") });
-    for (var v = lo; v <= hi; v++) {
+    for (var v = lo; v <= hi; v += hi - lo > 9 ? (hi - lo > 18 ? 5 : 2) : 1) {
       svg.appendChild(svgEl("line", { x1: x(v), x2: x(v), y1: Y - 6, y2: Y + BH + 6, class: "gitter" }));
       svg.appendChild(text(x(v), Y + BH + 22, zahl(v) + " €", "achse-text", "middle"));
     }
     svg.appendChild(svgEl("rect", { x: x(r.unten), y: Y, width: x(r.oben) - x(r.unten), height: BH, rx: 4, fill: farbe("--spanne") }, [
       titel(t("Spanne: ", "Bereich: ") + euro(r.unten) + " – " + euro(r.oben)) ]));
-    function marke(wert, f, beschr, oben, gestrichelt) {
-      svg.appendChild(svgEl("line", { x1: x(wert), x2: x(wert), y1: Y - 4, y2: Y + BH + 4, stroke: f, "stroke-width": 3,
-        "stroke-dasharray": gestrichelt ? "4 3" : "none" }));
-      var tx = text(x(wert), oben ? Y - 10 : Y + BH + 36, beschr, "wert-text halo", "middle");
+    function marke(wert, f, beschr, anker) {
+      svg.appendChild(svgEl("line", { x1: x(wert), x2: x(wert), y1: Y - 4, y2: Y + BH + 4, stroke: f, "stroke-width": 3 }));
+      var tx = text(x(wert) + (anker === "end" ? 2 : -2), Y - 10, beschr, "wert-text halo", anker);
       tx.setAttribute("fill", f);
       svg.appendChild(tx);
     }
-    marke(r.ovm, farbe("--vergleich"), euro(r.ovm), true);
+    marke(r.ovm, farbe("--vergleich"), euro(r.ovm), "end");
     if (zustand.modus === "neu") {
-      marke(r.grenze, farbe("--grenze"), euro(r.grenze), true);
+      marke(r.grenze, farbe("--grenze"), euro(r.grenze), "start");
       svg.appendChild(svgEl("line", { x1: x(r.grenzeMax), x2: x(r.grenzeMax), y1: Y, y2: Y + BH, stroke: farbe("--grenze"), "stroke-width": 1.5, "stroke-dasharray": "3 3" }, [
         titel(t("Grenze, wenn die Spanne voll nach oben ausgereizt wird: ", "Höchste Grenze: ") + euro(r.grenzeMax)) ]));
     }
@@ -442,7 +446,7 @@
       var mx = x(r.mieteQm);
       svg.appendChild(svgEl("path", { d: "M" + (mx - 8) + "," + (Y + BH + 4) + " L" + (mx + 8) + "," + (Y + BH + 4) + " L" + mx + "," + (Y + BH - 8) + " Z", fill: farbe("--text") }));
       svg.appendChild(svgEl("line", { x1: mx, x2: mx, y1: Y, y2: Y + BH, stroke: farbe("--text"), "stroke-width": 2 }));
-      var mt = text(mx, Y + BH + 36, euro(r.mieteQm), "wert-text halo", "middle");
+      var mt = text(Math.max(28, Math.min(W - 28, mx)), Y + BH + 38, euro(r.mieteQm), "wert-text halo", "middle");
       svg.appendChild(mt);
     }
     box.appendChild(svg);
@@ -453,58 +457,31 @@
     }
   }
 
-  /* Rechenkette (Wasserfall) */
+  /* Rechenweg als Tabelle */
   function baueKette(r) {
     var box = document.getElementById("diagramm-kette");
     box.innerHTML = "";
-    box.appendChild(absatz("diagramm-titel", t("So setzt sich der Wert zusammen, in € pro m²", "So wird gerechnet, in Euro pro Quadrat-Meter")));
-    box.appendChild(legende([
-      { farbe: farbe("--basis"), text: t("Basismiete nach Größe", "Grund-Miete") },
-      { farbe: farbe("--zuschlag"), text: t("Zuschlag", "mehr") },
-      { farbe: farbe("--abschlag"), text: t("Abschlag", "weniger") },
-      { farbe: farbe("--vergleich"), text: t("Ergebnis", "Ergebnis") },
-    ]));
-    var zeilen = [{ n: t("Basismiete für " + zahl(Math.floor(r.flaeche)) + " m²", "Grund-Miete für " + zahl(Math.floor(r.flaeche)) + " m²"), von: 0, bis: r.basis, art: "basis", wert: euro(r.basis) }];
-    var lauf = r.basis;
+    var tab = el("table", "kette");
+    function zeile(n, wert, fett) {
+      var tr = el("tr", fett ? "fett" : "");
+      tr.appendChild(el("td", "", n)); tr.appendChild(el("td", "", wert));
+      tab.appendChild(tr);
+    }
+    zeile(t("Basismiete für " + zahl(Math.floor(r.flaeche)) + " m²", "Grund-Miete für " + zahl(Math.floor(r.flaeche)) + " m²"), euro(r.basis));
     r.posten.forEach(function (p) {
       if (p.wert === 0) return;
       var d = r.basis * p.wert / 100;
-      zeilen.push({ n: p.n, von: lauf, bis: lauf + d, art: d > 0 ? "zuschlag" : "abschlag", wert: proz(p.wert) + "  (" + (d > 0 ? "+" : "−") + zahl(Math.abs(d), 2) + " €)" });
-      lauf += d;
+      zeile(p.n, proz(p.wert) + " (" + (d > 0 ? "+" : "−") + zahl(Math.abs(d), 2) + " €)");
     });
-    zeilen.push({ n: t("Ortsübliche Vergleichsmiete", "Übliche Miete"), von: 0, bis: r.ovm, art: "vergleich", wert: euro(r.ovm), fett: true });
+    zeile(t("Ortsübliche Vergleichsmiete", "Übliche Miete"), euro(r.ovm), true);
     if (zustand.modus === "neu") {
-      zeilen.push({ n: t("+ 10 % Mietpreisbremse", "+ 10 Prozent"), von: r.ovm, bis: r.grenze, art: "grenze", wert: "+" + zahl(r.grenze - r.ovm, 2) + " €" });
-      zeilen.push({ n: t("Obergrenze bei Neuvermietung", "Höchste Miete"), von: 0, bis: r.grenze, art: "grenze", wert: euro(r.grenze), fett: true });
+      zeile(t("Mietpreisbremse", "Miet-Bremse"), "+" + BR.aufschlag + " % (+" + zahl(r.grenze - r.ovm, 2) + " €)");
+      zeile(t("Obergrenze bei Neuvermietung", "Höchste Miete"), euro(r.grenze), true);
     }
-    var W = 760, LBL = 300, ZH = 26, OBEN = 6;
-    var H = OBEN + zeilen.length * ZH + 26;
-    var max = Math.max.apply(null, zeilen.map(function (z) { return Math.max(z.von, z.bis); })) * 1.08;
-    var schritt = max > 14 ? 4 : 2;
-    var WERTBREITE = 130;
-    function x(v) { return LBL + v / max * (W - LBL - WERTBREITE); }
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
-      "aria-label": t("Rechenweg: Basismiete " + euro(r.basis) + ", Zu- und Abschläge zusammen " + proz(r.summe) + ", Vergleichsmiete " + euro(r.ovm),
-        "Rechnung: Grund-Miete " + euro(r.basis) + ", Ergebnis " + euro(r.ovm)) });
-    for (var g = 0; g <= max; g += schritt) {
-      svg.appendChild(svgEl("line", { x1: x(g), x2: x(g), y1: OBEN, y2: H - 22, class: "gitter" }));
-      svg.appendChild(text(x(g), H - 6, zahl(g) + " €", "achse-text", "middle"));
-    }
-    var farben = { basis: farbe("--basis"), zuschlag: farbe("--zuschlag"), abschlag: farbe("--abschlag"), vergleich: farbe("--vergleich"), grenze: farbe("--grenze") };
-    zeilen.forEach(function (z, i) {
-      var y = OBEN + i * ZH;
-      var a = Math.min(z.von, z.bis), b = Math.max(z.von, z.bis);
-      svg.appendChild(text(LBL - 10, y + ZH / 2 + 4, z.n.length > 44 ? z.n.slice(0, 42) + "…" : z.n, "label-text" + (z.fett ? " fett" : ""), "end"));
-      svg.appendChild(svgEl("rect", { x: x(a), y: y + 4, width: Math.max(1.5, x(b) - x(a)), height: ZH - 8, rx: 2, fill: farben[z.art] }, [titel(z.n + ": " + z.wert)]));
-      if (i > 0 && z.von !== 0) {
-        svg.appendChild(svgEl("line", { x1: x(z.von), x2: x(z.von), y1: y - 4, y2: y + 4, stroke: farbe("--border-strong"), "stroke-width": 1 }));
-      }
-      svg.appendChild(text(x(b) + 6, y + ZH / 2 + 4, z.wert, "wert-text"));
-    });
-    box.appendChild(svg);
-    box.appendChild(absatz("diagramm-fuss", t(
-      "Die Zu- und Abschläge werden addiert (zusammen " + proz(r.summe) + ") und dann auf die Basismiete angewendet. Quelle: Mietspiegel Ingolstadt 2025, Tabellen 1 und 2.",
-      "Alle Prozente werden zusammengezählt: " + proz(r.summe) + ".")));
+    box.appendChild(tab);
+    box.appendChild(absatz("", t(
+      "In € je m². Die Zu- und Abschläge werden addiert (zusammen " + proz(r.summe) + ") und dann auf die Basismiete angewendet. Quelle: Mietspiegel Ingolstadt 2025, Tabellen 1 und 2.",
+      "In Euro für 1 Quadrat-Meter. Alle Prozente werden zusammengezählt: " + proz(r.summe) + ".")));
   }
 
   /* ---------------- Ausnahme-Check ---------------- */
@@ -595,7 +572,7 @@
     teil.appendChild(legende(segmente.map(function (s) {
       return { farbe: s.farbe, klasse: s.schraffur ? "schraffur" : (s.offen ? "offen" : ""), text: s.text };
     })));
-    var W = 760, H = 54, BH = 36;
+    var W = schmal() ? 340 : 760, H = 54, BH = 36;
     var summe = segmente.reduce(function (a, s) { return a + s.wert; }, 0);
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
       "aria-label": segmente.map(function (s) { return s.text + ": " + zahl(s.wert / summe * 100) + " %"; }).join(", ") });
@@ -613,7 +590,7 @@
       var attrs = { x: x + 1, y: 5, width: Math.max(w - 3, 1), height: BH - 2, rx: 3, fill: fill };
       if (s.offen) { attrs.stroke = farbe("--border-strong"); attrs["stroke-width"] = 1.5; attrs["stroke-dasharray"] = "5 4"; }
       svg.appendChild(svgEl("rect", attrs, [ titel(s.text + ": " + zahl(s.wert) + " (" + zahl(s.wert / summe * 100) + " %)") ]));
-      if (w > 60) {
+      if (w > 38) {
         var inhalt = zahl(s.wert / summe * 100) + " %" + (s.offen && w > 300 ? t(" – darin weitere Ausnahmen, Anteil unbekannt", " – davon einige mit anderen Ausnahmen") : "");
         svg.appendChild(text(x + w / 2, 4 + BH / 2 + 5, inhalt, "wert-text halo", "middle"));
       }
@@ -761,7 +738,22 @@
     });
   }
 
-  /* ---------------- Kennzahlen oben ---------------- */
+  /* ---------------- Antwort in einem Satz je Frage ---------------- */
+  function baueKurz() {
+    function k(id, n, l) { document.getElementById("kurz-" + id).textContent = t(n, l); }
+    var IN = D.ausnahmen_zahlen.ingolstadt, neu = IN.fertig.reduce(function (a, z) { return a + z[1]; }, 0);
+    var rat = D.stadtrat.map(function (s) { return s.datum; }).sort();
+    k("check-abschnitt", D.ausnahmen.length + " Fragen mit Ja oder Nein zeigen, ob eine Ausnahme gilt.", D.ausnahmen.length + " Fragen mit Ja oder Nein.");
+    k("raus", "Zählen lässt sich nur der Neubau: " + zahl(neu / IN.bestand * 100) + " % aller Wohnungen in Ingolstadt.", "Etwa jede siebte Wohnung ist neu. Dort gilt sie nicht.");
+    k("zahlen", "Vor allem Größe und Baujahr: 25 m² kosten je m² " + euro(basismiete(25)) + ", 100 m² nur " + euro(basismiete(100)) + ".", "Kleine und neue Wohnungen kosten mehr pro Quadrat-Meter.");
+    k("ablauf", D.stationen.length + " Schritte vom Fragebogen bis zur Obergrenze, und wo es dabei hakt.", D.stationen.length + " Schritte. Und was dabei nicht gut ist.");
+    k("profitiert", "Die Bremse begrenzt nur einen Teil des Marktes. Durchsetzen müssen sie die Mieter selbst.", "Sie hilft nicht allen gleich.");
+    k("zeit", "Der Mietspiegel gilt bis " + MS.gueltig_bis + ", die Mietpreisbremse bis " + BR.laeuft_bis + ".", "Die Regeln gelten nicht für immer.");
+    k("stadtrat-abschnitt", D.stadtrat.length + " Vorgänge, der letzte vom " + datumDE(rat[rat.length - 1]) + ".", "Hier stehen " + D.stadtrat.length + " Themen.");
+    k("fehlt", "Zum Beispiel, was Wohnungen in Inseraten kosten.", "Zum Beispiel: Was kosten Wohnungen in Anzeigen?");
+  }
+
+  /* ---------------- Kennzahlen ---------------- */
   function baueKennzahlen() {
     kacheln(document.getElementById("kennzahlen"), [
       { label: t("Basismiete für 70 m²", "Grund-Miete für 70 m²"), wert: euro(basismiete(70)),
@@ -787,7 +779,7 @@
       { klasse: "strich", farbe: farbe("--basis"), text: t("Mietspiegel 2023 (zurückgerechnet)", "Mietspiegel 2023") },
       { farbe: farbe("--grenze"), text: t("Ihre Wohnung aus dem Rechner", "Ihre Wohnung") },
     ]));
-    var W = 760, H = 300, L = 48, R = 20, O = 16, U = 40;
+    var eng = schmal(), W = eng ? 340 : 760, H = 300, L = eng ? 36 : 48, R = 20, O = 16, U = 40;
     var xmin = 25, xmax = 160, ymin = 6, ymax = 12;
     function x(v) { return L + (v - xmin) / (xmax - xmin) * (W - L - R); }
     function y(v) { return O + (ymax - v) / (ymax - ymin) * (H - O - U); }
@@ -798,7 +790,7 @@
       svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: y(g), y2: y(g), class: "gitter" }));
       svg.appendChild(text(L - 8, y(g) + 4, zahl(g) + " €", "achse-text", "end"));
     }
-    [25, 40, 60, 80, 100, 120, 140, 160].forEach(function (v) {
+    (eng ? [25, 60, 100, 160] : [25, 40, 60, 80, 100, 120, 140, 160]).forEach(function (v) {
       svg.appendChild(text(x(v), H - U + 18, v + " m²", "achse-text", "middle"));
     });
     function linie(faktor) {
@@ -835,7 +827,7 @@
       { farbe: farbe("--abschlag"), text: t("Abschlag", "weniger") },
       { klasse: "schraffur", farbe: farbe("--zuschlag"), text: t("von der Bremse ganz oder teils ausgenommen (Erstbezug nach 1.10.2014)", "Bremse gilt (oft) nicht") },
     ]));
-    var W = 760, H = 300, L = 48, R = 12, O = 22, U = 56;
+    var eng = schmal(), W = eng ? 340 : 760, H = 300, L = eng ? 50 : 48, R = eng ? 2 : 12, O = 22, U = 56;
     var ymin = -15, ymax = 40;
     var n = MS.baujahr.length, slot = (W - L - R) / n, bw = slot * 0.66;
     function y(v) { return O + (ymax - v) / (ymax - ymin) * (H - O - U); }
@@ -854,7 +846,7 @@
       var aktiv = b.id === zustand.baujahr;
       svg.appendChild(svgEl("rect", { x: cx - bw / 2, y: Math.min(y(b.wert), y(0)), width: bw, height: Math.max(hoehe, 1.5), rx: 2, fill: fill,
         stroke: aktiv ? farbe("--text") : "none", "stroke-width": aktiv ? 2 : 0 }, [ titel(nl(b) + ": " + proz(b.wert)) ]));
-      svg.appendChild(text(cx, b.wert >= 0 ? y(b.wert) - 6 : y(b.wert) + 14, proz(b.wert), "wert-text", "middle"));
+      svg.appendChild(text(cx, b.wert >= 0 ? y(b.wert) - 6 : y(b.wert) + 14, eng ? proz(b.wert).replace(" %", "") : proz(b.wert), "wert-text", "middle"));
       var beschr = b.n.replace(" und später", "+").split(" – ");
       svg.appendChild(text(cx, H - U + 18, beschr[0], "achse-text" + (aktiv ? " fett" : ""), "middle"));
       if (beschr[1]) svg.appendChild(text(cx, H - U + 31, "–" + beschr[1], "achse-text", "middle"));
@@ -875,7 +867,7 @@
       .concat(MS.haustyp.filter(function (h) { return h.wert !== 0; }))
       .concat(MS.merkmale)
       .slice().sort(function (a, b) { return b.wert - a.wert; });
-    var W = 760, ZH = 24, L = 380, R = 20, O = 6;
+    var eng = schmal(), W = eng ? 340 : 760, ZH = eng ? 42 : 24, L = eng ? 4 : 380, R = eng ? 34 : 20, O = 6;
     var H = O + liste.length * ZH + 24;
     var xmin = -16, xmax = 14;
     function x(v) { return L + (v - xmin) / (xmax - xmin) * (W - L - R); }
@@ -889,11 +881,13 @@
     liste.forEach(function (m, i) {
       var yy = O + i * ZH;
       var name = nl(m);
-      svg.appendChild(text(L - 10, yy + ZH / 2 + 4, name.length > 52 ? name.slice(0, 50) + "…" : name, "label-text", "end"));
+      if (eng) svg.appendChild(text(L, yy + 14, name.length > 50 ? name.slice(0, 48) + "…" : name, "label-text halo", "start"));
+      else svg.appendChild(text(L - 10, yy + ZH / 2 + 4, name.length > 52 ? name.slice(0, 50) + "…" : name, "label-text", "end"));
+      var by = eng ? yy + 20 : yy + 4;
       var a = Math.min(0, m.wert), b = Math.max(0, m.wert);
-      svg.appendChild(svgEl("rect", { x: x(a), y: yy + 4, width: x(b) - x(a), height: ZH - 8, rx: 2,
+      svg.appendChild(svgEl("rect", { x: x(a), y: by, width: x(b) - x(a), height: 16, rx: 2,
         fill: m.wert > 0 ? farbe("--zuschlag") : farbe("--abschlag") }, [titel(name + ": " + proz(m.wert))]));
-      svg.appendChild(text(m.wert > 0 ? x(b) + 5 : x(0) + 5, yy + ZH / 2 + 4, proz(m.wert), "wert-text", "start"));
+      svg.appendChild(text(m.wert > 0 ? x(b) + 5 : x(0) + 5, by + 12, proz(m.wert), "wert-text", "start"));
     });
     box.appendChild(svg);
     box.appendChild(absatz("diagramm-fuss", t(
@@ -996,6 +990,7 @@
       var e = document.getElementById("txt-" + id);
       if (e) e.innerHTML = TEXTE[id][leicht ? "l" : "n"];
     });
+    baueKurz();
     baueKennzahlen();
     aktualisiere();
     baueCheck();
@@ -1010,6 +1005,7 @@
   }
 
   texteAnwenden();
+  MQ.addEventListener("change", function () { aktualisiere(true); baueRaus(); baueMerkmale(); });
 
   var btnLeicht = document.getElementById("btn-leicht");
   btnLeicht.setAttribute("aria-pressed", leicht ? "true" : "false");

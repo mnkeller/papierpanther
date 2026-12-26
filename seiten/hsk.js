@@ -149,27 +149,21 @@
       l: "<strong>PapierPanther ist kein Angebot der Stadt Ingolstadt.</strong> Die Zahlen kommen aus " +
         "einem Papier der Stadt. Unten auf der Seite ist der Link zu dem Papier. Die Seite ist noch ein Test.",
     },
-    "h1": { n: "Der Sparplan der Stadt: das Haushaltssicherungskonzept", l: "Der Spar-Plan der Stadt" },
+    "h1": { n: "Der Sparplan", l: "Der Spar-Plan der Stadt" },
     "lede": {
-      n: "Ingolstadt gibt seit Jahren mehr Geld aus, als regelmäßig hereinkommt. Weil die Lücke zu groß " +
-        "geworden ist, hat die Regierung von Oberbayern die Kredite im Haushalt 2026 nicht genehmigt und " +
-        "einen verbindlichen Plan verlangt: das Haushaltssicherungskonzept, kurz HSK. Diese Seite erklärt, " +
-        "was drinsteht, wie groß die Lücke ist und was die Stadt dagegen tun will.",
-      l: "Die Stadt Ingolstadt hat zu wenig Geld. Sie gibt mehr aus, als sie einnimmt. " +
-        "Die Regierung von Ober-Bayern sagt: So geht es nicht weiter. Die Stadt muss einen Spar-Plan machen. " +
-        "Der Plan heißt Haushalts-Sicherungs-Konzept. Die Abkürzung ist HSK. Hier steht, was in dem Plan steht.",
+      n: "Ingolstadt gibt mehr aus, als regelmäßig hereinkommt. Das Haushaltssicherungskonzept, kurz HSK, soll das " +
+        "ändern. Hier steht, was die Stadt vorhat und wie weit das reicht.",
+      l: "Die Stadt Ingolstadt hat zu wenig Geld. Darum hat sie einen Spar-Plan gemacht. " +
+        "Hier steht, was in dem Plan steht.",
     },
-    "was-h2": { n: "Was ist ein Haushaltssicherungskonzept?", l: "Was ist ein Spar-Plan?" },
-    "was-teaser": {
-      n: "Ein Plan, wie eine Stadt aus den roten Zahlen kommt, und warum Ingolstadt einen braucht.",
-      l: "Und warum braucht Ingolstadt einen?",
-    },
-    "zl-h2": { n: "Wie es dazu kam", l: "So kam es zum Spar-Plan" },
+    "fragen-h2": { n: "Mehr zum Sparplan", l: "Mehr zum Spar-Plan" },
+    "was-ist-ein-hsk-h2": { n: "Was ist ein Haushaltssicherungskonzept?", l: "Was ist ein Spar-Plan?" },
+    "zeitleiste-h2": { n: "Wie kam es dazu?", l: "Wie kam es zum Spar-Plan?" },
     "zl-p": {
       n: "Gespart wird in Ingolstadt nicht erst seit dem HSK. Ein Klick auf einen Eintrag zeigt, was passiert ist.",
       l: "Die Stadt spart schon länger. Klicken Sie auf einen Punkt. Dann sehen Sie mehr.",
     },
-    "luecke-h2": { n: "Wie groß ist die Lücke?", l: "Wie viel Geld fehlt?" },
+    "jahre-h2": { n: "Wie groß ist die Lücke bis 2029?", l: "Wie viel Geld fehlt bis 2029?" },
     "luecke-p": {
       n: "Das Sparziel heißt im HSK <em>Konsolidierungszielvolumen</em>. Es ist der geplante Fehlbetrag im " +
         "laufenden Haushalt plus eine Reserve von 4 Mio. € im Jahr für Unvorhergesehenes. Die Balken zeigen, " +
@@ -180,22 +174,9 @@
     "schalter-klinikum": { n: "Klinikum-Defizit herausrechnen", l: "Ohne das Geld für das Klinikum" },
     "schalter-dauerhaft": { n: "Nur dauerhafte Maßnahmen", l: "Nur Spar-Ideen, die lange wirken" },
     "rechenweg-h3": { n: "So rechnet das HSK", l: "So wird gerechnet" },
-    "rechenweg-teaser": {
-      n: "Fehlbetrag, Reserve, Klinikum: die Rechnung Schritt für Schritt.",
-      l: "Die Rechnung Schritt für Schritt.",
-    },
     "m-h2": { n: "Was die Stadt vorhat", l: "Was die Stadt tun will" },
-    "m-p": {
-      n: "Der Maßnahmenkatalog (Anlage 1 des HSK) listet 32 Maßnahmen mit ihrer erwarteten Wirkung auf den " +
-        "laufenden Haushalt. Wählen Sie ein Jahr und einen Lebensbereich. Ein Klick auf eine Maßnahme zeigt den " +
-        "Originalwortlaut und den Beschluss.",
-      l: "Die Stadt hat 32 Ideen zum Sparen. Hier sind alle Ideen. Klicken Sie auf eine Idee. Dann sehen Sie mehr.",
-    },
-    "tab-m-liste": { n: "Alle Maßnahmen", l: "Alle Ideen" },
-    "tab-m-personal": { n: "Personal im Detail", l: "Mitarbeiter der Stadt" },
-    "m-jahr": { n: "Jahr:", l: "Jahr:" },
-    "m-sort": { n: "Sortieren:", l: "Reihen-Folge:" },
-    "sp-h2": { n: "Warum Sparen so schwer ist", l: "Warum Sparen so schwer ist" },
+    "spielraum-h2": { n: "Warum ist Sparen so schwer?", l: "Warum ist Sparen so schwer?" },
+    "personal-h2": { n: "Was heißt das für das Personal?", l: "Was heißt das für die Mitarbeiter?" },
     "sp-p": {
       n: "Der laufende Haushalt 2026 sieht " + geld(AUS.summe_teur) + " an Ausgaben vor. Vieles davon kann die " +
         "Stadt kaum beeinflussen: Sozialleistungen sind gesetzlich festgelegt, die Bezirksumlage muss sie zahlen, " +
@@ -210,7 +191,7 @@
       n: "Ein Klick auf einen Abschnitt zeigt Name und Betrag. Quelle: HSK, Seite " + AUS._seite + ".",
       l: "Klicken Sie auf ein Stück. Dann sehen Sie, wofür das Geld ist.",
     },
-    "rechner-h3": { n: "Probieren Sie es selbst", l: "Probieren Sie es selbst" },
+    "rechner-h2": { n: "Könnten Sie die Lücke schließen?", l: "Können Sie besser sparen?" },
     "rechner-p": {
       n: "Mit den Reglern können Sie ausprobieren, wie sich die Lücke schließen ließe, die nach allen " +
         "Maßnahmen im Katalog für 2027 noch offen ist. Es ist eine grobe Überschlagsrechnung auf Basis der " +
@@ -218,7 +199,7 @@
       l: "Hier können Sie selbst sparen. Schieben Sie die Regler. Dann sehen Sie: So viel Geld kommt zusammen. " +
         "Das ist nur ein Spiel. Es ist eine grobe Rechnung.",
     },
-    "fw-h2": { n: "Wofür die Stadt freiwillig Geld ausgibt", l: "Freiwillige Ausgaben der Stadt" },
+    "freiwillig-h2": { n: "Wofür gibt die Stadt freiwillig Geld aus?", l: "Was bezahlt die Stadt freiwillig?" },
     "fw-p": {
       n: "Die Regierung von Oberbayern verlangt eine Liste aller freiwilligen Leistungen, also Ausgaben, " +
         "zu denen kein Gesetz die Stadt verpflichtet. Für 2026 sind im laufenden Haushalt " +
@@ -229,7 +210,7 @@
         "Hier können Sie suchen.",
     },
     "fw-suche-label": { n: "Freiwillige Leistungen durchsuchen", l: "Suchen" },
-    "sch-h2": { n: "Was das für die Schulden bedeutet", l: "Schulden der Stadt" },
+    "schulden-h2": { n: "Was wird aus den Schulden?", l: "Wie viele Schulden hat die Stadt?" },
     "sch-p": {
       n: "Seit 2024 nimmt Ingolstadt wieder Kredite auf, um Schulen, Straßen und Gebäude zu bauen und zu " +
         "sanieren: bis " + B.schulden.bestand_stand + " " + geld(B.schulden.bestand_teur, 0) + ". Das HSK " +
@@ -249,11 +230,7 @@
     "kredit-betrag": { n: "Kreditbetrag", l: "So viel Geld leihen" },
     "kredit-zins": { n: "Zinssatz", l: "Zinsen" },
     "einordnung-h3": { n: "Schulden: Belastung und Gegenwert", l: "Schulden: Was sie kosten und was sie bringen" },
-    "einordnung-teaser": {
-      n: "Worauf es bei Krediten ankommt, nach den Maßstäben des HSK und der Gemeindeordnung.",
-      l: "Darauf kommt es bei geliehenem Geld an.",
-    },
-    "bisher-h2": { n: "Was schon gespart wurde", l: "Was die Stadt schon gespart hat" },
+    "bisher-h2": { n: "Was wurde schon gespart?", l: "Was hat die Stadt schon gespart?" },
     "bisher-p": {
       n: "Laut HSK haben die bisherigen Sparbeschlüsse den Haushalt 2026 gegenüber der ursprünglichen Planung " +
         "um rund " + B.bisher.effekt_2026_mio + " Mio. € verbessert; ab 2027 wirken sie mit durchschnittlich rund " +
@@ -261,7 +238,7 @@
       l: "Die Stadt hat schon viel gespart. 2026 sind es etwa " + B.bisher.effekt_2026_mio + " Millionen Euro. " +
         "Trotzdem fehlt noch viel Geld.",
     },
-    "weiter-h2": { n: "Wie es weitergeht, und wo Sie mitreden können", l: "Wie geht es weiter?" },
+    "weiter-h2": { n: "Wie geht es weiter, und wo kann ich mitreden?", l: "Wie geht es weiter?" },
   };
 
   /* ---------------- Statushinweis + Kennzahlen ---------------- */
@@ -290,6 +267,9 @@
           "Die Zahlen hier sind aus dem Plan für die Sitzung.");
     }
     document.getElementById("status-hinweis").innerHTML = txt;
+    document.getElementById("txt-status-kurz").textContent = h <= sr.datum ?
+      t("Noch ein Entwurf. Was heißt das?", "Der Plan ist noch nicht beschlossen.") :
+      t("Beschlossen am " + datumDe(sr.datum) + ". Welche Fassung ist das?", "Beschlossen am " + datumDe(sr.datum) + ". Mehr dazu");
   }
 
   function zeigeKennzahlen() {
@@ -412,6 +392,59 @@
     });
   }
 
+  /* ---------------- Antwort oben: ein Kaestchen je Million ---------------- */
+  function waehleJahr(j) { mz.jahr = j; zeigeAntwort(); zeigeMassnahmenSteuerung(); zeigeMassnahmen(); }
+  function zeigeAntwort() {
+    var j = mz.jahr, i = JAHRE.indexOf(j);
+    var ziel = -KZV.kzv[i], offen = -KZV.differenz_gesamt[i], einmalig = summeVon(EINMALIG, j);
+    document.getElementById("lz-zahl").textContent = geld(offen);
+    document.getElementById("lz-satz").innerHTML = t("fehlen " + j + " noch bis zum Sparziel.", "fehlen der Stadt im Jahr " + j + " noch.");
+    var jahre = document.getElementById("lz-jahre");
+    jahre.setAttribute("aria-label", t("Jahr", "Jahr"));
+    segButtons("lz-jahre", JAHRE.map(function (x) { return { wert: x, text: x }; }), j, waehleJahr);
+    /* Gerundet wird an den Grenzen, nicht je Teil: Sonst ginge die Summe nicht immer auf. */
+    var bis1 = Math.round((SUMME[j] - einmalig) / 1000), bis2 = Math.round(SUMME[j] / 1000), n = Math.round(ziel / 1000);
+    var box = document.getElementById("kaestchen"), html = "";
+    for (var k = 0; k < n; k++) html += "<i" + (k < bis1 ? "" : k < bis2 ? " class=\"einmalig\"" : " class=\"offen\"") + "></i>";
+    box.innerHTML = html;
+    box.setAttribute("aria-label", t("Sparziel " + geld(ziel) + ", davon abgedeckt " + geld(SUMME[j]) + ", offen " + geld(offen),
+      "Spar-Ziel " + geld(ziel) + ". Geplant " + geld(SUMME[j]) + ". Es fehlen " + geld(offen) + "."));
+    var leg = document.getElementById("lz-legende"), eintraege = [{ farbe: "var(--gedeckt)", text: t("Maßnahmen im Plan", "schon geplant") }];
+    if (einmalig) eintraege.push({ farbe: "var(--einmalig)", text: t("wirkt nur " + j, "nur im Jahr " + j) });
+    eintraege.push({ klasse: "offen", text: t("noch offen", "fehlt noch") });
+    leg.innerHTML = ""; leg.appendChild(legende(eintraege));
+    document.getElementById("lz-fuss").innerHTML = t(
+      "Ein Kästchen steht für rund 1 Mio. €. Das Sparziel für " + j + " sind <strong>" + geld(ziel) + "</strong>, die Maßnahmen im Plan bringen <strong>" +
+        geld(SUMME[j]) + "</strong>.",
+      "1 Kästchen ist etwa 1 Million Euro. Die Stadt muss " + geld(ziel) + " sparen. Geplant sind " + geld(SUMME[j]) + ".");
+  }
+  function zeigeKurz() {
+    function k(id, n, l) { document.getElementById("kurz-" + id).textContent = t(n, l); }
+    var i27 = JAHRE.indexOf("2027"), letztes = JAHRE.length - 1, S = B.schulden.szenarien, sr = B.beratung[1];
+    var bew = AUS.posten.reduce(function (s, p) { return s + (p.beeinflussbar ? p.teur : 0); }, 0);
+    var bisher = B.zeitleiste.filter(function (e) { return e.datum.length === 10 && e.datum <= heute(); }), zuletzt = bisher[bisher.length - 1];
+    k("rechner", "Fünf Regler für die " + geld(-KZV.differenz_gesamt[i27], 0) + ", die 2027 noch offen sind.",
+      "Hier können Sie es selbst versuchen.");
+    k("spielraum", "Nur " + zahl(bew / AUS.summe_teur * 100) + " % der laufenden Ausgaben kann die Stadt grundsätzlich beeinflussen.",
+      "Viele Ausgaben stehen im Gesetz.");
+    k("freiwillig", geld(FW.summe_euro["2026"] / 1000) + " für " + FW.posten.length + " Posten, vom Busverkehr bis zum Stadttheater.",
+      "Zum Beispiel Busse und das Theater.");
+    k("personal", "Im Schnitt sollen mindestens " + PERS.abbau_vzae_pro_jahr + " Vollzeitstellen im Jahr wegfallen, ohne Kündigungen.",
+      "Es gibt jedes Jahr weniger Stellen. Niemand wird gekündigt.");
+    k("schulden", "2036 wären es rund " + zahl(S.konsolidierung.stand_2036 / 1e6) + " oder " + zahl(S.trend.stand_2036 / 1e6) +
+      " Mio. €, je nachdem, wie viel gebaut wird.", "Jetzt sind es " + geld(B.schulden.bestand_teur, 0) + ". Es werden mehr.");
+    k("jahre", "Das Sparziel wächst von " + geld(-KZV.kzv[0]) + " auf " + geld(-KZV.kzv[letztes]) + ".",
+      "Jedes Jahr muss die Stadt mehr sparen.");
+    k("zeitleiste", B.zeitleiste[0] && zuletzt ? "Vom ersten Sparpaket im Juni 2024 bis heute. Zuletzt: " + zuletzt.titel + "." : "",
+      "Die Stadt spart seit 2024.");
+    k("bisher", "Rund " + B.bisher.effekt_2026_mio + " Mio. € für 2026, ab 2027 im Schnitt rund " + B.bisher.effekt_ab_2027_mio + " Mio. € im Jahr.",
+      "2026 sind es etwa " + B.bisher.effekt_2026_mio + " Millionen Euro.");
+    k("weiter", heute() <= sr.datum ? "Der Stadtrat entscheidet am " + datumDe(sr.datum) + "." :
+      "Neue Kredite gibt es laut Regierung von Oberbayern nur, wenn die Stadt zeigt, bis wann sie wieder leistungsfähig ist.", "Die Regierung von Ober-Bayern will noch mehr wissen.");
+    k("was-ist-ein-hsk", "Ein Plan, wie eine Stadt aus den roten Zahlen kommt, und warum Ingolstadt einen braucht.",
+      "Und warum braucht Ingolstadt einen?");
+  }
+
   /* ---------------- Luecke ---------------- */
   var zustand = { ohneKlinikum: false, nurDauerhaft: false };
   function zeigeLuecke() {
@@ -512,11 +545,18 @@
   }
 
   /* ---------------- Massnahmen ---------------- */
-  var mz = { jahr: "2027", bereich: "alle", sort: "betrag", offen: {} };
-  function statusBadge(s) {
-    if (!s || !STATUS[s]) return "";
-    return "<span class=\"badge " + s + "\">" + esc(t(STATUS[s].n, STATUS[s].l)) + "</span>";
-  }
+  var mz = { jahr: "2027", bereich: "alle", alle: false, offen: {} };
+  var ANFANG = 6;   // so viele Massnahmen stehen da, bevor man "Alle zeigen" tippt
+  var BEREICH_ZEICHEN = {
+    alle: "M5 7h14M5 12h14M5 17h14",
+    steuern: "M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+    bildung: "M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13",
+    soziales: "M12 20C7.5 16.8 4 13.6 4 9.8A4 4 0 0 1 12 8a4 4 0 0 1 8 1.8c0 3.8-3.5 7-8 10.2z",
+    strasse: "M8.5 4L5 20M15.5 4L19 20M12 5v2.5M12 11v2.5M12 17v2.5",
+    verwaltung: "M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16",
+    personal: "M12 11.5A3.7 3.7 0 1 0 12 4a3.7 3.7 0 0 0 0 7.5zM5 20c.4-3.6 3-5.8 7-5.8s6.6 2.2 7 5.8",
+    einmalig: "M4.5 6h15v14h-15zM4.5 10.5h15M8.5 3.8v3.7M15.5 3.8v3.7M11 13.5h1.5V17",
+  };
   function bereichName(id) {
     for (var i = 0; i < BEREICHE.length; i++) if (BEREICHE[i].id === id) return t(BEREICHE[i].n, BEREICHE[i].l);
     return id;
@@ -531,19 +571,17 @@
     });
   }
   function zeigeMassnahmenSteuerung() {
-    segButtons("m-jahre", JAHRE.map(function (j) { return { wert: j, text: j }; }), mz.jahr,
-      function (w) { mz.jahr = w; zeigeMassnahmenSteuerung(); zeigeMassnahmen(); });
-    segButtons("m-sort", [{ wert: "betrag", text: t("nach Betrag", "nach Geld") }, { wert: "nr", text: t("nach Nummer", "nach Nummer") }],
-      mz.sort, function (w) { mz.sort = w; zeigeMassnahmenSteuerung(); zeigeMassnahmen(); });
-    var chips = document.getElementById("m-bereiche");
-    chips.innerHTML = "";
-    chips.setAttribute("aria-label", t("Lebensbereich", "Bereich"));
+    var box = document.getElementById("m-bereiche"), fokus = box.contains(document.activeElement) && document.activeElement.dataset.id;
+    box.innerHTML = "";
+    box.setAttribute("aria-label", t("Lebensbereich", "Bereich"));
     BEREICHE.forEach(function (b) {
-      var anzahl = b.id === "alle" ? VW.length : VW.filter(function (m) { return m.bereich === b.id; }).length;
-      var c = el("button", { type: "button", class: "chip", "aria-pressed": mz.bereich === b.id ? "true" : "false" },
-        esc(t(b.n, b.l)) + " <small>(" + anzahl + ")</small>");
-      c.addEventListener("click", function () { mz.bereich = b.id; zeigeMassnahmenSteuerung(); zeigeMassnahmen(); });
-      chips.appendChild(c);
+      var liste = b.id === "alle" ? VW : VW.filter(function (m) { return m.bereich === b.id; });
+      var c = el("button", { type: "button", class: "bereich", "data-id": b.id, "aria-pressed": mz.bereich === b.id ? "true" : "false" },
+        "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"" + BEREICH_ZEICHEN[b.id] + "\"/></svg><span>" +
+          esc(b.id === "alle" ? t("Alle Bereiche", "Alles") : t(b.n, b.l)) + "</span> <b>" + geld(summeVon(liste, mz.jahr)) + "</b>");
+      c.addEventListener("click", function () { mz.bereich = b.id; mz.alle = false; zeigeMassnahmenSteuerung(); zeigeMassnahmen(); });
+      box.appendChild(c);
+      if (fokus === b.id) c.focus();
     });
   }
   function jahreKacheln(m) {
@@ -575,15 +613,21 @@
   function zeigeMassnahmen() {
     var j = mz.jahr;
     var liste = VW.filter(function (m) { return mz.bereich === "alle" || m.bereich === mz.bereich; });
-    if (mz.sort === "betrag") {
-      liste = liste.slice().sort(function (a, b) { return wert(b, j) - wert(a, j) || a.nr.localeCompare(b.nr); });
-    }
-    var max = Math.max.apply(null, VW.map(function (m) { return wert(m, j); }).concat([1]));
-    var summe = summeVon(liste, j);
-    document.getElementById("m-summe").innerHTML = t(
-      liste.length + " Maßnahmen, zusammen <strong>" + geld(summe) + "</strong> im Jahr " + j +
-        (mz.bereich === "alle" ? "" : " (von " + geld(SUMME[j]) + " insgesamt)"),
-      liste.length + " Ideen. Zusammen <strong>" + geld(summe) + "</strong> im Jahr " + j + ".");
+    liste = liste.slice().sort(function (a, b) { return wert(b, j) - wert(a, j) || a.nr.localeCompare(b.nr); });
+    var mitBetrag = liste.filter(function (m) { return wert(m, j) > 0; }).length;
+    var beschlossen = summeVon(liste.filter(function (m) { return m.status === "beschlossen"; }), j);
+    document.getElementById("m-summe").innerHTML = !mitBetrag ?
+      t("Aus diesem Bereich ist für " + j + " kein Betrag eingeplant.", "Hier spart die Stadt im Jahr " + j + " nichts.") : t(
+      (mitBetrag === 1 ? "Eine Maßnahme soll " + j + " <strong>" : mitBetrag + " Maßnahmen sollen " + j + " zusammen <strong>") +
+        geld(summeVon(liste, j)) + "</strong> bringen. " + (mitBetrag === 1 ? (beschlossen ? "Das ist beschlossen." : "Beschlossen ist das noch nicht.") :
+          beschlossen ? "Davon sind " + geld(beschlossen) + " beschlossen." : "Beschlossen ist davon noch nichts."),
+      "Das bringt im Jahr " + j + " etwa <strong>" + geld(summeVon(liste, j)) + "</strong>.");
+    var gekuerzt = mz.bereich === "alle" && !mz.alle && liste.length > ANFANG;
+    var mehr = document.getElementById("m-mehr");
+    mehr.hidden = !(mz.bereich === "alle" && liste.length > ANFANG);
+    mehr.textContent = gekuerzt ? t("Alle " + liste.length + " Maßnahmen zeigen", "Alle " + liste.length + " Ideen zeigen") :
+      t("Nur die " + ANFANG + " größten zeigen", "Weniger zeigen");
+    if (gekuerzt) liste = liste.slice(0, ANFANG);
     var ul = document.getElementById("m-liste");
     ul.innerHTML = "";
     liste.forEach(function (m) {
@@ -592,21 +636,10 @@
       var li = el("li", { class: "m-eintrag" + (hatWert ? "" : " ohne-wert") });
       var id = "m-det-" + m.nr;
       var knopf = el("button", { type: "button", class: "m-knopf", "aria-expanded": mz.offen[m.nr] ? "true" : "false", "aria-controls": id });
-      var links = el("div");
-      links.appendChild(el("div", { class: "m-titel" }, esc(t(m.titel || m.art, m.titel_leicht || m.titel || m.art))));
-      links.appendChild(el("div", { class: "m-meta" },
-        statusBadge(m.status) + "<span class=\"badge\">" + esc(bereichName(m.bereich)) + "</span>" +
-        (m.geschaetzt ? "<span class=\"badge\">" + t("geschätzt", "geschätzt") + "</span>" : "")));
-      knopf.appendChild(links);
-      var bar = el("div", { class: "m-bar", "aria-hidden": "true" });
-      if (hatWert) {
-        var span = el("span", m.bereich === "einmalig" ? { class: "einmalig" } : {});
-        span.style.width = Math.max(0, v) / max * 100 + "%";
-        bar.appendChild(span);
-      }
-      knopf.appendChild(bar);
-      knopf.appendChild(el("div", { class: "m-wert" + (hatWert ? "" : " leer") },
-        hatWert ? geld(v) : (v === 0 ? "0 €" : t("kein Betrag", "kein Betrag"))));
+      knopf.appendChild(el("span", { class: "m-titel" }, esc(t(m.titel || m.art, m.titel_leicht || m.titel || m.art))));
+      knopf.appendChild(el("span", { class: "m-wert" + (hatWert ? "" : " leer") }, hatWert ? geld(v) : (v === 0 ? "0 €" : t("kein Betrag", "kein Betrag"))));
+      knopf.appendChild(el("span", { class: "m-meta " + (m.status || "") }, esc([STATUS[m.status] ? t(STATUS[m.status].n, STATUS[m.status].l) : "",
+        m.geschaetzt ? t("Betrag geschätzt", "Betrag geschätzt") : ""].filter(Boolean).join(" · "))));
       var det = el("div", { class: "m-details", id: id }, details(m));
       if (m.nr === "001") det.appendChild(personalUnterliste(j));
       det.hidden = !mz.offen[m.nr];
@@ -626,7 +659,7 @@
       "Beträge: Verbesserung des Verwaltungshaushalts gegenüber der Finanzplanung, laut Anlage 1. Maßnahmen ohne " +
         "Betrag sind noch nicht beziffert und werden erst angerechnet, wenn sie belastbar sind. Zusätzlich im " +
         "Vermögenshaushalt: " + esc(t(v1.titel, v1.titel_leicht)) + " mit " + geld(v1.teur["2026"]) + " (2026) bis " +
-        geld(v1.teur["2028"]) + " (2028).",
+        geld(v1.teur["2028"]) + " (2028). Ein Tipp auf eine Maßnahme zeigt Wortlaut und Beschluss. Quelle: HSK, Anlage 1.",
       "Manche Ideen haben noch keinen Betrag. Die Stadt weiß noch nicht, wie viel sie bringen.");
   }
   function personalUnterliste(j) {
@@ -665,7 +698,7 @@
   }
 
   function zeigePersonal() {
-    var panel = document.getElementById("panel-m-personal");
+    var panel = document.getElementById("personal-inhalt");
     panel.innerHTML = "";
     panel.appendChild(el("p", { class: "diagramm-lead" }, t(
       "Personal ist mit " + zahl(PERS.ansatz_2026_mio, 1) + " Mio. € (Plan 2026) der größte Ausgabenblock, den die Stadt " +
@@ -683,7 +716,7 @@
       { farbe: "var(--gedeckt)", text: t("Ziel 2027 laut HSK", "Ziel für 2027") },
     ]));
     var reihe = PERS.steigerung;
-    var W = 640, H = 230, L = 36, R = 10, O = 18, U = 28;
+    var W = schmal() ? 340 : 640, H = 230, L = 36, R = 4, O = 18, U = 28;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": t("Säulendiagramm Personalkostensteigerung", "Diagramm") });
     var maxP = 8;
     var y = function (p) { return O + (H - O - U) * (1 - p / maxP); };
@@ -709,9 +742,7 @@
       svg.appendChild(svgText(x + slot / 2, H - 8, r.jahr + (r.plan ? "*" : ""), "achse-text", "middle"));
     });
     svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: y(0), y2: y(0), class: "achse-linie" }));
-    var wrap = el("div", { class: "svg-scroll" });
-    wrap.appendChild(svg);
-    panel.appendChild(wrap);
+    panel.appendChild(svg);
     panel.appendChild(el("p", { class: "diagramm-fuss" }, t(
       "* 2026 Prognose, 2027 rechnerischer Bedarf (" + PERS.bedarf_2027_mio + " Mio. €) und Ziel (" + PERS.ziel_2027_mio +
         " Mio. €). Schon 2026 wurde der Stellenplan pauschal um " + PERS.kuerzung_2026_prozent + " % gekürzt, das waren rund " +
@@ -731,7 +762,7 @@
     var beeinflussbar = 0;
     posten.forEach(function (p, i) {
       var anteil = p.teur / AUS.summe_teur;
-      var zeigtText = anteil > .1;
+      var zeigtText = anteil > (schmal() ? .2 : .1);
       /* Der zugaengliche Name beginnt mit dem sichtbaren Kurzwort, damit
          Sprachsteuerung ("Personal anklicken") den Knopf findet (WCAG 2.5.3). */
       var b = el("button", { type: "button", class: p.beeinflussbar ? (fi === 2 ? "hell" : "") : "fest", "aria-pressed": i === stapelAktiv ? "true" : "false",
@@ -972,6 +1003,8 @@
   }
 
   /* ---------------- Schulden ---------------- */
+  var MQ = window.matchMedia("(max-width: 640px)");
+  function schmal() { return MQ.matches; }
   function kumuliert(sz) {
     var stand = sz.start_stand, out = [];
     sz.neu.forEach(function (n) { stand += n; out.push(stand / 1e6); });
@@ -989,7 +1022,7 @@
       { farbe: "var(--trend)", text: t("Trend: alle angemeldeten Investitionen", "Wenn die Stadt alles baut") },
       { farbe: "var(--konsol)", text: t("Nur laufende, gebundene Projekte", "Wenn die Stadt nur Begonnenes fertig baut") },
     ]));
-    var W = 680, H = 300, L = 46, R = 70, O = 16, U = 28;
+    var eng = schmal(), W = eng ? 350 : 680, H = 300, L = eng ? 30 : 46, R = eng ? 58 : 70, O = 16, U = 28;
     var max = 900;
     var x = function (i) { return L + i * (W - L - R) / (jahre.length - 1); };
     var y = function (v) { return O + (H - O - U) * (1 - v / max); };
@@ -1001,7 +1034,7 @@
       svg.appendChild(svgText(L - 6, y(v) + 4, zahl(v), "achse-text", "end"));
     });
     jahre.forEach(function (j, i) {
-      if (i % 2 === 0 || i === jahre.length - 1) svg.appendChild(svgText(x(i), H - 8, j.replace("2025", t("heute", "jetzt")), "achse-text", "middle"));
+      if (eng ? i === 0 || jahre[i] === "2029" || i === jahre.length - 1 : i % 2 === 0 || i === jahre.length - 1) svg.appendChild(svgText(x(i), H - 8, j.replace("2025", t("heute", "jetzt")), "achse-text", "middle"));
     });
     svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: y(0), y2: y(0), class: "achse-linie" }));
     // Finanzplanung 2029 als Referenzpunkt
@@ -1010,8 +1043,9 @@
     svg.appendChild(svgEl("circle", { cx: x(i29), cy: y(fp), r: 4.5, fill: "var(--card)", stroke: "var(--soll)", "stroke-width": 2 },
       [svgTitel(t("Finanzplanung zum Haushalt 2026: ", "Plan: ") + zahl(fp, 1) + " Mio. € im Jahr 2029")]));
     // Unter dem Punkt, zwischen den beiden Kurven: rechts daneben laeuft die Trendlinie.
-    svg.appendChild(svgText(x(i29) + 6, y(fp) + 46, t("Finanzplan 2029: ", "Plan 2029: ") + zahl(fp, 0), "ref-text"));
-    svg.appendChild(svgEl("line", { x1: x(i29), y1: y(fp) + 5, x2: x(i29) + 4, y2: y(fp) + 34, class: "ref-linie" }));
+    if (eng) svg.appendChild(svgText(x(i29) - 8, y(fp) - 8, t("Finanzplan: ", "Plan: ") + zahl(fp, 0), "ref-text", "end"));
+    else svg.appendChild(svgText(x(i29) + 6, y(fp) + 46, t("Finanzplan 2029: ", "Plan 2029: ") + zahl(fp, 0), "ref-text"));
+    if (!eng) svg.appendChild(svgEl("line", { x1: x(i29), y1: y(fp) + 5, x2: x(i29) + 4, y2: y(fp) + 34, class: "ref-linie" }));
     function linie(werte, farbe, label) {
       var d = werte.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
       var flaeche = d + " L" + x(werte.length - 1) + " " + y(0) + " L" + x(0) + " " + y(0) + " Z";
@@ -1068,25 +1102,25 @@
     var S = B.schulden;
     var trend = S.szenarien.trend.stand_2036 / 1e6, kons = S.szenarien.konsolidierung.stand_2036 / 1e6;
     document.getElementById("einordnung-inhalt").innerHTML = t(
-      "<h3>Was Kredite kosten</h3>" +
+      "<h4>Was Kredite kosten</h4>" +
       "<p>Zinsen und Tilgung zahlt die Stadt aus dem laufenden Haushalt, in dem schon heute Geld fehlt. Steigen die Zinsen, " +
         "wird es teurer; das HSK rechnet deshalb Szenarien mit 3 und 5 % durch. Für " + S.zinsbindung_betrag_mio + " Mio. € der " +
         "bisherigen Kredite endet die Zinsbindung " + S.zinsbindung_ende + ", dann muss neu verhandelt werden. Das HSK empfiehlt " +
         "deshalb lange und ausgewogene Zinsbindungen und eine Begrenzung zusätzlicher Kredite (Seite 50).</p>" +
-      "<h3>Was Kredite ermöglichen</h3>" +
+      "<h4>Was Kredite ermöglichen</h4>" +
       "<p>Nach der Gemeindeordnung darf eine Stadt Kredite nur für Investitionen aufnehmen, also für Schulen, Straßen oder " +
         "Gebäude, und nur, wenn sie Zins und Tilgung dauerhaft tragen kann (Art. 71). Solche Anlagen werden Jahrzehnte genutzt; " +
         "über einen Kredit verteilen sich die Kosten auf die Jahre der Nutzung.</p>" +
       "<p>Auch Nicht-Investieren hat Kosten. Laut HSK wäre für den Erhalt der städtischen Gebäude inzwischen ein Mehrfaches " +
         "dessen nötig, was im Haushalt steht (Seite 44). Jede Sparmaßnahme muss deshalb einen „Zukunftsfähigkeitscheck“ " +
         "bestehen: Sie darf notwendige Investitionen nicht nur in die Zukunft verschieben und dadurch verteuern (Seiten 61–62).</p>" +
-      "<h3>Nicht jede Schuld belastet den Haushalt gleich</h3>" +
+      "<h4>Nicht jede Schuld belastet den Haushalt gleich</h4>" +
       "<p>Das HSK unterscheidet bei den städtischen Unternehmen zwischen <em>rentierlichen</em> und <em>nicht rentierlichen</em> " +
         "Schulden. Rentierlich heißt: Zins und Tilgung werden aus eigenen Einnahmen bezahlt, etwa aus Gebühren für Wasser und " +
         "Abwasser, aus dem Energieverkauf oder aus Mieten der Wohnungsbaugesellschaft. Nicht rentierlich, also vom städtischen " +
         "Haushalt zu tragen, sind laut HSK rund " + S.beteiligungen_nicht_rentierlich_mio + " Mio. €, vor allem bei Bädern und " +
         "Busverkehr (Seite 42).</p>" +
-      "<h3>Wie das HSK die Kredite steuern will</h3>" +
+      "<h4>Wie das HSK die Kredite steuern will</h4>" +
       "<ul class=\"liste-schlicht\">" +
         "<li>Vor jeder Investition sind Notwendigkeit, Folgekosten und die Wirtschaftlichkeit über den ganzen Lebenszyklus " +
         "darzustellen; billiger bauen darf nicht zu deutlich höheren Betriebskosten führen (Seiten 11, 26).</li>" +
@@ -1180,6 +1214,8 @@
     });
     document.getElementById("fw-suche").placeholder = t("Suchen, z. B. Museum, Sport, Zuschuss …", "Suchen, zum Beispiel: Sport");
     zeigeStatus();
+    zeigeAntwort();
+    zeigeKurz();
     zeigeKennzahlen();
     zeigeWasIst();
     zeigeZeitleiste();
@@ -1204,6 +1240,11 @@
   document.getElementById("schalter-dauerhaft").addEventListener("change", function (ev) {
     zustand.nurDauerhaft = ev.target.checked; zeigeLuecke();
   });
+  document.getElementById("m-mehr").addEventListener("click", function () {
+    mz.alle = !mz.alle; zeigeMassnahmen();
+    if (!mz.alle) document.getElementById("massnahmen").scrollIntoView();
+  });
+  MQ.addEventListener("change", function () { zeigeSchulden(); zeigePersonal(); zeigeStapel(); });
   var suchTimer;
   document.getElementById("fw-suche").addEventListener("input", function (ev) {
     clearTimeout(suchTimer);
@@ -1211,31 +1252,6 @@
   });
   document.getElementById("kredit-betrag").addEventListener("input", function (ev) {
     kz.betrag = parseInt(ev.target.value, 10); zeigeKredit();
-  });
-
-  /* ---------------- Tabs ---------------- */
-  document.querySelectorAll('[role="tablist"]').forEach(function (leiste) {
-    var tabs = Array.prototype.slice.call(leiste.querySelectorAll('[role="tab"]'));
-    function aktiviere(tab, fokus) {
-      tabs.forEach(function (x) {
-        var an = x === tab;
-        x.setAttribute("aria-selected", an ? "true" : "false");
-        x.tabIndex = an ? 0 : -1;
-        document.getElementById(x.getAttribute("aria-controls")).hidden = !an;
-      });
-      if (fokus) tab.focus();
-    }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { aktiviere(tab); });
-      tab.addEventListener("keydown", function (ev) {
-        var ziel = null;
-        if (ev.key === "ArrowRight") ziel = tabs[(i + 1) % tabs.length];
-        if (ev.key === "ArrowLeft") ziel = tabs[(i - 1 + tabs.length) % tabs.length];
-        if (ev.key === "Home") ziel = tabs[0];
-        if (ev.key === "End") ziel = tabs[tabs.length - 1];
-        if (ziel) { ev.preventDefault(); aktiviere(ziel, true); }
-      });
-    });
   });
 
   /* ---------------- Einfache-Sprache-Umschalter ---------------- */

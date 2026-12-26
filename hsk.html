@@ -110,30 +110,6 @@
     .kachel-label, .kachel-unter { font-size: .74rem; }
   }
 
-  /* ---------- Aufklappbarer Erklaerkasten (wie auf der Haushaltsseite) ---------- */
-  .aufklapp-abschnitt {
-    /* Seit der Designrunde 2026-10-26 ohne Kasten: kraeftige Linie oben, feine
-       unten. Erkennbar aufklappbar bleibt es ueber den runden Pfeil-Knopf. */
-    margin: 2.5rem 0; border-top: 2px solid var(--text); border-bottom: 1px solid var(--border-strong);
-  }
-  .aufklapp-abschnitt summary {
-    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 1rem;
-    padding: 1rem 0; transition: background .12s ease;
-  }
-  .aufklapp-abschnitt summary::-webkit-details-marker { display: none; }
-  .aufklapp-abschnitt summary:hover h2 { color: var(--accent); }
-  .aufklapp-abschnitt summary:hover .aufklapp-chevron { background: var(--primary); color: #fff; }
-  .aufklapp-abschnitt summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .aufklapp-abschnitt[open] summary { border-bottom: 1px solid var(--border); }
-  .aufklapp-kopf { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .35rem; overflow-wrap: break-word; hyphens: auto; }
-  @media (max-width: 480px) { .aufklapp-abschnitt summary { gap: .6rem; } }
-  .aufklapp-abschnitt summary h2 { margin: 0; }
-  .aufklapp-chevron { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--primary); border-radius: 50%; font-size: 1.35rem; padding-top: .1rem; line-height: 1; color: var(--primary); transition: transform .18s ease, background .12s ease, color .12s ease; }
-  .aufklapp-abschnitt[open] .aufklapp-chevron { transform: rotate(180deg); }
-  .aufklapp-teaser { font-size: .95rem; font-weight: 400; color: var(--text-muted); max-width: 62ch; }
-  .aufklapp-inhalt { padding: 1.25rem 0 1.5rem; }
-  .aufklapp-inhalt h3:first-child { margin-top: 0; }
-
   /* ---------- Diagramm-Karten ---------- */
   .diagramm {
     /* Weisse Flaeche mit Linie oben wie eine Grafik in der Zeitung, ohne Rahmen
@@ -143,8 +119,6 @@
     max-width: 100%;
   }
     .diagramm svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
-  .svg-scroll { overflow-x: auto; }
-  @media (max-width: 640px) { .svg-scroll svg { width: 640px; } }
   .diagramm-lead { font-size: .92rem; color: var(--text); margin-bottom: 1rem; max-width: 68ch; }
   .diagramm-fuss { font-size: .78rem; color: var(--text-faint); margin-top: .75rem; margin-bottom: 0; }
   .legende i.offen, .seg.offen {
@@ -159,31 +133,10 @@
   .ref-text { font-size: 11px; fill: var(--text-muted); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
   .wert-text { font-size: 11px; fill: var(--text); font-weight: 600; paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
 
-  .tabs {
-    display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--border);
-    margin: -.4rem 0 1.1rem;
-  }
-  .tabs [role="tab"] {
-    font: inherit; font-size: .86rem; cursor: pointer; background: none; border: none;
-    border-bottom: 3px solid transparent; margin-bottom: -1px;
-    padding: .45rem .8rem .5rem; color: var(--text-muted);
-  }
-  .tabs [role="tab"]:hover { color: var(--text); background: var(--bg-warm); }
-  .tabs [role="tab"][aria-selected="true"] { color: var(--primary); border-bottom-color: var(--accent); font-weight: 600; }
-  .tabs [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-
   /* ---------- Schalter, Chips, Regler ---------- */
   .schalter-zeile { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0 0 1rem; font-size: .88rem; }
   .schalter-zeile label { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; }
   .schalter-zeile input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--primary); }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .9rem; }
-  .chip {
-    font: inherit; font-size: .82rem; cursor: pointer; background: var(--card); color: var(--text);
-    border: 1px solid var(--border-strong); border-radius: 999px; padding: .25rem .75rem;
-  }
-  .chip:hover { background: var(--bg-warm); }
-  .chip[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .chip:focus-visible, .segbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .segmentiert { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
   .segbtn {
     font: inherit; font-size: .84rem; cursor: pointer; background: var(--card); color: var(--text);
@@ -237,35 +190,54 @@
   .rechenweg tr.summe td { font-weight: 700; border-top: 2px solid var(--text); border-bottom: none; }
   .rechenweg tr.abzug td { color: var(--text-muted); }
   .rechenweg-wrap { overflow-x: auto; }
+  .rechenweg td:first-child { overflow-wrap: anywhere; hyphens: auto; }
+  @media (max-width: 480px) { .rechenweg { font-size: .8rem; } .rechenweg td { padding: .35rem .25rem; } .rechenweg td:first-child { max-width: 8.2rem; padding-left: 0; } }
 
-  /* ---------- Massnahmen-Liste ---------- */
-  .m-summe { font-size: .9rem; margin-bottom: .75rem; color: var(--text-muted); }
-  .m-summe strong { color: var(--text); font-family: var(--font-display); font-size: 1.1rem; }
-  .m-liste { list-style: none; display: grid; gap: .45rem; }
-  .m-eintrag { border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
-  .m-eintrag.ohne-wert { background: #fcfbf9; }
-  .m-knopf {
-    font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; background: none; border: none;
-    display: grid; grid-template-columns: 1fr minmax(90px, 34%) 5.6rem; gap: .35rem .9rem; align-items: center;
-    padding: .6rem .8rem; border-radius: 8px;
+  /* ---------- Antwort oben: ein Kaestchen je Million ---------- */
+  .antwort { --antwort: var(--offen); grid-template-columns: minmax(0, 1fr) auto; }
+  .antwort .antwort-text { grid-column: 1; }
+  .antwort .jahrwahl { grid-column: 2; align-self: start; }
+  .antwort details.info { margin: 0; }
+  .jahrwahl .segbtn { min-height: 44px; padding: .3rem .8rem; font-size: .92rem; }
+  .kaestchen { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 4px; }
+  .kaestchen i { aspect-ratio: 1; border-radius: 2px; background: var(--gedeckt); }
+  .kaestchen i.einmalig { background: var(--einmalig); }
+  .kaestchen i.offen { background: none; box-shadow: inset 0 0 0 1.5px var(--offen); }
+  @media (max-width: 640px) {
+    .antwort .antwort-text, .antwort .jahrwahl { grid-column: 1 / -1; }
+    .jahrwahl { display: flex; } .jahrwahl .segbtn { flex: 1; }
+    .kaestchen { grid-template-columns: repeat(15, minmax(0, 1fr)); }
   }
-  .m-knopf:hover { background: var(--bg-warm); }
-  .m-knopf:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  /* overflow-wrap + min-width: lange Woerter ("Kindertagesbetreuung") sprengten
-     auf 320 px Breite die Liste und die ganze Seite scrollte seitlich */
-  .m-titel { font-size: .92rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-  .m-knopf > * { min-width: 0; }
-  .m-meta { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .25rem; }
-  .badge { font-size: .7rem; font-weight: 600; border-radius: 4px; padding: .05rem .4rem; background: var(--bg-warm); color: var(--text-muted); white-space: nowrap; }
-  .badge.beschlossen { background: #e3eef0; color: #14505c; }
-  .badge.beratung { background: var(--warn-bg); color: var(--warn-tx); }
-  .badge.offen, .badge.erwartet { background: #f3e9e9; color: #8a2a33; }
+
+  /* ---------- Massnahmen ---------- */
+  .m-summe { margin-bottom: 1rem; }
+  .bereiche { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-bottom: 1.3rem; }
+  .bereich { font: inherit; text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .7rem .8rem .75rem; cursor: pointer; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: .1rem .6rem; align-items: start; }
+  .bereich svg { width: 28px; height: 28px; fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; grid-row: 1 / span 2; }
+  .bereich span { font-size: .88rem; line-height: 1.25; min-height: 2.5em; overflow-wrap: break-word; hyphens: auto; }
+  .bereich b { font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bereich:hover { border-color: var(--primary); }
+  .bereich:focus-visible, .m-knopf:focus-visible, .mehr-knopf:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bereich[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .bereich[aria-pressed="true"] svg { stroke: #fff; }
+  @media (max-width: 720px) { .bereiche { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 380px) { .bereich { grid-template-columns: minmax(0, 1fr); } .bereich svg { grid-row: auto; } }
+
+  .m-liste { list-style: none; border-bottom: 1px solid var(--border); }
+  .m-eintrag { border-top: 1px solid var(--border); }
+  .m-knopf { font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; background: none; border: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: center; padding: .75rem .2rem; min-height: 60px; }
+  .m-knopf:hover .m-titel { text-decoration: underline; text-underline-offset: 3px; }
+  .m-titel { font-weight: 600; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
+  .m-meta { font-size: .86rem; color: var(--text-muted); line-height: 1.4; }
+  .m-meta::before { content: ''; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .4rem; box-shadow: inset 0 0 0 1.5px var(--soll); }
+  .m-meta.beschlossen::before, .m-meta.verwaltung::before { background: var(--gedeckt); box-shadow: none; }
+  .m-wert { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  .m-wert.leer { color: var(--text-faint); font-weight: 400; font-size: .9rem; }
   .m-bar { height: 14px; background: var(--bg-warm); border-radius: 3px; position: relative; }
   .m-bar span { position: absolute; inset: 0 auto 0 0; background: var(--gedeckt); border-radius: 3px; min-width: 2px; }
-  .m-bar span.einmalig { background: var(--einmalig); }
-  .m-wert { text-align: right; font-variant-numeric: tabular-nums; font-size: .88rem; font-weight: 600; white-space: nowrap; }
-  .m-wert.leer { color: var(--text-faint); font-weight: 400; }
-  .m-details { padding: .2rem .8rem .9rem; font-size: .9rem; border-top: 1px solid var(--border); }
+  .mehr-knopf { font: inherit; font-weight: 600; width: 100%; min-height: 48px; margin-top: 1rem; background: none; border: 1.5px solid var(--primary); color: var(--primary); border-radius: 6px; cursor: pointer; }
+  .mehr-knopf:hover { background: var(--primary); color: #fff; }
+  .m-details { padding: 0 .2rem 1.1rem; font-size: .95rem; }
   .m-details p { margin: .6rem 0 .4rem; }
   .m-details dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .9rem; font-size: .84rem; margin-top: .5rem; }
   .m-details dt { color: var(--text-muted); }
@@ -279,10 +251,6 @@
   .m-unterliste li { display: grid; grid-template-columns: 1fr auto; gap: .6rem; font-size: .84rem; padding: .35rem .5rem; background: var(--bg-warm); border-radius: 6px; }
   .m-unterliste li small { display: block; color: var(--text-muted); font-size: .78rem; }
   .m-unterliste .m-wert { font-size: .84rem; }
-  @media (max-width: 560px) {
-    .m-knopf { grid-template-columns: 1fr 5rem; }
-    .m-bar { grid-column: 1 / -1; grid-row: 2; }
-  }
 
   /* ---------- Ausgabenstruktur ---------- */
   .stapel { display: flex; height: 46px; border-radius: 6px; overflow: hidden; margin: .5rem 0 .4rem; }
@@ -408,6 +376,7 @@
   .kredit-ergebnis .ergebnis-zahl { font-size: 1.6rem; }
 
   .liste-schlicht { margin: .25rem 0 1rem 1.2rem; display: grid; gap: .4rem; max-width: 68ch; }
+  h4 { font-size: 1rem; margin: 1.1rem 0 .3rem; }
   .bisher { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); column-gap: 1.5rem; margin: 1rem 0 0; border-top: 2px solid var(--text); }
   .bisher li { border-bottom: 1px solid var(--border); padding: .8rem 0; font-size: .88rem; }
   .bisher b { display: block; font-size: .95rem; }
@@ -446,161 +415,155 @@
   <div class="container">
     <h1 id="txt-h1"></h1>
     <p class="lede" id="txt-lede"></p>
-    <p class="kurz-erklaert"><a href="hsk-faden.html">Kurz erklärt: der Sparplan Schritt für Schritt <span aria-hidden="true">→</span></a></p>
-    <p class="status-hinweis" id="status-hinweis"></p>
 
-    <div class="kennzahlen" id="kennzahlen" aria-label="Kennzahlen"><p class="ladehinweis">Lade Zahlen …</p></div>
-
-    <section id="was-ist-ein-hsk">
-      <details class="aufklapp-abschnitt">
-        <summary>
-          <span class="aufklapp-kopf">
-            <h2 id="txt-was-h2"></h2>
-            <span class="aufklapp-teaser" id="txt-was-teaser"></span>
-          </span>
-          <span class="aufklapp-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="aufklapp-inhalt" id="was-inhalt"></div>
-      </details>
-    </section>
-
-    <section id="zeitleiste">
-      <h2 id="txt-zl-h2"></h2>
-      <p id="txt-zl-p"></p>
-      <div class="diagramm"><ol class="zeitleiste" id="zeitleiste-liste"></ol></div>
-    </section>
-
-    <section id="luecke">
-      <h2 id="txt-luecke-h2"></h2>
-      <p id="txt-luecke-p"></p>
-      <div class="diagramm">
-        <div class="schalter-zeile">
-          <label><input type="checkbox" id="schalter-klinikum"> <span id="txt-schalter-klinikum"></span></label>
-          <label><input type="checkbox" id="schalter-dauerhaft"> <span id="txt-schalter-dauerhaft"></span></label>
-        </div>
-        <div id="info-klinikum-luecke"></div>
-        <div id="luecke-legende"></div>
-        <div id="luecke-balken" aria-live="polite"><p class="ladehinweis">Lade Diagramm …</p></div>
-        <p class="diagramm-fuss" id="luecke-fuss"></p>
+    <section id="luecke" class="antwort">
+      <div class="antwort-text" aria-live="polite">
+        <p class="antwort-zahl" id="lz-zahl"></p>
+        <p class="antwort-satz" id="lz-satz"></p>
       </div>
-      <details class="aufklapp-abschnitt">
-        <summary>
-          <span class="aufklapp-kopf">
-            <h3 id="txt-rechenweg-h3" style="margin:0"></h3>
-            <span class="aufklapp-teaser" id="txt-rechenweg-teaser"></span>
-          </span>
-          <span class="aufklapp-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="aufklapp-inhalt" id="rechenweg"></div>
+      <div class="segmentiert jahrwahl" id="lz-jahre" role="group"></div>
+      <div class="kaestchen" id="kaestchen" role="img"></div>
+      <div id="lz-legende"></div>
+      <p class="antwort-fuss" id="lz-fuss"></p>
+      <details class="info" id="status-block">
+        <summary><i class="info-i" aria-hidden="true">i</i><span id="txt-status-kurz"></span></summary>
+        <p class="info-kasten" id="status-hinweis"></p>
       </details>
     </section>
 
     <section id="massnahmen">
       <h2 id="txt-m-h2"></h2>
-      <p id="txt-m-p"></p>
-      <div class="diagramm">
-        <div class="tabs" role="tablist" aria-label="Ansicht der Maßnahmen">
-          <button type="button" role="tab" id="tab-m-liste" aria-controls="panel-m-liste" aria-selected="true"><span id="txt-tab-m-liste"></span></button>
-          <button type="button" role="tab" id="tab-m-personal" aria-controls="panel-m-personal" aria-selected="false" tabindex="-1"><span id="txt-tab-m-personal"></span></button>
-        </div>
-        <div role="tabpanel" id="panel-m-liste" aria-labelledby="tab-m-liste">
-          <div class="steuer-zeile">
-            <span id="txt-m-jahr"></span>
-            <div class="segmentiert" id="m-jahre" role="group"></div>
-            <span id="txt-m-sort"></span>
-            <div class="segmentiert" id="m-sort" role="group"></div>
-          </div>
-          <div class="chips" id="m-bereiche" role="group"></div>
-          <p class="m-summe" id="m-summe" aria-live="polite"></p>
-          <ul class="m-liste" id="m-liste"></ul>
-          <p class="diagramm-fuss" id="m-fuss"></p>
-        </div>
-        <div role="tabpanel" id="panel-m-personal" aria-labelledby="tab-m-personal" hidden></div>
-      </div>
+      <p class="m-summe" id="m-summe" aria-live="polite"></p>
+      <div class="bereiche" id="m-bereiche" role="group"></div>
+      <ul class="m-liste" id="m-liste"></ul>
+      <button type="button" class="mehr-knopf" id="m-mehr"></button>
+      <p class="diagramm-fuss" id="m-fuss"></p>
     </section>
 
-    <section id="spielraum">
-      <h2 id="txt-sp-h2"></h2>
-      <p id="txt-sp-p"></p>
-      <div class="diagramm">
-        <p class="diagramm-titel" id="txt-stapel-titel"></p>
-        <div class="stapel" id="stapel" role="group"></div>
-        <div class="klammer" id="klammer"></div>
-        <p class="stapel-info" id="stapel-info" aria-live="polite"></p>
-        <p class="diagramm-fuss" id="txt-stapel-fuss"></p>
-      </div>
-
-      <h3 id="txt-rechner-h3"></h3>
-      <p id="txt-rechner-p"></p>
-      <div class="diagramm">
-        <div class="rechner">
-          <div id="regler"></div>
-          <div class="ergebnis" id="ergebnis" aria-live="polite"></div>
-        </div>
-        <div class="vorbehalt" id="vorbehalt"></div>
-      </div>
-    </section>
-
-    <section id="freiwillig">
-      <h2 id="txt-fw-h2"></h2>
-      <p id="txt-fw-p"></p>
-      <div class="diagramm">
-        <label class="sr-only" for="fw-suche" id="txt-fw-suche-label"></label>
-        <input type="search" class="suche" id="fw-suche" autocomplete="off">
-        <p class="m-summe" id="fw-summe" aria-live="polite"></p>
-        <div id="fw-liste"><p class="ladehinweis">Lade Liste …</p></div>
-        <p class="diagramm-fuss" id="fw-fuss"></p>
-      </div>
-    </section>
-
-    <section id="schulden">
-      <h2 id="txt-sch-h2"></h2>
-      <p id="txt-sch-p"></p>
-      <div class="diagramm">
-        <p class="diagramm-titel" id="txt-sch-titel"></p>
-        <div id="sch-legende"></div>
-        <div class="svg-scroll" id="sch-diagramm"><p class="ladehinweis">Lade Diagramm …</p></div>
-        <p class="diagramm-fuss" id="sch-fuss"></p>
-      </div>
-      <h3 id="txt-kredit-h3"></h3>
-      <p id="txt-kredit-p"></p>
-      <div class="diagramm">
-        <div class="kredit">
-          <div>
-            <div class="regler">
-              <div class="regler-kopf"><label for="kredit-betrag" id="txt-kredit-betrag"></label><output id="kredit-betrag-out" for="kredit-betrag"></output></div>
-              <input type="range" id="kredit-betrag" min="1" max="150" step="1" value="10">
+    <section class="fragen" aria-labelledby="txt-fragen-h2">
+      <h2 id="txt-fragen-h2"></h2>
+      <details class="frage" id="rechner">
+        <summary><h2 id="txt-rechner-h2"></h2><span class="kurz" id="kurz-rechner"></span></summary>
+        <div class="innen">
+          <p id="txt-rechner-p"></p>
+          <div class="diagramm">
+            <div class="rechner">
+              <div id="regler"></div>
+              <div class="ergebnis" id="ergebnis" aria-live="polite"></div>
             </div>
-            <div class="regler">
-              <div class="regler-kopf"><span id="txt-kredit-zins"></span></div>
-              <div class="segmentiert" id="kredit-zins" role="group" style="margin-top:.35rem"></div>
-            </div>
+            <div class="vorbehalt" id="vorbehalt"></div>
           </div>
-          <div class="kredit-ergebnis" id="kredit-ergebnis" aria-live="polite"></div>
         </div>
-        <p class="diagramm-fuss" id="kredit-fuss"></p>
-      </div>
-      <details class="aufklapp-abschnitt" id="schulden-einordnung">
-        <summary>
-          <span class="aufklapp-kopf">
-            <h3 id="txt-einordnung-h3" style="margin:0"></h3>
-            <span class="aufklapp-teaser" id="txt-einordnung-teaser"></span>
-          </span>
-          <span class="aufklapp-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="aufklapp-inhalt" id="einordnung-inhalt"></div>
       </details>
-    </section>
-
-    <section id="bisher">
-      <h2 id="txt-bisher-h2"></h2>
-      <p id="txt-bisher-p"></p>
-      <ul class="bisher" id="bisher-liste"></ul>
-    </section>
-
-    <section id="weiter">
-      <h2 id="txt-weiter-h2"></h2>
-      <div id="weiter-inhalt"></div>
+      <details class="frage" id="spielraum">
+        <summary><h2 id="txt-spielraum-h2"></h2><span class="kurz" id="kurz-spielraum"></span></summary>
+        <div class="innen">
+          <p id="txt-sp-p"></p>
+          <div class="diagramm">
+            <p class="diagramm-titel" id="txt-stapel-titel"></p>
+            <div class="stapel" id="stapel" role="group"></div>
+            <div class="klammer" id="klammer"></div>
+            <p class="stapel-info" id="stapel-info" aria-live="polite"></p>
+            <p class="diagramm-fuss" id="txt-stapel-fuss"></p>
+          </div>
+        </div>
+      </details>
+      <details class="frage" id="freiwillig">
+        <summary><h2 id="txt-freiwillig-h2"></h2><span class="kurz" id="kurz-freiwillig"></span></summary>
+        <div class="innen">
+          <p id="txt-fw-p"></p>
+          <div class="diagramm">
+            <label class="sr-only" for="fw-suche" id="txt-fw-suche-label"></label>
+            <input type="search" class="suche" id="fw-suche" autocomplete="off">
+            <p class="m-summe" id="fw-summe" aria-live="polite"></p>
+            <div id="fw-liste"><p class="ladehinweis">Lade Liste …</p></div>
+            <p class="diagramm-fuss" id="fw-fuss"></p>
+          </div>
+        </div>
+      </details>
+      <details class="frage" id="personal">
+        <summary><h2 id="txt-personal-h2"></h2><span class="kurz" id="kurz-personal"></span></summary>
+        <div class="innen">
+          <div id="personal-inhalt"></div>
+        </div>
+      </details>
+      <details class="frage" id="schulden">
+        <summary><h2 id="txt-schulden-h2"></h2><span class="kurz" id="kurz-schulden"></span></summary>
+        <div class="innen">
+          <p id="txt-sch-p"></p>
+          <div class="diagramm">
+            <p class="diagramm-titel" id="txt-sch-titel"></p>
+            <div id="sch-legende"></div>
+            <div id="sch-diagramm"><p class="ladehinweis">Lade Diagramm …</p></div>
+            <p class="diagramm-fuss" id="sch-fuss"></p>
+          </div>
+          <h3 id="txt-kredit-h3"></h3>
+          <p id="txt-kredit-p"></p>
+          <div class="diagramm">
+            <div class="kredit">
+              <div>
+                <div class="regler">
+                  <div class="regler-kopf"><label for="kredit-betrag" id="txt-kredit-betrag"></label><output id="kredit-betrag-out" for="kredit-betrag"></output></div>
+                  <input type="range" id="kredit-betrag" min="1" max="150" step="1" value="10">
+                </div>
+                <div class="regler">
+                  <div class="regler-kopf"><span id="txt-kredit-zins"></span></div>
+                  <div class="segmentiert" id="kredit-zins" role="group" aria-labelledby="txt-kredit-zins" style="margin-top:.35rem"></div>
+                </div>
+              </div>
+              <div class="kredit-ergebnis" id="kredit-ergebnis" aria-live="polite"></div>
+            </div>
+            <p class="diagramm-fuss" id="kredit-fuss"></p>
+          </div>
+          <h3 id="txt-einordnung-h3"></h3>
+          <div id="einordnung-inhalt"></div>
+        </div>
+      </details>
+      <details class="frage" id="jahre">
+        <summary><h2 id="txt-jahre-h2"></h2><span class="kurz" id="kurz-jahre"></span></summary>
+        <div class="innen">
+          <div class="kennzahlen" id="kennzahlen"></div>
+          <p id="txt-luecke-p"></p>
+          <div class="diagramm">
+            <div class="schalter-zeile">
+              <label><input type="checkbox" id="schalter-klinikum"> <span id="txt-schalter-klinikum"></span></label>
+              <label><input type="checkbox" id="schalter-dauerhaft"> <span id="txt-schalter-dauerhaft"></span></label>
+            </div>
+            <div id="info-klinikum-luecke"></div>
+            <div id="luecke-legende"></div>
+            <div id="luecke-balken" aria-live="polite"><p class="ladehinweis">Lade Diagramm …</p></div>
+            <p class="diagramm-fuss" id="luecke-fuss"></p>
+          </div>
+          <h3 id="txt-rechenweg-h3"></h3>
+          <div id="rechenweg"></div>
+        </div>
+      </details>
+      <details class="frage" id="zeitleiste">
+        <summary><h2 id="txt-zeitleiste-h2"></h2><span class="kurz" id="kurz-zeitleiste"></span></summary>
+        <div class="innen">
+          <p id="txt-zl-p"></p>
+          <ol class="zeitleiste" id="zeitleiste-liste"></ol>
+        </div>
+      </details>
+      <details class="frage" id="bisher">
+        <summary><h2 id="txt-bisher-h2"></h2><span class="kurz" id="kurz-bisher"></span></summary>
+        <div class="innen">
+          <p id="txt-bisher-p"></p>
+          <ul class="bisher" id="bisher-liste"></ul>
+        </div>
+      </details>
+      <details class="frage" id="weiter">
+        <summary><h2 id="txt-weiter-h2"></h2><span class="kurz" id="kurz-weiter"></span></summary>
+        <div class="innen">
+          <div id="weiter-inhalt"></div>
+        </div>
+      </details>
+      <details class="frage" id="was-ist-ein-hsk">
+        <summary><h2 id="txt-was-ist-ein-hsk-h2"></h2><span class="kurz" id="kurz-was-ist-ein-hsk"></span></summary>
+        <div class="innen">
+          <div id="was-inhalt"></div>
+        </div>
+      </details>
     </section>
 
     <div class="stand quellen" id="quellen-block"><p>Lade Quellenangaben …</p></div>

@@ -33,7 +33,7 @@
     --auto: #96551f;
     --oev: #7a3b69;
   }
-  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
 
   h1 {
     font-family: var(--font-display); font-size: clamp(1.75rem, 4.5vw, 2.4rem);
@@ -43,13 +43,6 @@
     line-height: 1.18; max-width: 30ch; text-wrap: balance;
   }
   .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.75rem; }
-  .sprungmarken { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.75rem 0 1.75rem; }
-  .sprungmarken a {
-    font-size: .82rem; text-decoration: none; color: var(--primary-dark);
-    border: 1px solid var(--border-strong); border-radius: 999px; padding: .2rem .75rem; background: var(--card);
-  }
-  .sprungmarken a:hover { background: var(--bg-warm); }
-
   .disclaimer {
     background: var(--warn-bg); border-bottom: 1px solid var(--warn-border);
     color: var(--warn-tx); font-size: .74rem; padding: .5rem 0;
@@ -78,29 +71,22 @@
   @media (max-width: 640px) { .karte { padding: 1.1rem 1rem 1rem; } }
   .diagramm-fuss { font-size: .78rem; color: var(--text-faint); margin-top: .9rem; margin-bottom: 0; }
 
-  .kennzahlen {
-    /* Zahlenleiste wie in der Zeitung statt einzelner Karten: Linie oben,
-       feine Trennstriche zwischen den Zahlen (Designrunde 2026-10-26).
-       overflow: hidden schneidet den linken Strich der ersten Spalte ab. */
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 0; margin: 0 0 .5rem; border-top: 2px solid var(--text); overflow: hidden;
-  }
-  .kachel {
-    border-left: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    margin-left: -1px; padding: .8rem 1rem .9rem;
-    min-width: 0; overflow-wrap: break-word; hyphens: auto;
-  }
-  .kachel .kachel-wert {
-    font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
-    color: var(--text); line-height: 1.25; margin: .15rem 0 .3rem; white-space: nowrap;
-  }
-  .stichtag { font-size: .8rem; color: var(--text-faint); margin: .25rem 0 0; }
-  @media (max-width: 480px) {
-    .kennzahlen { grid-template-columns: 1fr 1fr; }
-    .kachel { padding: .7rem .75rem .8rem; }
-    .kachel .kachel-wert { font-size: 1.2rem; }
-    .kachel-label, .kachel-unter { font-size: .74rem; }
-  }
+  /* Antwort oben: Anteile der Verkehrsmittel, fuer die Stadt oder einen Bezirk */
+  #blick { --antwort: var(--auto); }
+  .wo label { display: block; font-size: .92rem; font-weight: 600; margin-bottom: .3rem; }
+  .wo select { font: inherit; font-size: 1rem; min-height: 46px; width: 100%; max-width: 24rem; padding: .4rem .6rem; border: 1px solid var(--border-strong); border-radius: 6px; background: #fff; color: var(--text); }
+  .spur { display: flex; gap: 3px; height: 3.4rem; }
+  .spur span { border-radius: 3px; min-width: 3px; }
+  .spur.klein { height: .8rem; margin-top: .9rem; }
+  .spur-name { font-size: .88rem; color: var(--text-muted); margin: .3rem 0 0; }
+  .anteile { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem 1.2rem; margin: .8rem 0 0; }
+  .anteile li { border-left: 5px solid; padding-left: .6rem; font-size: .92rem; line-height: 1.35; }
+  .anteile b { display: block; font: 700 1.35rem/1.2 var(--font-display); }
+  .anteile small { color: var(--text-muted); font-size: .86rem; display: block; }
+  @media (max-width: 640px) { .anteile { grid-template-columns: 1fr 1fr; } }
+  .teil-fuss { background: var(--fuss); border-color: var(--fuss); } .teil-rad { background: var(--rad); border-color: var(--rad); }
+  .teil-auto { background: var(--auto); border-color: var(--auto); } .teil-oev { background: var(--oev); border-color: var(--oev); }
+  .anteile li { background: none; }
 
   /* ---------- Balken (HTML statt SVG, damit sie auf dem Handy umbrechen) ---------- */
   .balken { display: grid; gap: .55rem; --skala: .78; }
@@ -146,6 +132,18 @@
   .zieltabelle thead th { font-size: .78rem; color: var(--text-muted); border-bottom: 2px solid var(--text); }
   .zieltabelle td.zahl, .zieltabelle th.zahl { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .tabelle-rahmen { overflow-x: auto; }
+  /* Breite Tabellen werden am Handy zu Bloecken je Zeile, jede Angabe mit ihrem Spaltennamen. */
+  @media (max-width: 640px) {
+    .zieltabelle.block thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .zieltabelle.block, .zieltabelle.block tbody, .zieltabelle.block tr, .zieltabelle.block th, .zieltabelle.block td { display: block; }
+    .zieltabelle.block tr { padding: .8rem 0 .6rem; border-bottom: 1px solid var(--border-strong); }
+    .zieltabelle.block tr > * { border: 0; padding: .15rem 0; }
+    .zieltabelle.block tbody th { font-size: 1rem; }
+    .zieltabelle.block td.zahl { text-align: left; white-space: normal; }
+    .zieltabelle.block td::before { content: attr(data-k); color: var(--text-muted); font-size: .84rem; }
+    .zieltabelle.block td.zahl::before, .zieltabelle.block td.kurzwert::before { content: attr(data-k) ': '; }
+    .zieltabelle.block td:not(.zahl):not(.kurzwert)::before { display: block; margin-top: .35rem; }
+  }
   .ortsliste { margin: 0 0 1rem 1.2rem; max-width: 66ch; }
   .ortsliste li { margin-bottom: .25rem; }
 
@@ -201,97 +199,113 @@
   <div class="container">
     <h1 id="txt-h1"></h1>
     <p class="lede" id="txt-lede"></p>
-    <p class="kurz-erklaert"><a href="mobilitaet-faden.html">Kurz erklärt: der Mobilitätsplan Schritt für Schritt <span aria-hidden="true">→</span></a></p>
-    <nav class="sprungmarken" aria-label="Abschnitte">
-      <a href="#beschluss" id="txt-sprung-beschluss"></a>
-      <a href="#bezirke" id="txt-sprung-bezirke"></a>
-      <a href="#bus" id="txt-sprung-bus"></a>
-      <a href="#fussrad" id="txt-sprung-fussrad"></a>
-      <a href="#sicherheit" id="txt-sprung-sicherheit"></a>
-      <a href="#ziele" id="txt-sprung-ziele"></a>
-    </nav>
 
-    <section id="blick" aria-labelledby="txt-blick-h2">
+    <section class="antwort" id="blick" aria-labelledby="txt-blick-h2">
       <h2 class="sr-only" id="txt-blick-h2"></h2>
-      <div class="kennzahlen" id="kennzahlen"><p class="ladehinweis">Lade Zahlen …</p></div>
-      <p class="stichtag" id="txt-stichtag"></p>
+      <div class="wo">
+        <label for="wo" id="txt-wo"></label>
+        <select id="wo"></select>
+      </div>
+      <div aria-live="polite">
+        <p class="antwort-zahl" id="blick-zahl"><span class="ladehinweis">Lade Zahlen …</span></p>
+        <p class="antwort-satz" id="blick-satz"></p>
+      </div>
+      <div id="blick-bild"></div>
+      <p class="antwort-fuss" id="txt-stichtag"></p>
     </section>
 
-    <section id="beschluss">
-      <h2 id="txt-beschluss-h2"></h2>
-      <p id="txt-beschluss-p1"></p>
-      <ul class="termine" id="termine"></ul>
-      <p id="txt-beschluss-p2"></p>
-      <h3 id="txt-zielkonzept-h3"></h3>
-      <p id="txt-zielkonzept-p"></p>
-      <div class="diagramm" id="zielkonzept"></div>
-      <div class="kasten" id="kasten-bza"></div>
-    </section>
-
-    <section id="unterwegs">
-      <h2 id="txt-unterwegs-h2"></h2>
-      <p id="txt-unterwegs-p1"></p>
-      <div class="diagramm" id="diagramm-modal"></div>
-      <p id="txt-unterwegs-p2"></p>
-      <div class="diagramm" id="diagramm-zufrieden"></div>
-    </section>
-
-    <section id="bezirke">
-      <h2 id="txt-bezirke-h2"></h2>
-      <p id="txt-bezirke-p1"></p>
-      <div class="diagramm" id="diagramm-bezirke"></div>
-      <div class="kasten" id="kasten-vorsicht"></div>
-    </section>
-
-    <section id="bus">
-      <h2 id="txt-bus-h2"></h2>
-      <p id="txt-bus-p1"></p>
-      <div class="diagramm" id="diagramm-hindernisse"></div>
-      <h3 id="txt-bus-raum-h3"></h3>
-      <p id="txt-bus-raum-p"></p>
-      <div class="diagramm" id="diagramm-teilraeume"></div>
-      <h3 id="txt-bus-stand-h3"></h3>
-      <p id="txt-bus-stand-p1"></p>
-      <p id="txt-bus-stand-p2"></p>
-    </section>
-
-    <section id="fussrad">
-      <h2 id="txt-fussrad-h2"></h2>
-      <p id="txt-fussrad-p1"></p>
-      <ul class="ortsliste" id="liste-gehwege"></ul>
-      <p id="txt-fussrad-p2"></p>
-      <p class="weiter" id="txt-fussrad-weiter"></p>
-      <h3 id="txt-rad-h3"></h3>
-      <p id="txt-rad-p1"></p>
-      <p id="txt-rad-p2"></p>
-      <h3 id="txt-auto-h3"></h3>
-      <p id="txt-auto-p"></p>
-    </section>
-
-    <section id="sicherheit">
-      <h2 id="txt-sicherheit-h2"></h2>
-      <p id="txt-sicherheit-p1"></p>
-      <div class="diagramm" id="tabelle-unfaelle"></div>
-      <p class="weiter" id="txt-sicherheit-weiter"></p>
-    </section>
-
-    <section id="ziele">
-      <h2 id="txt-ziele-h2"></h2>
-      <p id="txt-ziele-p1"></p>
-      <div class="diagramm" id="tabelle-ziele"></div>
-      <p id="txt-ziele-p2"></p>
-    </section>
-
-    <section id="wuensche">
-      <h2 id="txt-wuensche-h2"></h2>
-      <p id="txt-wuensche-p1"></p>
-      <div class="diagramm" id="diagramm-wuensche"></div>
-    </section>
-
-    <section id="fehlt">
-      <h2 id="txt-fehlt-h2"></h2>
-      <p id="txt-fehlt-p"></p>
-      <ul class="fehlt-liste" id="fehlt-liste"></ul>
+    <section class="fragen" aria-labelledby="txt-fragen-h2">
+      <h2 id="txt-fragen-h2"></h2>
+      <details class="frage" id="beschluss">
+        <summary><h2 id="txt-beschluss-h2"></h2><span class="kurz" id="kurz-beschluss"></span></summary>
+        <div class="innen">
+          <p id="txt-beschluss-p1"></p>
+          <ul class="termine" id="termine"></ul>
+          <p id="txt-beschluss-p2"></p>
+          <h3 id="txt-zielkonzept-h3"></h3>
+          <p id="txt-zielkonzept-p"></p>
+          <div class="diagramm" id="zielkonzept"></div>
+          <div class="kasten" id="kasten-bza"></div>
+        </div>
+      </details>
+      <details class="frage" id="unterwegs">
+        <summary><h2 id="txt-unterwegs-h2"></h2><span class="kurz" id="kurz-unterwegs"></span></summary>
+        <div class="innen">
+          <p id="txt-unterwegs-p1"></p>
+          <div class="diagramm" id="diagramm-modal"></div>
+          <p id="txt-unterwegs-p2"></p>
+          <div class="diagramm" id="diagramm-zufrieden"></div>
+        </div>
+      </details>
+      <details class="frage" id="bezirke">
+        <summary><h2 id="txt-bezirke-h2"></h2><span class="kurz" id="kurz-bezirke"></span></summary>
+        <div class="innen">
+          <p id="txt-bezirke-p1"></p>
+          <div class="diagramm" id="diagramm-bezirke"></div>
+          <div class="kasten" id="kasten-vorsicht"></div>
+        </div>
+      </details>
+      <details class="frage" id="bus">
+        <summary><h2 id="txt-bus-h2"></h2><span class="kurz" id="kurz-bus"></span></summary>
+        <div class="innen">
+          <p id="txt-bus-p1"></p>
+          <div class="diagramm" id="diagramm-hindernisse"></div>
+          <h3 id="txt-bus-raum-h3"></h3>
+          <p id="txt-bus-raum-p"></p>
+          <div class="diagramm" id="diagramm-teilraeume"></div>
+          <h3 id="txt-bus-stand-h3"></h3>
+          <p id="txt-bus-stand-p1"></p>
+          <p id="txt-bus-stand-p2"></p>
+        </div>
+      </details>
+      <details class="frage" id="fussrad">
+        <summary><h2 id="txt-fussrad-h2"></h2><span class="kurz" id="kurz-fussrad"></span></summary>
+        <div class="innen">
+          <p id="txt-fussrad-p1"></p>
+          <ul class="ortsliste" id="liste-gehwege"></ul>
+          <p id="txt-fussrad-p2"></p>
+          <p id="txt-fussrad-weiter"></p>
+          <h3 id="txt-rad-h3"></h3>
+          <p id="txt-rad-p1"></p>
+          <p id="txt-rad-p2"></p>
+        </div>
+      </details>
+      <details class="frage" id="auto">
+        <summary><h2 id="txt-auto-h2"></h2><span class="kurz" id="kurz-auto"></span></summary>
+        <div class="innen">
+          <p id="txt-auto-p"></p>
+        </div>
+      </details>
+      <details class="frage" id="sicherheit">
+        <summary><h2 id="txt-sicherheit-h2"></h2><span class="kurz" id="kurz-sicherheit"></span></summary>
+        <div class="innen">
+          <p id="txt-sicherheit-p1"></p>
+          <div class="diagramm" id="tabelle-unfaelle"></div>
+          <p id="txt-sicherheit-weiter"></p>
+        </div>
+      </details>
+      <details class="frage" id="ziele">
+        <summary><h2 id="txt-ziele-h2"></h2><span class="kurz" id="kurz-ziele"></span></summary>
+        <div class="innen">
+          <p id="txt-ziele-p1"></p>
+          <div class="diagramm" id="tabelle-ziele"></div>
+          <p id="txt-ziele-p2"></p>
+        </div>
+      </details>
+      <details class="frage" id="wuensche">
+        <summary><h2 id="txt-wuensche-h2"></h2><span class="kurz" id="kurz-wuensche"></span></summary>
+        <div class="innen">
+          <p id="txt-wuensche-p1"></p>
+          <div class="diagramm" id="diagramm-wuensche"></div>
+        </div>
+      </details>
+      <details class="frage" id="fehlt">
+        <summary><h2 id="txt-fehlt-h2"></h2><span class="kurz" id="kurz-fehlt"></span></summary>
+        <div class="innen">
+          <p id="txt-fehlt-p"></p>
+          <ul class="fehlt-liste" id="fehlt-liste"></ul>
+        </div>
+      </details>
     </section>
 
     <div class="stand quellen" id="quellen-block"><p>Lade Quellenangaben …</p></div>

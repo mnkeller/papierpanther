@@ -40,7 +40,7 @@
     --aus: #b00e2b;
     --aus-bg: #f9e6e9;
   }
-  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
 
   .header-spacer { margin-left: auto; }
   .btn-zurueck {
@@ -58,13 +58,6 @@
     line-height: 1.18; max-width: 30ch; text-wrap: balance;
   }
   .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.75rem; }
-  .sprungmarken { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.75rem 0 1.75rem; }
-  .sprungmarken a {
-    font-size: .82rem; text-decoration: none; color: var(--primary-dark);
-    border: 1px solid var(--border-strong); border-radius: 999px; padding: .2rem .75rem; background: var(--card);
-  }
-  .sprungmarken a:hover { background: var(--bg-warm); }
-
   .disclaimer {
     background: var(--warn-bg); border-bottom: 1px solid var(--warn-border);
     color: var(--warn-tx); font-size: .74rem; padding: .5rem 0;
@@ -90,10 +83,8 @@
     padding: .9rem 1.25rem 1.1rem; margin: 1.5rem 0 2.25rem;
     max-width: 100%;
   }
-  .diagramm { overflow-x: auto; }
-  .diagramm svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+  .diagramm svg, #diagramm-skala svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
   @media (max-width: 640px) {
-    .diagramm svg { width: 760px; }
     .karte { padding: 1.1rem 1rem 1rem; }
   }
 
@@ -123,35 +114,58 @@
   }
 
   /* ---------- Rechner ---------- */
-  .rechner { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
-  @media (max-width: 700px) { .rechner { grid-template-columns: 1fr; } }
+  #rechner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.4rem; align-items: start; scroll-margin-top: 1rem; }
+  #formular { display: grid; gap: 1.35rem; }
+  #antwort { --antwort: var(--grenze); position: sticky; top: calc(var(--kopf-h) + 1rem); }
+  #antwort .diagramm-titel { margin-bottom: .5rem; font-size: .9rem; }
+  .mehr-angaben { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .mehr-angaben summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: .95rem; }
+  .mehr-angaben summary::-webkit-details-marker { display: none; }
+  .mehr-angaben summary::after { content: ''; margin-left: auto; margin-right: .3rem; width: .5rem; height: .5rem; border: solid var(--primary); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); flex: none; }
+  .mehr-angaben[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .mehr-angaben small { font-weight: 400; color: var(--text-muted); font-size: .88rem; }
+  .mehr-angaben > div { padding-bottom: 1rem; }
+  .kette { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .kette td { padding: .4rem 0; border-top: 1px solid var(--border); vertical-align: baseline; }
+  .kette td + td { text-align: right; white-space: nowrap; padding-left: .8rem; font-variant-numeric: tabular-nums; }
+  .kette .fett td { font-weight: 700; border-top: 2px solid var(--text); }
+  .kette + p { margin-top: .6rem; font-size: .84rem; color: var(--text-faint); }
+  .ergebnis-mini { display: none; }
+  @media (max-width: 760px) {
+    #rechner { grid-template-columns: minmax(0, 1fr); }
+    #antwort { position: static; }
+    .ergebnis-mini { display: block; position: sticky; bottom: calc(var(--leiste-h) + .5rem); z-index: 5; margin-top: 1rem; background: var(--grenze); color: #fff; border-radius: 6px; padding: .55rem .9rem; font-size: .92rem; line-height: 1.35; box-shadow: 0 2px 10px rgba(22,35,43,.25); }
+    .ergebnis-mini b { font: 700 1.3rem/1.2 var(--font-display); }
+  }
   .feld { display: grid; gap: .35rem; align-content: start; }
   .feld > label, .feld > legend, fieldset > legend {
-    font-size: .86rem; font-weight: 600; color: var(--text);
+    font-size: .95rem; font-weight: 600; color: var(--text);
   }
   fieldset { border: none; display: grid; gap: .35rem; }
-  .feld-hilfe { font-size: .78rem; color: var(--text-faint); margin: 0; }
+  .feld-hilfe { font-size: .85rem; color: var(--text-faint); margin: 0; }
   .flaeche-zeile { display: flex; align-items: center; gap: .75rem; }
   .flaeche-zeile input[type="range"] { flex: 1; accent-color: var(--primary); }
   input[type="number"], select {
-    font: inherit; font-size: .95rem; padding: .4rem .55rem; border: 1px solid var(--border-strong);
+    font: inherit; font-size: 1rem; min-height: 46px; padding: .4rem .6rem; border: 1px solid var(--border-strong);
     border-radius: 6px; background: #fff; color: var(--text); min-width: 0;
   }
   input[type="number"] { width: 6.5rem; }
   select { width: 100%; }
   .wahl { display: flex; flex-wrap: wrap; gap: .35rem; }
   .wahl label {
-    position: relative; font-size: .85rem; cursor: pointer; border: 1px solid var(--border-strong); border-radius: 999px;
-    padding: .25rem .75rem; background: #fff; user-select: none;
+    position: relative; font-size: .92rem; line-height: 1.25; cursor: pointer; border: 1px solid var(--border-strong); border-radius: 6px;
+    padding: .4rem .6rem; min-height: 46px; background: #fff; user-select: none; display: flex; align-items: center; justify-content: center; text-align: center;
   }
+  .wahl.gleich label { flex: 1 1 0; }
+  .wahl small { display: block; font-size: .82rem; opacity: .85; }
   .wahl input { position: absolute; opacity: 0; pointer-events: none; }
   .wahl input:checked + span { font-weight: 600; }
   .wahl label:has(input:checked) { background: var(--primary); border-color: var(--primary); color: #fff; }
   .wahl label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .haekchen { display: grid; gap: .3rem; }
-  .haekchen label { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: start; font-size: .86rem; cursor: pointer; }
-  .haekchen input { margin-top: .3rem; accent-color: var(--primary); }
-  .haekchen .pz { font-variant-numeric: tabular-nums; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+  .haekchen { display: grid; }
+  .haekchen label { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; min-height: 44px; line-height: 1.3; font-size: .93rem; cursor: pointer; }
+  .haekchen input { width: 20px; height: 20px; accent-color: var(--primary); }
+  .haekchen .pz { font-variant-numeric: tabular-nums; font-size: .9rem; font-weight: 600; white-space: nowrap; }
   /* dunkleres Ocker als die Diagrammfarbe --zuschlag: kleine Schrift braucht 4,5:1 */
   .pz.plus { color: #96551f; }
   .pz.minus { color: var(--abschlag); }
@@ -160,7 +174,7 @@
   .ganz { grid-column: 1 / -1; }
   .modus { margin-bottom: .25rem; }
 
-  .ergebnis-text { font-size: .95rem; margin: .25rem 0 1rem; max-width: 70ch; }
+  .ergebnis-text { font-size: .95rem; display: grid; gap: .6rem; }
   .ergebnis-text strong { font-weight: 700; }
   .ampel {
     border-radius: var(--radius); padding: .85rem 1rem; margin: .75rem 0 0; font-size: .92rem; max-width: none;
@@ -177,8 +191,9 @@
   .check { display: grid; gap: .1rem; margin-top: .5rem; }
   .check-zeile {
     display: grid; grid-template-columns: 1.6rem 1fr auto; gap: .6rem; align-items: center;
-    padding: .55rem .25rem; border-bottom: 1px solid var(--border); font-size: .9rem;
+    padding: .55rem .25rem; border-bottom: 1px solid var(--border); font-size: .95rem; line-height: 1.35;
   }
+  @media (max-width: 370px) { .check-zeile { grid-template-columns: 1.6rem 1fr; } .check-zeile .jn { grid-column: 2; } }
   .check-zeile.gedimmt { opacity: .4; }
   .check-nr {
     width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center;
@@ -189,11 +204,11 @@
   .check-nr.aus { background: var(--aus); color: #fff; }
   .jn { display: flex; gap: .25rem; }
   .jn button {
-    font: inherit; font-size: .8rem; cursor: pointer; border: 1px solid var(--border-strong); background: #fff;
-    border-radius: 999px; padding: .15rem .7rem; color: var(--text);
+    font: inherit; font-size: .92rem; min-height: 44px; min-width: 52px; cursor: pointer; border: 1px solid var(--border-strong); background: #fff;
+    border-radius: 6px; padding: .15rem .6rem; color: var(--text);
   }
   .jn button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
-  .check-erkl { grid-column: 2 / -1; font-size: .8rem; color: var(--text-muted); margin: .1rem 0 0; }
+  .check-erkl { grid-column: 2 / -1; font-size: .88rem; color: var(--text-muted); margin: .1rem 0 0; }
   .btn-text {
     font: inherit; font-size: .82rem; background: none; border: none; color: var(--accent);
     text-decoration: underline; cursor: pointer; padding: 0; margin-top: .6rem;
@@ -334,28 +349,15 @@
   <div class="container">
     <h1 id="txt-h1"></h1>
     <p class="lede" id="txt-lede"></p>
-    <p class="kurz-erklaert"><a href="miete-faden.html">Kurz erklärt: die Miete Schritt für Schritt <span aria-hidden="true">→</span></a></p>
-    <nav class="sprungmarken" aria-label="Abschnitte">
-      <a href="#rechner" id="txt-sprung-rechner"></a>
-      <a href="#ablauf" id="txt-sprung-ablauf"></a>
-      <a href="#profitiert" id="txt-sprung-profitiert"></a>
-      <a href="#zahlen" id="txt-sprung-zahlen"></a>
-    </nav>
 
-    <div class="kennzahlen" id="kennzahlen" aria-label="Kennzahlen"><p class="ladehinweis">Lade Zahlen …</p></div>
-
-    <!-- A: Rechner -->
-    <section id="rechner">
-      <h2 id="txt-rechner-h2"></h2>
-      <p id="txt-rechner-p"></p>
-
-      <form class="karte" id="formular" autocomplete="off">
-        <div class="rechner">
-          <fieldset class="feld ganz modus">
+    <section id="rechner" aria-labelledby="txt-rechner-h2">
+      <h2 class="sr-only" id="txt-rechner-h2"></h2>
+      <div class="formular-spalte">
+        <form id="formular" autocomplete="off">
+          <fieldset class="feld">
             <legend id="txt-f-modus"></legend>
-            <div class="wahl" id="wahl-modus"></div>
+            <div class="wahl gleich" id="wahl-modus"></div>
           </fieldset>
-
           <div class="feld">
             <label for="flaeche" id="txt-f-flaeche"></label>
             <div class="flaeche-zeile">
@@ -364,29 +366,24 @@
               <span aria-hidden="true">m²</span>
             </div>
           </div>
-
           <div class="feld">
             <label for="baujahr" id="txt-f-baujahr"></label>
             <select id="baujahr"></select>
           </div>
-
           <fieldset class="feld">
             <legend id="txt-f-lage"></legend>
-            <div class="wahl" id="wahl-lage"></div>
+            <div class="wahl gleich" id="wahl-lage"></div>
             <p class="feld-hilfe" id="txt-f-lage-hilfe"></p>
           </fieldset>
-
           <fieldset class="feld">
             <legend id="txt-f-haus"></legend>
-            <div class="wahl" id="wahl-haus"></div>
+            <div class="wahl gleich" id="wahl-haus"></div>
           </fieldset>
-
-          <fieldset class="feld ganz">
-            <legend id="txt-f-merkmale"></legend>
-            <div class="rechner" id="merkmale"></div>
-          </fieldset>
-
-          <div class="feld ganz">
+          <details class="mehr-angaben" id="merkmale-block">
+            <summary><span id="txt-f-merkmale"></span> <small id="merkmale-zahl"></small></summary>
+            <div id="merkmale"></div>
+          </details>
+          <div class="feld">
             <label for="miete" id="txt-f-miete"></label>
             <div class="flaeche-zeile">
               <input type="number" id="miete" min="0" step="1" inputmode="decimal">
@@ -394,49 +391,48 @@
             </div>
             <p class="feld-hilfe" id="txt-f-miete-hilfe"></p>
           </div>
-        </div>
-      </form>
-
-      <div class="kennzahlen" id="ergebnis-kacheln" aria-live="polite"></div>
-      <div class="ergebnis-text" id="ergebnis-text" aria-live="polite"></div>
-      <div class="diagramm" id="diagramm-skala"></div>
-      <div class="diagramm" id="diagramm-kette"></div>
-
-      <h3 id="txt-check-h3"></h3>
-      <p id="txt-check-p"></p>
-      <div class="karte">
-        <div class="check" id="check"></div>
-        <div id="check-ergebnis"></div>
-        <button type="button" class="btn-text" id="check-zuruecksetzen"></button>
+        </form>
+        <div class="ergebnis-mini" id="ergebnis-mini" aria-hidden="true"></div>
       </div>
 
-      <h3 id="txt-raus-h3"></h3>
-      <p id="txt-raus-p"></p>
-      <div class="diagramm" id="diagramm-raus"></div>
+      <div class="antwort" id="antwort">
+        <div aria-live="polite">
+          <p class="antwort-zahl" id="erg-zahl"></p>
+          <p class="antwort-satz" id="erg-satz"></p>
+        </div>
+        <div id="diagramm-skala"></div>
+        <div class="ergebnis-text" id="ergebnis-text" aria-live="polite"></div>
+        <details class="mehr-angaben">
+          <summary id="txt-kette"></summary>
+          <div id="diagramm-kette"></div>
+        </details>
+        <p class="antwort-fuss" id="txt-rechner-p"></p>
+      </div>
     </section>
 
-    <!-- B: Ablauf -->
-    <section id="ablauf">
-      <h2 id="txt-ablauf-h2"></h2>
-      <p id="txt-ablauf-p"></p>
-      <ol class="stationen" id="stationen"></ol>
-
-      <h3 id="txt-zeit-h3"></h3>
-      <ul class="zeitleiste" id="zeitleiste"></ul>
-    </section>
-
-    <section id="profitiert">
-      <h2 id="txt-profit-h2"></h2>
-      <p id="txt-profit-p"></p>
-      <div class="akteure" id="akteure"></div>
-      <h3 id="txt-forschung-h3"></h3>
-      <ul class="stimmen" id="forschung"></ul>
-      <p id="txt-profit-fazit"></p>
-    </section>
-
-    <!-- C: Zahlen -->
-    <section id="zahlen">
-      <h2 id="txt-zahlen-h2"></h2>
+    <section class="fragen" aria-labelledby="txt-fragen-h2">
+      <h2 id="txt-fragen-h2"></h2>
+      <details class="frage" id="check-abschnitt">
+        <summary><h2 id="txt-check-abschnitt-h2"></h2><span class="kurz" id="kurz-check-abschnitt"></span></summary>
+        <div class="innen">
+          <p id="txt-check-p"></p>
+          <div class="karte">
+            <div class="check" id="check"></div>
+            <div id="check-ergebnis" aria-live="polite"></div>
+            <button type="button" class="btn-text" id="check-zuruecksetzen"></button>
+          </div>
+        </div>
+      </details>
+      <details class="frage" id="raus">
+        <summary><h2 id="txt-raus-h2"></h2><span class="kurz" id="kurz-raus"></span></summary>
+        <div class="innen">
+          <p id="txt-raus-p"></p>
+          <div class="diagramm" id="diagramm-raus"></div>
+        </div>
+      </details>
+      <details class="frage" id="zahlen">
+        <summary><h2 id="txt-zahlen-h2"></h2><span class="kurz" id="kurz-zahlen"></span></summary>
+        <div class="innen">
       <p id="txt-zahlen-p"></p>
       <div class="diagramm">
         <div class="tabs" role="tablist" aria-label="Mietspiegel-Diagramme">
@@ -448,16 +444,46 @@
         <div role="tabpanel" id="diagramm-baujahr" aria-labelledby="tab-baujahr" hidden></div>
         <div role="tabpanel" id="diagramm-merkmale" aria-labelledby="tab-merkmale" hidden></div>
       </div>
-
-      <h3 id="txt-stadtrat-h3"></h3>
-      <p id="txt-stadtrat-p"></p>
-      <ul class="stadtrat-liste" id="stadtrat"></ul>
-    </section>
-
-    <section id="fehlt">
-      <h2 id="txt-fehlt-h2"></h2>
-      <p id="txt-fehlt-p"></p>
-      <ul class="fehlt-liste" id="fehlt-liste"></ul>
+        </div>
+      </details>
+      <details class="frage" id="ablauf">
+        <summary><h2 id="txt-ablauf-h2"></h2><span class="kurz" id="kurz-ablauf"></span></summary>
+        <div class="innen">
+          <p id="txt-ablauf-p"></p>
+          <ol class="stationen" id="stationen"></ol>
+        </div>
+      </details>
+      <details class="frage" id="profitiert">
+        <summary><h2 id="txt-profitiert-h2"></h2><span class="kurz" id="kurz-profitiert"></span></summary>
+        <div class="innen">
+          <p id="txt-profit-p"></p>
+          <div class="akteure" id="akteure"></div>
+          <h3 id="txt-forschung-h3"></h3>
+          <ul class="stimmen" id="forschung"></ul>
+          <p id="txt-profit-fazit"></p>
+        </div>
+      </details>
+      <details class="frage" id="zeit">
+        <summary><h2 id="txt-zeit-h2"></h2><span class="kurz" id="kurz-zeit"></span></summary>
+        <div class="innen">
+          <div class="kennzahlen" id="kennzahlen"></div>
+          <ul class="zeitleiste" id="zeitleiste"></ul>
+        </div>
+      </details>
+      <details class="frage" id="stadtrat-abschnitt">
+        <summary><h2 id="txt-stadtrat-abschnitt-h2"></h2><span class="kurz" id="kurz-stadtrat-abschnitt"></span></summary>
+        <div class="innen">
+          <p id="txt-stadtrat-p"></p>
+          <ul class="stadtrat-liste" id="stadtrat"></ul>
+        </div>
+      </details>
+      <details class="frage" id="fehlt">
+        <summary><h2 id="txt-fehlt-h2"></h2><span class="kurz" id="kurz-fehlt"></span></summary>
+        <div class="innen">
+          <p id="txt-fehlt-p"></p>
+          <ul class="fehlt-liste" id="fehlt-liste"></ul>
+        </div>
+      </details>
     </section>
 
     <div class="stand quellen" id="quellen-block"><p>Lade Quellenangaben …</p></div>

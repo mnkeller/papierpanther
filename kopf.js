@@ -211,6 +211,8 @@
   function abschnittsleiste() {
     var haupt = document.querySelector('main');
     if (!haupt || !bereich || istFaden || seite === 'wege.html') return;
+    /* Seiten mit Fragen zum Aufklappen sind ihr eigenes Inhaltsverzeichnis. */
+    if (haupt.querySelector('.frage')) return;
     var teile = [].slice.call(haupt.querySelectorAll('section[id]')).filter(function (s) {
       return s.querySelector('h2') && !s.querySelector('h2.sr-only');
     });
@@ -307,6 +309,26 @@
 
   mehrZumBereich();
   abschnittsleiste();
+
+  /* ---------------- Fragen zum Aufklappen (.frage in themenseite.css) ----------------
+     Ein Link auf #id oeffnet die Frage, in der das Ziel steckt. Beim Drucken
+     stehen alle offen. */
+  function oeffneZiel() {
+    var id = decodeURIComponent(location.hash.slice(1)), ziel = id && document.getElementById(id);
+    if (!ziel || !ziel.closest('.frage')) return;
+    for (var d = ziel.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    ziel.scrollIntoView();
+  }
+  if (document.querySelector('.frage')) {
+    window.addEventListener('hashchange', oeffneZiel);
+    oeffneZiel();
+    var vorDruck = [];
+    window.addEventListener('beforeprint', function () {
+      vorDruck = [].slice.call(document.querySelectorAll('.frage:not([open])'));
+      vorDruck.forEach(function (d) { d.open = true; });
+    });
+    window.addEventListener('afterprint', function () { vorDruck.forEach(function (d) { d.open = false; }); });
+  }
 
   /* KI-Hinweis ueber der Fusszeile der Themenseiten (Transparenzpflicht AI Act). */
   var fuss = document.querySelector('.site-footer');
