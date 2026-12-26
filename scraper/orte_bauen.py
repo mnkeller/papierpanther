@@ -711,6 +711,9 @@ def main():
     print('verworfen:', dict(verworfen))
     print('Unfaelle %d-%d: %d im Stadtgebiet; Baustellen: %s' % (
         jahre[0], jahre[-1], len(unfaelle), len(baustellen['liste']) if baustellen else 'keine Daten'))
+    # Stadtbild, Suchindex und "Vor Ort" zeigen diese Orte: gleich mitbauen
+    import portal_bauen
+    portal_bauen.schreiben(feed)
     if ZEIGEN:
         print('\nHaeufigste Namen:')
         for name, n in treffer_je_name.most_common(70):

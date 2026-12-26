@@ -1,0 +1,92 @@
+/* Gemeinsamer Stil der Portalseiten: index, themen, ort, rathaus, suche.
+   Themenseiten laden diese Datei nicht (dort: themenseite.css). */
+:root { --rand: 1.5rem; --licht: #ffc861; --nacht: #00263a; }
+main { padding: 0; }
+main:focus { outline: none; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 var(--rand); }
+.disclaimer { background: var(--bg-warm); border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: .78rem; padding: .4rem 0; }
+.disclaimer a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.18; text-wrap: balance; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+
+.abschnitt { padding: 3.2rem 0 0; }
+.abschnitt:last-child { padding-bottom: 3.6rem; }
+.ab-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1.5rem; margin-bottom: 1.2rem; }
+.ab-kopf h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); letter-spacing: -.01em; }
+.ab-kopf p { flex-basis: 100%; color: var(--text-muted); max-width: 62ch; }
+.mehr { font-weight: 600; color: var(--primary-dark); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.seiten-kopf { padding-top: 2.4rem; }
+.seiten-kopf h1 { font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: -.02em; }
+.seiten-kopf p { color: var(--text-muted); font-size: 1.06rem; max-width: 60ch; margin-top: .6rem; }
+
+/* ---------- Suchfeld (Start, Vor Ort, Suche) ---------- */
+.such { position: relative; }
+.such-feld { display: flex; background: #fff; border: 1px solid var(--border-strong); border-radius: 6px; }
+.such-feld:focus-within { outline: 3px solid var(--licht); outline-offset: 0; }
+.such-feld input { flex: 1; min-width: 0; font: inherit; font-size: 1.08rem; color: var(--text); background: none; border: 0; padding: .95rem 1rem; border-radius: 6px 0 0 6px; }
+.such-feld input:focus { outline: none; }
+.such-feld button { flex: none; width: 56px; border: 0; background: var(--accent); color: #fff; border-radius: 0 5px 5px 0; cursor: pointer; display: grid; place-items: center; }
+.such-feld button:hover { background: #8d0b22; }
+.such-feld button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.vorschlaege { position: absolute; left: 0; right: 0; top: calc(100% + 5px); z-index: 40; list-style: none; background: #fff; color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; box-shadow: 0 18px 34px -14px rgba(0,38,58,.45); overflow: hidden; max-height: 60vh; overflow-y: auto; }
+.vorschlaege li + li { border-top: 1px solid var(--border); }
+.vorschlaege a, .vorschlaege button { display: flex; width: 100%; min-height: 48px; padding: .5rem 1rem; gap: .9rem; align-items: baseline; text-align: left; background: none; border: 0; color: var(--text); text-decoration: none; cursor: pointer; line-height: 1.35; }
+.vorschlaege a:hover, .vorschlaege button:hover, .vorschlaege a:focus-visible, .vorschlaege button:focus-visible { background: var(--bg-warm); outline: none; }
+.vorschlaege .art { flex: none; width: 5.2rem; font-size: .78rem; color: var(--text-faint); }
+.such-meldung { font-size: .88rem; margin-top: .5rem; }
+
+/* ---------- Listen mit Datum und Titel ---------- */
+.zeilen { list-style: none; }
+.zeilen > li { border-top: 1px solid var(--border); }
+.zeilen > li:last-child { border-bottom: 1px solid var(--border); }
+.zeile { display: block; padding: .8rem 0; color: var(--text); text-decoration: none; }
+.zeile b { display: block; font-weight: 600; line-height: 1.4; }
+a.zeile:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.zeile span { display: block; font-size: .85rem; color: var(--text-faint); margin-top: .15rem; }
+.zeile .stand-da { color: #276344; font-weight: 600; display: inline; }
+
+.termin { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--border); }
+.termin time { font-family: var(--font-display); text-align: center; line-height: 1.1; color: var(--primary); }
+.termin time b { display: block; font-size: 1.75rem; }
+.termin time span { font-size: .8rem; }
+.termin p { line-height: 1.45; }
+.termin p b { font-weight: 600; }
+.termin p span { display: block; font-size: .87rem; color: var(--text-muted); }
+.termin a { color: var(--primary-dark); }
+
+/* ---------- Karten der Kurz-erklaert-Seiten ---------- */
+.faden-karten { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.faden-karte { display: flex; flex-direction: column; height: 100%; background: var(--ton); color: var(--text); text-decoration: none; border-radius: 6px; overflow: hidden; }
+.faden-karte .bild { display: block; padding: 1.1rem 1.1rem .4rem; }
+.faden-karte svg { display: block; width: 100%; height: auto; }
+.faden-karte .text { display: flex; flex-direction: column; flex: 1; padding: .5rem 1.1rem 1.1rem; }
+.faden-karte .was { font-size: .84rem; font-weight: 600; color: var(--b); }
+.faden-karte h3 { font-size: 1.22rem; margin: .15rem 0 .8rem; }
+.faden-karte .los { margin-top: auto; font-size: .9rem; font-weight: 600; color: var(--b); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.faden-karte:hover .los { text-decoration-thickness: 2px; }
+.faden-karte:hover svg .regt { transform: translateY(-3px); }
+.faden-karte svg .regt { transition: transform .25s ease; }
+.faden-karte text { font: 600 13px var(--font-body); fill: var(--text); }
+.faden-karte .gross { font: 700 30px var(--font-display); }
+
+/* ---------- Fusszeile ---------- */
+.site-footer { padding-top: 2.4rem; padding-bottom: 2.4rem; margin-top: 0; }
+.site-footer .container { display: block; }
+.site-footer h2 { font-size: 1.1rem; color: var(--text); margin-bottom: .6rem; }
+.site-footer p { max-width: 70ch; margin-bottom: .8rem; }
+.footer-recht { margin-top: 1.25rem; padding-top: .9rem; border-top: 1px solid var(--border-strong); display: flex; gap: .2rem 1.5rem; flex-wrap: wrap; }
+.footer-recht:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.footer-recht a { display: inline-flex; align-items: center; min-height: 40px; }
+
+@media (max-width: 1020px) and (min-width: 700px) { .faden-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  :root { --rand: 1.1rem; }
+  .abschnitt { padding-top: 2.6rem; }
+  .seiten-kopf { padding-top: 1.7rem; }
+  /* Wischen statt endlos scrollen; die naechste Karte schaut hervor */
+  .faden-karten.wischen { display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand) .8rem; scroll-padding: 0 var(--rand); scrollbar-width: thin; }
+  .faden-karten.wischen > li { flex: 0 0 78%; scroll-snap-align: start; }
+  .faden-karten:not(.wischen) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .faden-karte svg .regt { transition: none; } }

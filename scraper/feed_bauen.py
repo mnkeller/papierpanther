@@ -844,6 +844,9 @@ def main():
     # Die Startseite laedt nur diesen kleinen Auszug, nicht die ganze feed.js.
     from titelseite_bauen import schreiben as titelseite_schreiben
     titelseite_schreiben(ausgabe)
+    # Stadtbild, Suchindex und Termine fuer die Portalseiten
+    from portal_bauen import schreiben as portal_schreiben
+    portal_schreiben(ausgabe)
 
     st = ausgabe["statistik"]
     print(

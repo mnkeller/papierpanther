@@ -176,6 +176,9 @@ Lizenzen
   abgeleitete Datenbank und steht ihrerseits unter der ODbL 1.0. Welcher
   Eintrag welchen Ort nennt, ist eigene Auswertung. Für Bebauungspläne steht
   dort nur ein Punkt; der Umgriff bleibt unverändert in `data/plangebiete.*`.
+- Die Gewässer im Stadtbild der Startseite (`data/wasser.json`, daraus
+  `data/portal.js`) sind aus der Grundkarte `karten/ingolstadt.pmtiles`
+  abgeleitet: © OpenStreetMap-Mitwirkende, ODbL 1.0, vereinfacht.
 - Die Unfallzahlen in `data/orte.*` und die Unfallpunkte in `data/unfaelle.js`
   stammen aus dem Unfallatlas (https://unfallatlas.statistikportal.de/),
   © Statistische Ämter des Bundes und der Länder, Deutschland, 2026, unter der

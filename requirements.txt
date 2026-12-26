@@ -5,3 +5,4 @@
 #
 pdfplumber    # niederschriften_lesen.py, haushalt_lesen.py, hsk_lesen.py
 pypdf         # vorlagen_holen.py
+# pmtiles, mapbox-vector-tile und shapely braucht nur wasser_bauen.py (selten), siehe dort.

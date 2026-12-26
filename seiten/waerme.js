@@ -272,6 +272,14 @@
     if (e.key === "Escape") liste.hidden = true;
   });
 
+  /* Von "Vor Ort" kommend: die dort eingegebene Adresse uebernehmen. Sie liegt
+     nur bis hierher im Sitzungsspeicher (seiten/portal.js, adresseUebergeben). */
+  try {
+    var uebergabe = JSON.parse(sessionStorage.getItem("papierpanther-adresse-uebergabe"));
+    sessionStorage.removeItem("papierpanther-adresse-uebergabe");
+    if (uebergabe) { var v0 = vorschlaege(uebergabe.text)[0]; if (v0) waehle(v0); }
+  } catch (err) { /* Storage kann gesperrt sein */ }
+
   // Die grafische Fassung nutzt dieselbe Suche und dieselben Texte
   window.WAERME_HILFE = { finde: finde, vorschlaege: vorschlaege, bezirkVon: bezirkVon, KLASSE: KLASSE };
 

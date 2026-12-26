@@ -1,6 +1,6 @@
 # PapierPanther: Inhaltskatalog
 
-Erzeugt von `scraper/inhalte_bauen.py` am 14.12.2026. Nicht von Hand ändern: Texte stehen im Skript (`SEITEN`), Zahlen kommen aus `data/`.
+Erzeugt von `scraper/inhalte_bauen.py` am 26.12.2026. Nicht von Hand ändern: Texte stehen im Skript (`SEITEN`), Zahlen kommen aus `data/`.
 
 Wozu: Wer über PapierPanther schreibt, postet oder vorträgt, findet hier jede Seite mit Kernaussage, Zahlen, Quellen, Lizenz und Fallstricken, ohne das Repository zu durchsuchen. Die Datei lässt sich in andere Projekte kopieren.
 
@@ -9,19 +9,19 @@ Wozu: Wer über PapierPanther schreibt, postet oder vorträgt, findet hier jede 
 - Website: https://schanzer-papierpanther.de/ (Schanzer PapierPanther). Kein offizielles Angebot der Stadt Ingolstadt.
 - Idee: Was der Ingolstädter Stadtrat entscheidet, und wen es betrifft. Tagesordnungen in Klartext und Einfacher Sprache, sortiert nach Betroffenheit.
 - Haltung: erklärt, bewertet nicht. Parteipolitisch neutral. Verbindlich ist immer das Originaldokument, jeder Eintrag verlinkt es.
-- Jede Seite gibt es in Alltagssprache, Einfacher Sprache und als Schaubild (`#grafisch` an die Adresse hängen).
+- Jede Seite gibt es in Alltagssprache und Einfacher Sprache, die Themenseiten auch als Schaubild (`#grafisch` an die Adresse hängen).
 - Lizenzen: Code EUPL-1.2; eigene Texte CC BY 4.0; kuratierte Ratsdaten CC BY 4.0, Namensnennung: „PapierPanther, Michael Keller, schanzer-papierpanther.de, CC BY 4.0“. Fremddaten behalten ihre Lizenz (bei jeder Seite genannt). Name, Wortmarke und Maskottchen „PapierPanther“ sind nicht mitlizenziert.
 - Kurztexte entstehen teils mit einem Sprachmodell und werden nach den Regeln in `KURATION.md` geprüft.
 
 ## Seiten
 
-### Startseite: das Wichtigste aus dem Rathaus
+### Startseite des Portals
 
 Adresse: https://schanzer-papierpanther.de/
 
-**Worum es geht:** Titelseite mit vier Fragen: Was ist gerade los (Titelgeschichten der letzten Stadtratssitzung, redaktionell ausgewählt und zu Geschichten gebündelt)? Was passiert in meinem Viertel? Worum geht es bei den großen Themen? Was steht als Nächstes an?
+**Worum es geht:** Einstieg mit Suche, Stadtbild (jedes Licht ein Ort, über den beraten wurde), sechs Fragen mit direktem Weg zur Antwort, den acht Kurz-erklärt-Seiten und dem Neuesten aus dem Stadtrat.
 
-**Was man dort tun kann:** Adresse oder Stadtbezirk wählen: nächster Termin des Bezirksausschusses, Bürgerversammlung, neueste Themen im Bezirk, Wege zu Wärmeplan, 15 Minuten, Miete und Beteiligen; der Bezirk wird im Browser gemerkt, die Adresse nicht. Karten zu den acht Kurz-erklärt-Seiten; nächste Sitzungen; Suche im Archiv. Alte Links mit Filtern (`?bezirk=`, `?q=` …) leiten auf beratungen.html weiter.
+**Was man dort tun kann:** Eine Suche für alles: Adresse mit Hausnummer führt zu „Vor Ort“, jedes andere Wort zur Trefferliste. Alte Links mit Filtern (`?bezirk=`, `?q=` …) leiten auf beratungen.html weiter.
 
 **Zahlen** (2026-12-14):
 
@@ -31,13 +31,108 @@ Adresse: https://schanzer-papierpanther.de/
 - Titelgeschichte: Ordnungsdienst: Die Verwaltung plant ein Probejahr 2027 mit drei Stellen (8 Punkte)
 - Titelgeschichte: Mobilitätsplan 2040+: Fast jeder zweite Weg geht mit dem Auto (2 Punkte)
 
-**Schaubild:** Kein Schaubild; die Seite ist selbst die Übersicht.
+**Schaubild:** Kein Schaubild; Stadtbild und kleine Diagramme kommen aus `data/portal.js`.
 
-**Quellen und Lizenz:** Auswahl der Titelgeschichten: `data/titelseite.json`, von Hand beim Daten-Update; alles andere aus feed.json über `scraper/titelseite_bauen.py`. Lizenz der kuratierten Ratsdaten: CC BY 4.0, Namensnennung: „PapierPanther, Michael Keller, schanzer-papierpanther.de, CC BY 4.0“.
+**Quellen und Lizenz:** Auswahl der Titelgeschichten: `data/titelseite.json`, von Hand beim Daten-Update; Stadtbild und Termine über `scraper/portal_bauen.py`. Lizenz der kuratierten Ratsdaten: CC BY 4.0, Namensnennung: „PapierPanther, Michael Keller, schanzer-papierpanther.de, CC BY 4.0“. Karte: OpenStreetMap, ODbL.
 
 **Vorsicht:** Die Titelgeschichten fassen Vorlagen zusammen, keine Ergebnisse: wie abgestimmt wurde, steht erst im Protokoll. Die Auswahl ist eine redaktionelle Gewichtung.
 
 **Ideen für Posts:** Titelgeschichten auch für Bezirksausschüsse; nach dem Protokoll ein „So ging es aus“.
+
+### Themen im Überblick
+
+Adresse: https://schanzer-papierpanther.de/themen.html
+
+**Worum es geht:** Vier Bereiche (Geld, Wohnen und Bauen, Energie und Klima, Unterwegs) mit allen Themenseiten, je einer Kernzahl und den neuesten Beratungen dazu.
+
+**Was man dort tun kann:** Sprung zum Bereich, von dort zur Kurzfassung oder zu allen Zahlen. Weitere Lebensbereiche ohne eigene Themenseite führen zur gefilterten Liste der Beratungen.
+
+**Zahlen** (2026-12-14):
+
+- 391 Anträge der Stadtratsfraktionen in dieser Wahlperiode – 162 davon noch auf keiner Tagesordnung.
+- 919,8 Mio. € will die Stadt 2026 ausgeben. Wofür – und woher das Geld kommt.
+- 79,0 Mio. € muss die Stadt im Schnitt pro Jahr einsparen (2026–2029). Wo, steht im Sparplan.
+- 49 Unternehmen gehören der Stadt ganz oder teilweise, von den Stadtwerken bis zum Klinikum. Für Busse, Bäder und Eishallen legt der Haushalt jährlich 8 bis 20 Mio. € dazu.
+- 9.850 Solaranlagen gibt es in Ingolstadt (2026), dazu 1.544 öffentliche Ladepunkte. Plus: Wetter seit 1961.
+- 21 % der Adressen liegen in einem Gebiet, das der Wärmeplan für Fernwärme vorsieht, 69 % in einem Prüfgebiet mit Gasleitung. Was steht für Ihre Adresse drin?
+- 62,6 % der Haushalte wohnen zur Miete. Wem die Wohnungen gehören und wie viele leer stehen (Zensus 2022).
+- bis 31.10.2027 gilt der Mietspiegel. Rechnen Sie nach, was für Ihre Wohnung üblich ist – und wo die Mietpreisbremse greift.
+- 16 Pläne im Verfahren und 427 geltende Bebauungspläne: wie weit jeder ist, mit Planzeichnung, Gutachten und den Beratungen im Bezirksausschuss.
+- 8 von 100 Wegen legen Ingolstädterinnen und Ingolstädter mit Bus und Bahn zurück, 48 mit dem Auto, 26 zu Fuß. Wie es in Ihrem Bezirk aussieht und was der Stadtrat beschließen soll.
+- 48 % der Menschen ab 65 erreichen in ihrem Tempo eine Apotheke in 15 Minuten zu Fuß, in Oberhaunstadt 0 %. Wie ist es bei Ihnen?
+- 12 Bezirksausschüsse vertreten die Stadtteile. Wer dort für Sie sitzt, der Mängelmelder und Projekte zum Mitmachen.
+
+**Schaubild:** Kein Schaubild; die Seite ist selbst die Übersicht.
+
+**Quellen und Lizenz:** Kernzahlen aus `data/themen.js`, Quellen stehen auf der jeweiligen Themenseite.
+
+**Vorsicht:** Je Thema steht nur eine Zahl. Was sie bedeutet, erklärt die Themenseite.
+
+**Ideen für Posts:** Je Bereich ein Beitrag mit einer Zahl und dem Link zur Kurzfassung.
+
+### Vor Ort: Karte und Adresse
+
+Adresse: https://schanzer-papierpanther.de/ort.html
+
+**Worum es geht:** Alles, was es zu einem Punkt in der Stadt gibt: Beratungen, Bebauungspläne, Wärmeplan, Baustellen, Unfälle, Termine des Bezirksausschusses.
+
+**Was man dort tun kann:** Adresse eingeben, Stadtbezirk wählen oder auf die Karte tippen. Vier Ebenen zum Ein- und Ausschalten. Bezirk und Ort lassen sich verlinken (`#bezirk=IV`, `#ort=Harderstraße`), die Adresse nie.
+
+**Zahlen** (2026-12-14):
+
+- 498 Orte, über die beraten wurde
+
+**Schaubild:** Kein Schaubild; die Karte ist der Kern der Seite.
+
+**Quellen und Lizenz:** Orte und Grundkarte: OpenStreetMap, ODbL. Bebauungspläne: Bauleitpläne Bayern, CC BY-ND 4.0. Unfallatlas: dl-de/by-2-0. Baustellen: Stadt Ingolstadt, CC BY 4.0. Wärmeplan: siehe waerme.html.
+
+**Vorsicht:** Umkreis ist Luftlinie. Nicht jede Beratung nennt einen Ort. Baustellen veralten nach 14 Tagen. Gebiete der Pläne sind auf etwa zehn Meter genau.
+
+**Ideen für Posts:** Eine Straße, ihre Geschichte im Rat; die meistberatenen Orte des Jahres.
+
+### Rathaus: Sitzungen und Termine
+
+Adresse: https://schanzer-papierpanther.de/rathaus.html
+
+**Worum es geht:** Die Titelgeschichten der letzten Stadtratssitzung, die nächsten Sitzungen und die Wege zu Beratungen, Anträgen und zum Mitreden.
+
+**Was man dort tun kann:** Je Geschichte Kennzahlen, die zugehörigen Tagesordnungspunkte und die passende Kurz-erklärt-Seite.
+
+**Zahlen** (2026-12-14):
+
+- Titelgeschichten aus der Sitzung Stadtrat am 10.12.2026 (60 Themen auf der Tagesordnung)
+- Titelgeschichte: Die Stadt soll weiter sparen: Obergrenzen, weniger Stellen, 54 Millionen neue Kredite (6 Punkte)
+- Titelgeschichte: Klinikum: Die Sanierung soll jetzt 1,23 Milliarden Euro kosten (2 Punkte)
+- Titelgeschichte: Ordnungsdienst: Die Verwaltung plant ein Probejahr 2027 mit drei Stellen (8 Punkte)
+- Titelgeschichte: Mobilitätsplan 2040+: Fast jeder zweite Weg geht mit dem Auto (2 Punkte)
+
+**Schaubild:** Kein Schaubild.
+
+**Quellen und Lizenz:** Wie Startseite. Lizenz der kuratierten Ratsdaten: CC BY 4.0, Namensnennung: „PapierPanther, Michael Keller, schanzer-papierpanther.de, CC BY 4.0“.
+
+**Vorsicht:** Termine können sich ändern, verbindlich ist der Sitzungskalender der Stadt.
+
+**Ideen für Posts:** Vor jeder Sitzung: Das steht diese Woche an.
+
+### Suche über alles
+
+Adresse: https://schanzer-papierpanther.de/suche.html
+
+**Worum es geht:** Ein Feld für Themenseiten, Orte, Adressen, Beratungen und Bebauungspläne.
+
+**Was man dort tun kann:** Treffer gruppiert nach Art, Link auf ein Ergebnis über `#q=`. Gesucht wird in Titeln und Ortsnamen; der Volltext steckt in beratungen.html.
+
+**Zahlen** (2026-12-14):
+
+- 2.310 Beratungen und 455 Bebauungspläne im Suchindex
+
+**Schaubild:** Kein Schaubild.
+
+**Quellen und Lizenz:** Index `data/suche.js` aus `scraper/portal_bauen.py`.
+
+**Vorsicht:** Keine Treffer heißt nur: nicht im Titel oder Ortsnamen.
+
+**Ideen für Posts:** Keine eigenen.
 
 ### Alle Beratungen aus Stadtrat und Bezirksausschüssen
 

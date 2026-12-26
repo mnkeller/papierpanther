@@ -207,10 +207,12 @@
       wartet = true;
       if (document.hidden) messe(); else window.requestAnimationFrame(messe);
     }
-    /* Die Kopfzeile kann auf dem Handy zwei Zeilen hoch sein; die Buehne klebt darunter. */
+    /* Die Buehne klebt unter der Kopfzeile, solange diese selbst klebt (Breitbild). */
     var kopf = document.querySelector(".site-header");
     function kopfHoehe() {
-      if (kopf) document.documentElement.style.setProperty("--kopf-h", Math.round(kopf.getBoundingClientRect().height) + "px");
+      if (!kopf) return;
+      var klebt = getComputedStyle(kopf).position === "sticky";   // am Handy scrollt sie weg
+      document.documentElement.style.setProperty("--kopf-h", (klebt ? Math.round(kopf.getBoundingClientRect().height) : 0) + "px");
     }
     window.addEventListener("scroll", beiScroll, { passive: true });
     window.addEventListener("resize", function () { kopfHoehe(); beiScroll(); });

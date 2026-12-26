@@ -33,7 +33,7 @@
 html { -webkit-text-size-adjust: 100%; }
 /* Die Kopfzeile klebt oben. Ohne diesen Abstand landet ein per Tab oder
    Sprungmarke angesteuertes Element darunter und ist nicht zu sehen. */
-html { scroll-padding-top: 5rem; }
+html { scroll-padding-top: calc(var(--kopf-h, 58px) + 1rem); scroll-padding-bottom: 5rem; }
 body {
   font-family: var(--font-body); color: var(--text); background: var(--bg);
   line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased;
@@ -43,7 +43,8 @@ a { color: var(--accent); }
   background: var(--primary); border-bottom: 3px solid var(--accent);
   padding: .85rem 0; position: sticky; top: 0; z-index: 50;
 }
-.site-header .container { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+/* Kopfzeile ueberall gleich breit, auch wenn der Inhalt einer Seite schmaler steht */
+.site-header .container { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; max-width: 1180px; padding-left: 1.5rem; padding-right: 1.5rem; }
 .logo-mark { flex: none; display: block; }
 .brand {
   font-family: var(--font-display); font-size: 1.28rem; font-weight: 700;
@@ -60,6 +61,92 @@ a { color: var(--accent); }
   background: #fff; color: var(--primary-dark); border-color: #fff; font-weight: 600;
 }
 main { padding: 3rem 0 3.5rem; }
+
+/* ---------- Portalgeruest (gebaut von kopf.js) ----------
+   Ein <nav>, zwei Plaetze: ab 900 px in der Kopfzeile, darunter als feste
+   Leiste am unteren Rand, wo der Daumen hinkommt. */
+:root { --kopf-h: 58px; --leiste-h: 0px; }
+.haupt-nav { display: flex; align-items: stretch; gap: 1.5rem; margin: 0 1.2rem 0 auto; }
+.haupt-nav a { display: inline-flex; align-items: center; color: #d5e5ec; text-decoration: none; font-size: .95rem; padding: .3rem 0; border-bottom: 2px solid transparent; }
+.haupt-nav a:hover { color: #fff; border-bottom-color: rgba(255,255,255,.5); }
+.haupt-nav a[aria-current] { color: #fff; font-weight: 600; border-bottom-color: #ffc861; }
+.haupt-nav svg { display: none; }
+.haupt-nav a:focus-visible, .brand:focus-visible, .btn-leicht:focus-visible { outline-color: #ffc861; }
+
+.thema-leiste { background: var(--b, var(--primary)); color: #fff; }
+.thema-leiste .innen { max-width: 1180px; margin: 0 auto; padding: .7rem 1.5rem 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .35rem 2rem; }
+.krume { font-size: .85rem; padding-bottom: .6rem; line-height: 1.5; }
+.krume a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 3px; }
+.krume a::after { content: '/'; display: inline-block; margin: 0 .5em; opacity: .6; }
+.krume span { font-weight: 600; }
+.reiter { display: flex; gap: .25rem; }
+.reiter a { display: flex; align-items: center; min-height: 44px; padding: .3rem 1rem; color: #fff; text-decoration: none; font-size: .92rem; border-radius: 5px 5px 0 0; }
+.reiter a:hover { background: rgba(255,255,255,.14); }
+.reiter a[aria-current] { background: var(--bg); color: var(--text); font-weight: 600; }
+.reiter a:focus-visible { outline: 2px solid #ffc861; outline-offset: -4px; }
+.hat-reiter .ansicht-schalter, .hat-reiter .kurz-erklaert, .hat-abschnitte .sprungmarken { display: none; }
+
+.band-mehr { display: none; }
+
+.abschnitte { position: sticky; top: var(--kopf-h); z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); font-size: .92rem; }
+.grafisch-an .abschnitte { display: none; }
+.abschnitte summary { list-style: none; cursor: pointer; max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; min-height: 46px; display: flex; align-items: center; gap: .7rem; }
+.abschnitte summary::-webkit-details-marker { display: none; }
+.abschnitte summary::after { content: ''; width: .5rem; height: .5rem; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); margin-left: auto; flex: none; }
+.abschnitte[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.abschnitte .nr { color: var(--b); font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+.abschnitte .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.abschnitte ol { list-style: none; position: absolute; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border-strong); max-height: 65vh; overflow: auto; padding: 0 max(1.5rem, calc((100% - 1180px) / 2 + 1.5rem)) .6rem; box-shadow: 0 14px 24px -14px rgba(22,35,43,.35); }
+.abschnitte li a { display: flex; align-items: center; min-height: 44px; padding: .35rem 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; line-height: 1.35; }
+.abschnitte li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.abschnitte li a[aria-current] { color: var(--b); font-weight: 700; }
+.abschnitte .fortschritt { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--b); transform: scaleX(0); transform-origin: 0 0; }
+.hat-abschnitte section[id] { scroll-margin-top: calc(var(--kopf-h) + 56px); }
+
+.mehr-zum-bereich { background: var(--ton); margin-top: 3.5rem; padding: 1.8rem 0 2rem; }
+.mehr-zum-bereich > * { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+.mehr-zum-bereich .titel { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--b); margin-bottom: .6rem; }
+.mehr-zum-bereich ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2rem; }
+.mehr-zum-bereich li a { display: block; padding: .8rem 0; border-top: 1px solid var(--b); color: var(--text); text-decoration: none; height: 100%; }
+.mehr-zum-bereich b { display: block; }
+.mehr-zum-bereich li a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.mehr-zum-bereich li span { font-size: .9rem; color: var(--text-muted); }
+
+@media (max-width: 899px) {
+  :root { --kopf-h: 0px; --leiste-h: calc(58px + env(safe-area-inset-bottom, 0px)); }
+  .site-header { position: relative; padding: .55rem 0; }
+  .site-header .container { flex-wrap: nowrap; padding: 0 1.1rem; }
+  .site-header .logo-mark { width: 30px; height: 30px; }
+  .site-header .brand { font-size: 1.12rem; margin-right: auto; }
+  .site-header .brand span { display: none; }
+  .btn-leicht { min-height: 38px; white-space: nowrap; }
+  /* Platz fuer die feste Leiste, in der Farbe der Fusszeile */
+  body.hat-nav > footer { padding-bottom: calc(1.6rem + var(--leiste-h)); }
+  .haupt-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; margin: 0; gap: 0; background: #fff;
+    border-top: 1px solid var(--border-strong); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .haupt-nav a { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 1px; height: 57px; padding: 0; color: var(--text-muted); font-size: .74rem; border: 0; border-top: 3px solid transparent; }
+  .haupt-nav a:hover { color: var(--primary); }
+  .haupt-nav a[aria-current] { color: var(--primary); border-top-color: var(--accent); }
+  .haupt-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .haupt-nav svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .haupt-nav a[aria-current] svg { stroke-width: 2.2; }
+
+  .thema-leiste .innen { padding: .55rem 1.1rem 0; }
+  .krume { width: 100%; padding-bottom: .3rem; }
+  .reiter { width: 100%; gap: .1rem; overflow-x: auto; scrollbar-width: none; }
+  .reiter a { padding: .3rem .7rem; white-space: nowrap; flex: none; }
+  .abschnitte summary { padding: 0 1.1rem; }
+  .abschnitte ol { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .mehr-zum-bereich > * { padding: 0 1.1rem; }
+
+  /* Hinweisband: der erste Satz bleibt stehen, der Rest klappt auf */
+  .disclaimer .container, .hinweis-band .container { display: flex; align-items: baseline; gap: .6rem; }
+  .band-kurz p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .band-mehr { display: block; margin-left: auto; flex: none; background: none; border: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; padding: .35rem 0; }
+  main { padding-top: 1.6rem; }
+}
+@media (max-width: 350px) { .site-header .btn-leicht { font-size: .74rem; padding: .3rem .5rem; } .site-header .brand { font-size: 1rem; } .site-header .container { gap: .4rem; } .reiter a { padding: .3rem .55rem; font-size: .86rem; } }
+@media print { .haupt-nav, .thema-leiste, .abschnitte { display: none; } }
 .disclaimer strong { font-weight: 600; }
 .site-footer {
   border-top: 1px solid var(--border); background: var(--bg-warm);
@@ -90,3 +177,7 @@ main:focus { outline: none; }
 /* Bereiche, die seitlich scrollen (breite Diagramme am Handy), sind per
    Tastatur erreichbar — kopf.js setzt tabindex, hier der sichtbare Fokus. */
 [data-scrollbar]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Auf Themenseiten sitzt das Hinweisband direkt unter den Reitern und
+   uebernimmt deren Hintergrund, damit der aktive Reiter anschliesst. */
+.hat-reiter .disclaimer, .hat-reiter .hinweis-band { background: var(--bg); border-bottom-color: var(--border); color: var(--text-muted); }

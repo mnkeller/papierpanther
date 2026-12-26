@@ -168,11 +168,11 @@
       ist die anonyme Zählung der Seitenaufrufe (Abschnitt 4).
     </p>
     <p>
-      Eine Ausnahme: Wenn Sie den Schalter „Einfache Sprache" oder „Text | Schaubild" benutzen
-      oder auf der Startseite Ihren Stadtbezirk wählen,
-      speichert Ihr Browser diese Auswahl im lokalen Speicher (<code>localStorage</code>)
-      Ihres Geräts, damit sie beim nächsten Besuch erhalten bleibt. Dieser Wert
-      verlässt Ihr Gerät nicht, wird an niemanden übertragen und dient
+      Eine Ausnahme: Wenn Sie den Schalter „Einfache Sprache" benutzen
+      oder auf der Seite „Vor Ort“ Ihren Stadtbezirk oder Ihre Adresse wählen,
+      speichert Ihr Browser die Spracheinstellung und den Stadtbezirk im lokalen Speicher (<code>localStorage</code>)
+      Ihres Geräts, damit sie beim nächsten Besuch erhalten bleiben. Diese Werte
+      verlassen Ihr Gerät nicht, werden an niemanden übertragen und dienen
       ausschließlich der von Ihnen selbst gewählten Funktion. Das ist nach
       § 25 Abs. 2 Nr. 2 TDDG ohne Einwilligung zulässig, da die Speicherung
       unbedingt erforderlich ist, um einen von Ihnen ausdrücklich gewünschten
@@ -194,15 +194,24 @@
       den Einstellungen Ihres Browsers jederzeit zurücknehmen.
     </p>
     <p>
-      <strong>Adresse auf der Startseite und bei „In meiner Nähe“.</strong> Auf der
-      Startseite können Sie eine Straße und Hausnummer eingeben, um Ihren
-      Stadtbezirk zu finden; auf der Liste aller Beratungen, um zu sehen, was im
-      Umkreis beraten wurde. Gemerkt wird auf der Startseite nur der
-      gefundene Stadtbezirk (siehe oben), nicht die Adresse. Die Adressliste wird dafür mit der Seite geladen, die
-      Suche und die Berechnung der Abstände laufen vollständig auf Ihrem Gerät.
-      Die Eingabe wird nicht übertragen, nicht gespeichert und steht nicht in
-      der Adresszeile; nach dem Schließen oder Neuladen der Seite ist sie
-      vergessen.
+      <strong>Adresse auf der Startseite, bei „Vor Ort“ und bei „In meiner Nähe“.</strong>
+      Hier können Sie eine Straße und Hausnummer eingeben, um zu sehen, was in
+      Ihrer Umgebung beraten, geplant oder gebaut wird. Die Adressliste wird
+      dafür mit der Seite geladen, die Suche und die Berechnung der Abstände
+      laufen vollständig auf Ihrem Gerät. Die gewählte Adresse wird nicht
+      übertragen und steht nicht in der Adresszeile. Dauerhaft gemerkt wird nur
+      der Stadtbezirk (siehe oben).
+      Gehen Sie mit Ihrer Adresse von einer Seite zur nächsten, etwa von „Vor
+      Ort“ zum Wärmeplan, legt Ihr Browser sie für diesen einen Schritt in den
+      Sitzungsspeicher (<code>sessionStorage</code>) des geöffneten Tabs. Die
+      nächste Seite liest sie und löscht sie dort sofort. Auch das ist nach
+      § 25 Abs. 2 Nr. 2 TDDG ohne Einwilligung zulässig.
+    </p>
+    <p>
+      <strong>Suche.</strong> Ein Suchwort steht auf der Seite „Suche“ hinter
+      dem Zeichen <code>#</code> in der Adresszeile, damit Sie das Ergebnis
+      als Lesezeichen speichern können. Diesen Teil der Adresse schickt Ihr
+      Browser nicht an den Server.
     </p>
 
     <h2>4. Zählung der Seitenaufrufe (GoatCounter)</h2>

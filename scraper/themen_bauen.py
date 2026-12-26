@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Baut die Kennzahlen fuer die Themen-Kacheln (Startseite und themen.html).
+Baut die Kennzahlen der Themenseiten fuer themen.html.
 
     python3 themen_bauen.py
 

@@ -73,6 +73,22 @@ def z_titel():
     return t["stand"], zeilen
 
 
+def z_themen():
+    stand = lade_js("portal.js", "PORTAL_DATEN")["stand"]
+    return stand, [f"{k['zahl']} {k['text']}" for k in lade_js("themen.js", "THEMEN_DATEN")]
+
+
+def z_ort():
+    o = lade("orte.json")["statistik"]
+    return lade_js("portal.js", "PORTAL_DATEN")["stand"], [f"{de(o['orte'])} Orte, über die beraten wurde"]
+
+
+def z_suche():
+    s = lade_js("suche.js", "SUCHE_DATEN")
+    return lade_js("portal.js", "PORTAL_DATEN")["stand"], [
+        f"{de(len(s['eintraege']))} Beratungen und {de(len(s['plaene']))} Bebauungspläne im Suchindex"]
+
+
 def z_start():
     f = lade("feed.json")
     st = f["statistik"]
@@ -278,7 +294,7 @@ def z_beteiligen():
 
 
 ZAHLEN = {
-    "index.html": z_titel, "beratungen.html": z_start, "antraege.html": z_antraege, "haushalt.html": z_haushalt, "hsk.html": z_hsk,
+    "index.html": z_titel, "themen.html": z_themen, "ort.html": z_ort, "rathaus.html": z_titel, "suche.html": z_suche, "beratungen.html": z_start, "antraege.html": z_antraege, "haushalt.html": z_haushalt, "hsk.html": z_hsk,
     "beteiligungen.html": z_beteiligungen, "klima.html": z_klima, "waerme.html": z_waerme,
     "wohnen.html": z_wohnen, "miete.html": z_miete, "plaene.html": z_plaene, "wege.html": z_wege,
     "mobilitaet.html": z_mobilitaet,
@@ -290,20 +306,53 @@ ZAHLEN = {
 # ---------------------------------------------------------------------------
 
 SEITEN = [
-    dict(href="index.html", titel="Startseite: das Wichtigste aus dem Rathaus",
-         worum="Titelseite mit vier Fragen: Was ist gerade los (Titelgeschichten der letzten Stadtratssitzung, "
-               "redaktionell ausgewählt und zu Geschichten gebündelt)? Was passiert in meinem Viertel? Worum geht es bei "
-               "den großen Themen? Was steht als Nächstes an?",
-         kann="Adresse oder Stadtbezirk wählen: nächster Termin des Bezirksausschusses, Bürgerversammlung, neueste "
-              "Themen im Bezirk, Wege zu Wärmeplan, 15 Minuten, Miete und Beteiligen; der Bezirk wird im Browser "
-              "gemerkt, die Adresse nicht. Karten zu den acht Kurz-erklärt-Seiten; nächste Sitzungen; Suche im Archiv. "
+    dict(href="index.html", titel="Startseite des Portals",
+         worum="Einstieg mit Suche, Stadtbild (jedes Licht ein Ort, über den beraten wurde), sechs Fragen mit direktem "
+               "Weg zur Antwort, den acht Kurz-erklärt-Seiten und dem Neuesten aus dem Stadtrat.",
+         kann="Eine Suche für alles: Adresse mit Hausnummer führt zu „Vor Ort“, jedes andere Wort zur Trefferliste. "
               "Alte Links mit Filtern (`?bezirk=`, `?q=` …) leiten auf beratungen.html weiter.",
-         grafik="Kein Schaubild; die Seite ist selbst die Übersicht.",
-         quellen="Auswahl der Titelgeschichten: `data/titelseite.json`, von Hand beim Daten-Update; alles andere aus "
-                 f"feed.json über `scraper/titelseite_bauen.py`. Lizenz der kuratierten Ratsdaten: {CC_BY_RAT}.",
+         grafik="Kein Schaubild; Stadtbild und kleine Diagramme kommen aus `data/portal.js`.",
+         quellen="Auswahl der Titelgeschichten: `data/titelseite.json`, von Hand beim Daten-Update; Stadtbild und Termine "
+                 f"über `scraper/portal_bauen.py`. Lizenz der kuratierten Ratsdaten: {CC_BY_RAT}. Karte: OpenStreetMap, ODbL.",
          vorsicht="Die Titelgeschichten fassen Vorlagen zusammen, keine Ergebnisse: wie abgestimmt wurde, steht erst im "
                   "Protokoll. Die Auswahl ist eine redaktionelle Gewichtung.",
          ideen="Titelgeschichten auch für Bezirksausschüsse; nach dem Protokoll ein „So ging es aus“."),
+    dict(href="themen.html", titel="Themen im Überblick",
+         worum="Vier Bereiche (Geld, Wohnen und Bauen, Energie und Klima, Unterwegs) mit allen Themenseiten, je einer "
+               "Kernzahl und den neuesten Beratungen dazu.",
+         kann="Sprung zum Bereich, von dort zur Kurzfassung oder zu allen Zahlen. Weitere Lebensbereiche ohne eigene "
+              "Themenseite führen zur gefilterten Liste der Beratungen.",
+         grafik="Kein Schaubild; die Seite ist selbst die Übersicht.",
+         quellen="Kernzahlen aus `data/themen.js`, Quellen stehen auf der jeweiligen Themenseite.",
+         vorsicht="Je Thema steht nur eine Zahl. Was sie bedeutet, erklärt die Themenseite.",
+         ideen="Je Bereich ein Beitrag mit einer Zahl und dem Link zur Kurzfassung."),
+    dict(href="ort.html", titel="Vor Ort: Karte und Adresse",
+         worum="Alles, was es zu einem Punkt in der Stadt gibt: Beratungen, Bebauungspläne, Wärmeplan, Baustellen, "
+               "Unfälle, Termine des Bezirksausschusses.",
+         kann="Adresse eingeben, Stadtbezirk wählen oder auf die Karte tippen. Vier Ebenen zum Ein- und Ausschalten. "
+              "Bezirk und Ort lassen sich verlinken (`#bezirk=IV`, `#ort=Harderstraße`), die Adresse nie.",
+         grafik="Kein Schaubild; die Karte ist der Kern der Seite.",
+         quellen="Orte und Grundkarte: OpenStreetMap, ODbL. Bebauungspläne: Bauleitpläne Bayern, CC BY-ND 4.0. Unfallatlas: "
+                 "dl-de/by-2-0. Baustellen: Stadt Ingolstadt, CC BY 4.0. Wärmeplan: siehe waerme.html.",
+         vorsicht="Umkreis ist Luftlinie. Nicht jede Beratung nennt einen Ort. Baustellen veralten nach 14 Tagen. "
+                  "Gebiete der Pläne sind auf etwa zehn Meter genau.",
+         ideen="Eine Straße, ihre Geschichte im Rat; die meistberatenen Orte des Jahres."),
+    dict(href="rathaus.html", titel="Rathaus: Sitzungen und Termine",
+         worum="Die Titelgeschichten der letzten Stadtratssitzung, die nächsten Sitzungen und die Wege zu Beratungen, "
+               "Anträgen und zum Mitreden.",
+         kann="Je Geschichte Kennzahlen, die zugehörigen Tagesordnungspunkte und die passende Kurz-erklärt-Seite.",
+         grafik="Kein Schaubild.",
+         quellen=f"Wie Startseite. Lizenz der kuratierten Ratsdaten: {CC_BY_RAT}.",
+         vorsicht="Termine können sich ändern, verbindlich ist der Sitzungskalender der Stadt.",
+         ideen="Vor jeder Sitzung: Das steht diese Woche an."),
+    dict(href="suche.html", titel="Suche über alles",
+         worum="Ein Feld für Themenseiten, Orte, Adressen, Beratungen und Bebauungspläne.",
+         kann="Treffer gruppiert nach Art, Link auf ein Ergebnis über `#q=`. Gesucht wird in Titeln und Ortsnamen; der "
+              "Volltext steckt in beratungen.html.",
+         grafik="Kein Schaubild.",
+         quellen="Index `data/suche.js` aus `scraper/portal_bauen.py`.",
+         vorsicht="Keine Treffer heißt nur: nicht im Titel oder Ortsnamen.",
+         ideen="Keine eigenen."),
     dict(href="beratungen.html", titel="Alle Beratungen aus Stadtrat und Bezirksausschüssen",
          worum="Jeder öffentliche Tagesordnungspunkt von Stadtrat, Ausschüssen, den zwölf Bezirksausschüssen und dem "
                "Bezirk Oberbayern in Klartext und Einfacher Sprache, sortiert nach Lebenslage, Stadtbezirk und Anlass. "
@@ -483,7 +532,7 @@ def main():
         "Einfacher Sprache, sortiert nach Betroffenheit.",
         "- Haltung: erklärt, bewertet nicht. Parteipolitisch neutral. Verbindlich ist immer das Originaldokument, "
         "jeder Eintrag verlinkt es.",
-        "- Jede Seite gibt es in Alltagssprache, Einfacher Sprache und als Schaubild (`#grafisch` an die Adresse hängen).",
+        "- Jede Seite gibt es in Alltagssprache und Einfacher Sprache, die Themenseiten auch als Schaubild (`#grafisch` an die Adresse hängen).",
         f"- Lizenzen: Code EUPL-1.2; eigene Texte CC BY 4.0; kuratierte Ratsdaten {CC_BY_RAT}. Fremddaten behalten "
         "ihre Lizenz (bei jeder Seite genannt). Name, Wortmarke und Maskottchen „PapierPanther“ sind nicht "
         "mitlizenziert.",

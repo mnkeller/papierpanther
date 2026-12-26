@@ -2,120 +2,65 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://mnkeller.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>Themen im Überblick — PapierPanther</title>
-<meta name="description" content="Haushalt, Sparplan, Unternehmen der Stadt, Klima, Miete, Anträge und Beteiligung in Ingolstadt – je eine Kernzahl und der Weg zur ausführlichen Seite.">
-<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://mnkeller.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Themen: Geld, Wohnen, Energie, Verkehr in Ingolstadt | PapierPanther</title>
+<meta name="description" content="Haushalt, Sparplan, Miete, Wärmeplan, Klima und Verkehr in Ingolstadt: Schritt für Schritt erklärt, mit allen Zahlen und Quellen.">
 <link rel="canonical" href="https://schanzer-papierpanther.de/themen.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PapierPanther Ingolstadt">
 <meta property="og:url" content="https://schanzer-papierpanther.de/themen.html">
-<meta property="og:title" content="Themen im Überblick — PapierPanther">
-<meta property="og:description" content="Haushalt, Sparplan, Unternehmen der Stadt, Klima, Miete, Anträge und Beteiligung in Ingolstadt – je eine Kernzahl und der Weg zur ausführlichen Seite.">
+<meta property="og:title" content="Themen: Geld, Wohnen, Energie, Verkehr in Ingolstadt | PapierPanther">
+<meta property="og:description" content="Haushalt, Sparplan, Miete, Wärmeplan, Klima und Verkehr in Ingolstadt: Schritt für Schritt erklärt, mit allen Zahlen und Quellen.">
 <meta property="og:image" content="https://schanzer-papierpanther.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Themen im Überblick — PapierPanther">
-<meta name="twitter:image" content="https://schanzer-papierpanther.de/vorschau.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#003e59">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003E59'/%3E%3Cg transform='translate%286 8%29 scale%281.3%29'%3E%3Cpath d='M12.6 15 L9 4.5 L18.2 10.4 Z' fill='%23fff'/%3E%3Cpath d='M27.4 15 L31 4.5 L21.8 10.4 Z' fill='%23fff'/%3E%3Cellipse cx='20' cy='21' rx='11.5' ry='11' fill='%23fff'/%3E%3Ccircle cx='16' cy='19.5' r='2' fill='%23003E59'/%3E%3Ccircle cx='24' cy='19.5' r='2' fill='%23003E59'/%3E%3Cpath d='M18.4 24.2l1.6 2.2 1.6-2.2z' fill='%23B00E2B'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="schrift/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schrift.css">
 <link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="portal.css">
 <style>
-  .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
-  .header-spacer { margin-left: auto; }
-  .btn-zurueck {
-    font-size: .82rem; font-weight: 600; text-decoration: none; color: #fff;
-    background: none; border: 1px solid rgba(255,255,255,.5); border-radius: 999px;
-    padding: .3rem .85rem;
-  }
-  .btn-zurueck:hover { background: rgba(255,255,255,.14); }
-
-  .disclaimer {
-    background: #fdf6e7; border-bottom: 1px solid #e8d9b0; color: #7d6320;
-    font-size: .74rem; padding: .5rem 0;
-  }
-  .disclaimer p { max-width: 680px; }
-
-  h1 {
-    font-family: var(--font-display); font-size: clamp(1.75rem, 4.5vw, 2.4rem);
-    font-weight: 700; letter-spacing: -.02em; margin-bottom: .5rem;
-    /* Ohne eigene Zeilenhoehe erbte die Ueberschrift 1.65 vom Fliesstext und
-       zerfiel in zwei weit auseinanderstehende Zeilen. */
-    line-height: 1.18; max-width: 30ch; text-wrap: balance;
-  }
-  .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.75rem; }
-  h2 {
-    font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
-    margin: 2.75rem 0 .6rem; letter-spacing: -.01em;
-  }
-  h3 {
-    font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
-    margin: 0 0 .4rem;
-  }
-  p { margin-bottom: 1rem; max-width: 68ch; }
-
-  /* ---------- Kontakt-Karten: Vertreter:innen ansprechen ---------- */
-  .kontakt-liste {
-    display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    margin: 1.25rem 0 1rem;
-  }
-  .kontakt-karte {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 1.25rem 1.35rem; display: flex; flex-direction: column;
-  }
-  .kontakt-karte h3 { color: var(--primary); }
-  .kontakt-karte p { font-size: .92rem; color: var(--text-muted); flex: 1; margin-bottom: .9rem; }
-  .kontakt-link {
-    display: inline-block; align-self: flex-start; font-size: .86rem; font-weight: 600;
-    text-decoration: none; color: var(--accent); border: 1px solid var(--accent);
-    border-radius: 6px; padding: .4rem .8rem;
-  }
-  .kontakt-link:hover { background: var(--accent); color: #fff; }
-  .kontakt-link::after { content: ' ↗'; opacity: .7; font-size: .9em; }
-
-  /* ---------- Projekt-Karten: Beteiligungsprojekte der Stadt ---------- */
-  .projekt-liste {
-    display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    margin: 1.25rem 0 1.5rem;
-  }
-  .projekt-karte {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 1.25rem 1.35rem; display: flex; flex-direction: column;
-  }
-  .projekt-karte p { font-size: .92rem; color: var(--text-muted); flex: 1; margin-bottom: .9rem; }
-  .projekt-link {
-    display: inline-block; align-self: flex-start; font-size: .86rem; font-weight: 600;
-    text-decoration: none; color: var(--primary); border: 1px solid var(--primary);
-    border-radius: 6px; padding: .4rem .8rem;
-  }
-  .projekt-link:hover { background: var(--primary); color: #fff; }
-  .projekt-link::after { content: ' ↗'; opacity: .7; font-size: .9em; }
-
-  .portal-cta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
-    background: var(--bg-warm); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 1.1rem 1.3rem; margin-bottom: 1rem;
-  }
-  .portal-cta p { margin: 0; flex: 1; min-width: 220px; font-size: .95rem; color: var(--text-muted); }
-  .btn-portal {
-    display: inline-block; flex: none; font-size: .88rem; font-weight: 600; text-decoration: none;
-    color: #fff; background: var(--primary); border-radius: 999px; padding: .55rem 1.2rem;
-  }
-  .btn-portal:hover { background: var(--primary-dark); }
-  .btn-portal::after { content: ' ↗'; opacity: .8; font-size: .9em; }
-
-  .themen-seite { padding: 2.4rem 0 3rem; }
-  .themen-seite h1 { font-family: var(--font-display); font-size: 2.1rem; color: var(--primary-dark); line-height: 1.2; }
-  .themen-seite .einleitung { color: var(--text-muted); margin: .6rem 0 1.6rem; max-width: 640px; }
-  .themen-seite .container { max-width: 1100px; }
-  .fuss { border-top: 1px solid var(--border); padding: 1.4rem 0 2.4rem; font-size: .85rem; color: var(--text-faint); }
-  .fuss a { color: var(--text-faint); margin-right: 1rem; }
+  .sprung { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: 1.6rem; list-style: none; }
+  .sprung a { display: flex; align-items: center; min-height: 52px; padding: .5rem 1rem; background: var(--b); color: #fff; text-decoration: none; font-weight: 600; border-radius: 6px; line-height: 1.25; }
+  .sprung a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .bereich { margin-top: 3rem; background: var(--ton); padding: 2.2rem 0 2.4rem; scroll-margin-top: var(--kopf-h); }
+  .bereich + .bereich { margin-top: 0; }
+  .bereich-kopf { max-width: 60ch; margin-bottom: 1.5rem; }
+  .bereich h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--b); letter-spacing: -.015em; }
+  .themen { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+  .thema { background: #fff; border-radius: 6px; padding: 1.2rem 1.3rem .7rem; display: flex; flex-direction: column; }
+  .thema h3 { font-size: 1.35rem; }
+  .thema .zahl { margin: .5rem 0 1rem; color: var(--text-muted); font-size: .94rem; line-height: 1.5; }
+  .thema .zahl b { display: block; font-family: var(--font-display); font-size: 1.75rem; color: var(--b); line-height: 1.2; }
+  .wege { margin-top: auto; list-style: none; }
+  .wege a { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 48px; padding: .4rem 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; line-height: 1.35; }
+  .wege a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wege .haupt { font-weight: 600; }
+  .wege svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--b); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .im-rat { margin-top: 1.4rem; }
+  .im-rat summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; color: var(--text); }
+  .im-rat summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .im-rat summary::before { content: '+'; width: 1.2em; font-size: 1.2em; line-height: 1; color: var(--b); display: inline-block; text-decoration: none; }
+  .im-rat details[open] summary::before { content: '\2212'; }
+  .im-rat .zeilen > li { border-color: rgba(22,35,43,.18); }
+  .im-rat .zeile span { color: var(--text-muted); }
+  .weitere { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 2rem; }
+  .weitere a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 48px; border-top: 1px solid var(--border-strong); color: var(--text); text-decoration: none; font-weight: 600; }
+  .weitere a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .weitere span { font-weight: 400; color: var(--text-faint); font-size: .88rem; }
+  @media (max-width: 699px) { .sprung { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bereich { margin-top: 2.2rem; padding: 1.6rem 0; }
+    .bereich-kopf { margin-bottom: 1rem; } .themen { gap: .7rem; } .thema { padding: 1rem 1.1rem .3rem; }
+    .thema h3 { font-size: 1.2rem; } .thema .zahl { margin: .2rem 0 .7rem; } .thema .zahl b { font-size: 1.45rem; }
+    .wege { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--border); }
+    .wege a { border-top: 0; font-size: .95rem; justify-content: flex-start; gap: .4rem; } .wege svg { width: 15px; height: 15px; } }
 </style>
 </head>
 <body>
+
 <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
 
 <header class="site-header">
@@ -133,20 +78,47 @@
   </div>
 </header>
 
-<main class="themen-seite" id="hauptinhalt">
+<div class="disclaimer" role="region" aria-label="Hinweis zu diesem Angebot">
   <div class="container">
-    <h1 id="t-h1">Themen im Überblick</h1>
-    <p class="einleitung" id="t-intro">Zu einigen Themen gibt es mehr als einzelne Tagesordnungspunkte: Zahlen, Rechner und Hintergründe. Hier finden Sie alle auf einen Blick.</p>
-    <div data-themen-kacheln></div>
+    <p id="disclaimer-text"><strong>Privates Projekt, kein Angebot der Stadt.</strong> Die Zusammenfassungen entstehen mit KI-Unterstützung und können Fehler enthalten. Verbindlich ist das verlinkte Original.</p>
   </div>
-</main>
-<footer class="fuss"><div class="container"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
-    <a href="barrierefreiheit.html">Barrierefreiheit</a></div></footer>
+</div>
 
-<script src="seiten/themen.js"></script>
-<script src="data/themen.js"></script>
-<script src="themen-kacheln.js" defer></script>
+<main id="hauptinhalt">
+  <div class="container seiten-kopf">
+    <h1 id="t-h1">Themen</h1>
+    <p id="t-intro"></p>
+    <ul class="sprung" id="sprung"></ul>
+  </div>
+  <div id="bereiche"></div>
+  <section class="abschnitt" aria-labelledby="weitere-h2">
+    <div class="container">
+      <div class="ab-kopf"><h2 id="weitere-h2"></h2><p id="weitere-p"></p></div>
+      <ul class="weitere" id="weitere"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="transparenz">
+  <div class="container">
+    <div class="footer-recht">
+      <a href="so-funktionierts.html" id="fuss-wie">So funktioniert’s</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="barrierefreiheit.html">Barrierefreiheit</a>
+      <a href="https://github.com/mnkeller/papierpanther" rel="noopener noreferrer" target="_blank">Quellcode<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+    </div>
+  </div>
+</footer>
+
+<noscript><p style="padding:1rem 1.5rem">Diese Seite braucht JavaScript. Die Originale stehen im <a href="https://www.ingolstadt.de/sessionnet/">Ratsinfoportal der Stadt Ingolstadt</a>.</p></noscript>
+
+<script src="data/portal.js" defer></script>
+<script src="data/themen.js" defer></script>
+<script src="seiten/hilfen.js" defer></script>
 <script src="kopf.js" defer></script>
-<script src="grafik/kern.js" defer></script>
+<script src="seiten/portal.js" defer></script>
+<script src="seiten/themen.js" defer></script>
+<script src="zaehler.js" defer></script>
 </body>
 </html>

@@ -1867,6 +1867,16 @@ if (!NETZ || !ORTE || !BEZ || !ADR || !window.pmtiles || !window.basemaps) {
   texteAnwenden();
   rechne();       // Liste sofort, die Karte zeichnet nach, sobald sie geladen ist
   baueKarte();
+  /* Von "Vor Ort" kommend: Adresse uebernehmen (seiten/portal.js, adresseUebergeben) */
+  try {
+    const v = JSON.parse(sessionStorage.getItem('papierpanther-adresse-uebergabe'));
+    sessionStorage.removeItem('papierpanther-adresse-uebergabe');
+    if (v && isFinite(v.lat) && isFinite(v.lon)) {
+      $('adresse').value = v.text;
+      setzeStart(v.lat, v.lon, v.text);
+      if (karte) karte.jumpTo({ center: [v.lon, v.lat], zoom: 14 });
+    }
+  } catch (err) { /* Storage kann gesperrt sein */ }
   window.WEGE_TEST = {   // fuer Pruefungen in der Vorschau
     setzeStart, rechne, zustand, PERSONEN, karte: () => karte, letztes: () => letztes, neu: () => neuErgebnis,
     grosseRad: (person, lat, lon, jederKnoten) => {

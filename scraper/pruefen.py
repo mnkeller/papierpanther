@@ -994,6 +994,32 @@ def p_abdeckung(roh, feed):
 
 # ------------------------------------------------------------------- Ablauf
 
+def p_portal(feed):
+    """Startseite, Themen, Vor Ort, Rathaus und Suche leben von data/portal.js
+    und data/suche.js. Zusicherungen:
+
+    - Beide Dateien passen zu feed.json, orte.json und den Themendaten.
+    - Jede Seite, die in kopf.js in der Navigation steht, gibt es, samt
+      "Kurz erklaert"-Seite, falls eine angegeben ist.
+    """
+    from portal_bauen import dateien
+    for name, erwartet in dateien(feed).items():
+        pfad = os.path.join(DATEN_VZ, name)
+        if not os.path.exists(pfad) or open(pfad, encoding="utf-8").read() != erwartet:
+            fehlt(f"data/{name} ist veraltet: python3 scraper/portal_bauen.py")
+    wurzel = os.path.dirname(DATEN_VZ)
+    kopf = open(os.path.join(wurzel, "kopf.js"), encoding="utf-8").read()
+    ziele = set(re.findall(r"href:\s*'([a-z0-9-]+\.html)'", kopf))
+    if len(ziele) < 10:
+        fehlt("kopf.js: Seitenliste nicht gefunden, p_portal prueft ins Leere")
+    for block in re.findall(r"\{[^{}]*href:\s*'[a-z0-9-]+\.html'[^{}]*\}", kopf):
+        if re.search(r"\bfaden:\s*\[", block):
+            ziele.add(re.search(r"href:\s*'([a-z0-9-]+)\.html'", block).group(1) + "-faden.html")
+    for ziel in sorted(ziele):
+        if not os.path.exists(os.path.join(wurzel, ziel)):
+            fehlt(f"kopf.js verlinkt {ziel}, die Seite gibt es nicht")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--streng", action="store_true",
@@ -1041,6 +1067,7 @@ def main():
     p_orte(feed)
     p_oberflaeche(feed)
     p_titelseite(feed)
+    p_portal(feed)
     gruende = p_abdeckung(roh, feed["eintraege"])
 
     print("Abdeckung aller Tagesordnungspunkte")

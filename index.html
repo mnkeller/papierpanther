@@ -2,200 +2,70 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Erzwingt technisch, was Datenschutz und Impressum versprechen: keine
-     Drittressourcen, kein Nachladen von fremden Servern. Deckt auch den Fall
-     ab, dass ein kuenftiger Datenfehler eine externe URL in href/src schleust
-     — 'self' laesst nur Ressourcen von dieser Seite selbst zu. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://mnkeller.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>PapierPanther — Schanzer Stadtpolitik. Mit einem Klick. Auf einen Blick.</title>
-<meta name="description" content="Was im Ingolstädter Rathaus gerade beraten wird, was in Ihrem Viertel ansteht und die großen Fragen der Stadtpolitik, verständlich erklärt.">
+<title>PapierPanther: Stadtpolitik in Ingolstadt, verständlich erklärt</title>
+<meta name="description" content="Was der Stadtrat in Ingolstadt entscheidet, was in Ihrer Straße geplant ist und was hinter Haushalt, Miete und Wärmeplan steckt.">
 <link rel="canonical" href="https://schanzer-papierpanther.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PapierPanther Ingolstadt">
 <meta property="og:url" content="https://schanzer-papierpanther.de/">
-<meta property="og:title" content="PapierPanther — Schanzer Stadtpolitik. Mit einem Klick. Auf einen Blick.">
-<meta property="og:description" content="Was im Ingolstädter Rathaus gerade beraten wird, was in Ihrem Viertel ansteht und die großen Fragen der Stadtpolitik, verständlich erklärt.">
+<meta property="og:title" content="PapierPanther: Stadtpolitik in Ingolstadt, verständlich erklärt">
+<meta property="og:description" content="Was der Stadtrat in Ingolstadt entscheidet, was in Ihrer Straße geplant ist und was hinter Haushalt, Miete und Wärmeplan steckt.">
 <meta property="og:image" content="https://schanzer-papierpanther.de/vorschau.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PapierPanther — Schanzer Stadtpolitik. Mit einem Klick. Auf einen Blick.">
-<meta name="twitter:description" content="Was im Ingolstädter Rathaus gerade beraten wird, was in Ihrem Viertel ansteht und die großen Fragen der Stadtpolitik, verständlich erklärt.">
-<meta name="twitter:image" content="https://schanzer-papierpanther.de/vorschau.png">
+<meta name="theme-color" content="#003e59">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003E59'/%3E%3Cg transform='translate%286 8%29 scale%281.3%29'%3E%3Cpath d='M12.6 15 L9 4.5 L18.2 10.4 Z' fill='%23fff'/%3E%3Cpath d='M27.4 15 L31 4.5 L21.8 10.4 Z' fill='%23fff'/%3E%3Cellipse cx='20' cy='21' rx='11.5' ry='11' fill='%23fff'/%3E%3Ccircle cx='16' cy='19.5' r='2' fill='%23003E59'/%3E%3Ccircle cx='24' cy='19.5' r='2' fill='%23003E59'/%3E%3Cpath d='M18.4 24.2l1.6 2.2 1.6-2.2z' fill='%23B00E2B'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="schrift/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schrift.css">
 <link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="portal.css">
 <style>
-  /* Startseite als Zeitungs-Titelseite (Dezember 2026). Gleiche Bildsprache
-     wie die Themenseiten: Linien statt Kaesten, Zahlenleiste mit Strich oben,
-     keine Schatten, keine Pillen, keine Rundungen (Designrunde 2026-10-26).
-     Die vollstaendige Liste mit allen Filtern steht auf beratungen.html. */
-  :root { --rand: 1.5rem; --linie-stark: var(--text); }
-  main { padding: 0; }
-  .container { max-width: 1120px; margin: 0 auto; padding: 0 var(--rand); }
-  .disclaimer { background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); color: var(--warn-tx); font-size: .76rem; padding: .45rem 0; }
-  .disclaimer a { color: inherit; }
-  button { font: inherit; }
-  .text-knopf {
-    background: none; border: 0; padding: 0; cursor: pointer; color: var(--primary-dark);
-    font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  /* Auftakt: die Stadt bei Nacht. Jedes Licht ist ein Ort, ueber den beraten
+     wurde, je groesser, desto oefter (data/portal.js, stadtbild). */
+  .auftakt { background: var(--nacht); color: #fff; }
+  .auftakt .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem 3rem; align-items: center; padding-top: 2.6rem; padding-bottom: 2.6rem; }
+  .auftakt h1 { font-size: clamp(2.05rem, 4.9vw, 3.6rem); letter-spacing: -.022em; line-height: 1.07; }
+  .auftakt .unter { color: #c3d6df; font-size: 1.08rem; margin: .9rem 0 1.5rem; max-width: 44ch; }
+  .auftakt .such-meldung { color: #c3d6df; }
+  .stadt { grid-column: 2; grid-row: 1 / span 2; }
+  .stadt a { display: block; color: inherit; text-decoration: none; border-radius: 6px; }
+  .stadt a:focus-visible { outline: 2px solid var(--licht); outline-offset: 4px; }
+  .stadt svg { display: block; width: 100%; height: auto; }
+  .stadt .bez { fill: #073d57; stroke: var(--nacht); stroke-width: 4; }
+  .stadt .bez.an { fill: #12587a; }
+  .stadt .wasser { fill: #3487a8; }
+  .stadt .licht { fill: var(--licht); }
+  .stadt .schein { fill: var(--licht); opacity: .13; }
+  .stadt p { font-size: .88rem; color: #c3d6df; margin-top: .5rem; }
+  .stadt p b { color: var(--licht); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .mein-bezirk { align-self: start; margin-top: 1rem; }
+  .mein-bezirk a { color: #fff; font-weight: 600; text-underline-offset: 3px; display: inline-flex; min-height: 44px; align-items: center; }
+
+  .antworten { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.4rem; }
+  .antworten a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; min-height: 64px; padding: .8rem 0; border-top: 1px solid var(--border-strong); color: var(--text); text-decoration: none; }
+  .antworten b { display: block; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+  .antworten span span { display: block; font-size: .88rem; color: var(--text-muted); }
+  .antworten a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .antworten svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .rat { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3.5rem; }
+  .rat h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+  .auf-macher { display: block; color: var(--text); text-decoration: none; }
+  .auf-macher h3 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); margin-bottom: .5rem; }
+  .auf-macher:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .auf-macher p { color: var(--text-muted); max-width: 62ch; }
+  .rat .zeilen { margin-top: 1.2rem; }
+
+  @media (max-width: 899px) {
+    .auftakt .container { display: block; padding-top: 1.7rem; padding-bottom: 1.4rem; }
+    .stadt { margin-top: 1.3rem; }
+    .mein-bezirk { margin-top: .4rem; }
+    .antworten, .rat { grid-template-columns: minmax(0, 1fr); }
   }
-
-  /* Abschnittskopf wie eine Zeitungsrubrik: dicker Strich, Rubrik klein */
-  .rubrik { border-top: 3px solid var(--linie-stark); padding-top: .55rem; margin-bottom: 1.4rem;
-    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .rubrik h2 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.2; }
-  .rubrik a { font-size: .88rem; font-weight: 600; color: var(--primary-dark); }
-
-  /* ---------- 1. Titel ---------- */
-  .titel { padding: 2rem 0 2.6rem; }
-  .dateline {
-    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-    border-top: 3px solid var(--linie-stark); border-bottom: 1px solid var(--linie-stark);
-    padding: .4rem 0; font-size: .8rem; color: var(--text-muted);
-  }
-  .dateline b { color: var(--accent); font-weight: 700; }
-  .titel h1 {
-    font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em;
-    font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.08; margin: 1.3rem 0 .6rem; max-width: 26ch; text-wrap: balance;
-  }
-  .titel .unter { color: var(--text-muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 1.8rem; }
-  .titel .unter strong { color: var(--text); font-weight: 600; }
-
-  .geschichten { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); border-top: 1px solid var(--border-strong); }
-  .geschichte { padding: 1.1rem 0 1.2rem; min-width: 0; }
-  .geschichte.gross { grid-row: span 3; padding-right: 2rem; }
-  .geschichte:not(.gross) { border-left: 1px solid var(--border-strong); padding-left: 1.6rem; }
-  .geschichte:not(.gross) + .geschichte:not(.gross) { border-top: 1px solid var(--border); }
-  .geschichte h2 {
-    font-family: var(--font-display); font-weight: 700; line-height: 1.18; letter-spacing: -.01em;
-    font-size: 1.2rem; margin-bottom: .4rem; text-wrap: balance;
-  }
-  .geschichte.gross h2 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); line-height: 1.12; margin-bottom: .7rem; }
-  .geschichte > p { color: var(--text-muted); font-size: .95rem; }
-  .geschichte.gross > p { font-size: 1.06rem; color: var(--text); }
-  .kennzahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--linie-stark); margin: 1.2rem 0 .3rem; overflow: hidden; }
-  .kennzahlen div { border-left: 1px solid var(--border); margin-left: -1px; padding: .6rem .9rem .7rem; font-size: .8rem; color: var(--text-faint); line-height: 1.35; }
-  .kennzahlen b { display: block; font-family: var(--font-display); font-size: 1.45rem; color: var(--text); line-height: 1.2; white-space: nowrap; }
-  .mehr-zeile { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin-top: .7rem; font-size: .86rem; }
-  .mehr-zeile a { font-weight: 600; color: var(--primary-dark); }
-  .punkte { list-style: none; margin-top: .6rem; }
-  .punkte[hidden] { display: none; }
-  .punkt { padding: .5rem 0; border-top: 1px solid var(--border); font-size: .9rem; }
-  .punkt summary { cursor: pointer; font-weight: 600; list-style: none; }
-  .punkt summary::-webkit-details-marker { display: none; }
-  .punkt summary::after { content: ' +'; color: var(--text-faint); font-weight: 400; }
-  .punkt details[open] summary::after { content: ' −'; }
-  .punkt details p { font-size: .86rem; color: var(--text-muted); margin: .35rem 0; }
-  .punkt details a { font-size: .8rem; }
-  .punkt .meta { display: block; font-size: .78rem; color: var(--text-faint); }
-  .ergebnis-hinweis { border-top: 1px solid var(--border-strong); padding-top: .7rem; font-size: .86rem; color: var(--text-muted); max-width: 80ch; }
-  .ergebnis-hinweis b { color: var(--text); }
-
-  /* ---------- 2. Ihr Viertel ---------- */
-  .viertel { padding: 0 0 2.8rem; }
-  .viertel-kopf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
-  .viertel .unter { color: var(--text-muted); max-width: 52ch; margin-bottom: 1.1rem; }
-  .such-reihe { position: relative; max-width: 30rem; }
-  .such-reihe input {
-    width: 100%; font: inherit; font-size: 1.05rem; padding: .7rem .85rem; color: var(--text);
-    background: #fff; border: 1px solid var(--linie-stark); border-radius: 2px;
-  }
-  .vorschlaege { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--linie-stark); border-top: 0; z-index: 5; list-style: none; }
-  .vorschlaege[hidden] { display: none; }
-  .vorschlaege button { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--border); padding: .45rem .85rem; cursor: pointer; color: var(--text); }
-  .vorschlaege button:hover, .vorschlaege button:focus-visible { background: var(--bg-warm); outline: none; }
-  .such-fehler { font-size: .84rem; color: var(--accent); margin-top: .4rem; }
-  .oder { font-size: .82rem; color: var(--text-faint); margin: 1.2rem 0 .3rem; }
-  .bez-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; max-width: 30rem; list-style: none; }
-  .bez-liste button {
-    width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border);
-    padding: .32rem 0; cursor: pointer; color: var(--text); font-size: .86rem;
-  }
-  .bez-liste button b { display: inline-block; min-width: 2.3em; font-family: var(--font-display); color: var(--text-faint); }
-  .bez-liste button:hover { color: var(--primary-dark); }
-  .bez-liste button[aria-pressed="true"] { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
-  .bez-liste button[aria-pressed="true"] b { color: var(--accent); }
-  .karte svg { width: 100%; height: auto; display: block; }
-  .karte path { fill: var(--bg-warm); stroke: var(--bg); stroke-width: 1.5; cursor: pointer; transition: fill .12s; }
-  .karte path:hover { fill: #e2ddd2; }
-  .karte path.an { fill: var(--accent); }
-  .karte text { font-family: var(--font-display); font-size: 13px; font-weight: 700; fill: var(--text-faint); pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
-  .karte text.an { fill: #fff; }
-  .karte-fuss { font-size: .72rem; color: var(--text-faint); margin-top: .3rem; }
-
-  .viertel-ergebnis { margin-top: 2rem; border-top: 2px solid var(--linie-stark); padding-top: 1rem; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .viertel-ergebnis[hidden] { display: none; }
-  .viertel-ergebnis:focus { outline: none; }
-  .viertel-ergebnis > div:first-child { padding-right: 2rem; }
-  .viertel-ergebnis > div + div { border-left: 1px solid var(--border-strong); padding-left: 1.6rem; }
-  .viertel-ergebnis h3 { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.2; margin-bottom: .8rem; }
-  .klein { font-size: .8rem; color: var(--text-faint); }
-  .zwischen { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 1.2rem 0 .2rem; }
-  .termin { display: grid; grid-template-columns: 4.2rem 1fr; gap: .9rem; padding: .7rem 0; border-top: 1px solid var(--border); }
-  .termin .tag { font-family: var(--font-display); color: var(--accent); line-height: 1.05; }
-  .termin .tag b { display: block; font-size: 2rem; }
-  .termin .tag span { font-size: .8rem; }
-  .termin p { font-size: .92rem; margin-bottom: .2rem; }
-  .termin a { font-size: .84rem; font-weight: 600; }
-  .zuletzt .punkte { margin: 0 0 .7rem; }
-  .alle-link { font-weight: 600; font-size: .9rem; }
-  .werkzeuge { list-style: none; }
-  .werkzeuge a { display: block; text-decoration: none; color: var(--text); padding: .6rem 0; border-top: 1px solid var(--border); }
-  .werkzeuge b { font-family: var(--font-display); font-size: 1.05rem; color: var(--primary-dark); }
-  .werkzeuge a:hover b { text-decoration: underline; }
-  .werkzeuge span { display: block; font-size: .82rem; color: var(--text-faint); }
-
-  /* ---------- 3. Die grossen Fragen: als Inhaltsverzeichnis ---------- */
-  .fragen { padding: 0 0 2.6rem; }
-  .fragen-liste { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
-  .frage { display: block; text-decoration: none; color: var(--text); padding: .85rem 0 .95rem; border-top: 1px solid var(--border); }
-  .frage .thema { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--f, var(--primary)); }
-  .frage h3 { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.22; margin: .15rem 0 .3rem; text-wrap: balance; }
-  .frage:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .frage .zahl-text { font-size: .86rem; color: var(--text-muted); line-height: 1.45; }
-  .frage .zahl { font-family: var(--font-display); font-size: 1rem; color: var(--text); }
-
-  /* ---------- 4. Termine und Archiv ---------- */
-  .unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3rem; padding-bottom: 3.2rem; }
-  .unten .klein { margin: -.8rem 0 .6rem; }
-  .termine { list-style: none; }
-  .termine li { display: grid; grid-template-columns: 4.8rem 1fr; gap: .6rem; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .9rem; }
-  .termine li b { font-family: var(--font-display); color: var(--accent); }
-  .archiv-suche { display: flex; margin: 0 0 .9rem; }
-  .archiv-suche input { flex: 1; min-width: 0; font: inherit; padding: .6rem .8rem; border: 1px solid var(--linie-stark); border-right: 0; border-radius: 2px 0 0 2px; background: #fff; }
-  .archiv-suche button { font-weight: 600; background: var(--text); color: #fff; border: 1px solid var(--text); border-radius: 0 2px 2px 0; padding: .6rem 1.1rem; cursor: pointer; }
-  .links-liste { list-style: none; font-size: .9rem; }
-  .links-liste li { border-top: 1px solid var(--border); padding: .45rem 0; }
-  .links-liste a { color: var(--primary-dark); font-weight: 600; }
-
-  /* ---------- Fusszeile ---------- */
-  .site-footer { padding: 2.5rem 0; }
-  .site-footer .container { display: block; }
-  .site-footer h2 { font-family: var(--font-display); font-size: 1rem; color: var(--text); margin-bottom: .6rem; }
-  .site-footer p { max-width: 68ch; margin-bottom: .8rem; }
-  .footer-recht { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); display: flex; gap: 1.25rem; flex-wrap: wrap; }
-  .footer-dank { margin-top: 1.25rem; font-size: .82rem; color: var(--text-faint); }
-
-  @media (max-width: 860px) {
-    .geschichten, .viertel-kopf, .viertel-ergebnis, .unten, .fragen-liste { grid-template-columns: minmax(0, 1fr); }
-    .geschichte.gross { grid-row: auto; padding-right: 0; }
-    .geschichte:not(.gross) { border-left: 0; padding-left: 0; border-top: 1px solid var(--border-strong); }
-    .viertel-ergebnis > div:first-child { padding-right: 0; }
-    .viertel-ergebnis > div + div { border-left: 0; padding-left: 0; margin-top: 1.4rem; }
-    .karte { max-width: 26rem; }
-    .unten > section + section { margin-top: 2rem; }
-  }
-  @media (max-width: 560px) {
-    :root { --rand: 1.1rem; }
-    .karte { display: none; }   /* auf dem Handy reicht die Liste, die Karte wiederholt sie nur */
-    .kennzahlen b { font-size: 1.15rem; }
-    .kennzahlen div { padding: .55rem .6rem .6rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { .karte path { transition: none; } }
 </style>
 </head>
 <body>
@@ -219,111 +89,84 @@
 
 <div class="disclaimer" role="region" aria-label="Hinweis zu diesem Angebot">
   <div class="container">
-    <p id="disclaimer-text"><strong>Privates Projekt, kein Angebot der Stadt.</strong> Die Zusammenfassungen entstehen mit KI-Unterstützung und können Fehler enthalten – verbindlich ist das verlinkte Original. <a href="#transparenz">Mehr dazu</a></p>
+    <p id="disclaimer-text"><strong>Privates Projekt, kein Angebot der Stadt.</strong> Die Zusammenfassungen entstehen mit KI-Unterstützung und können Fehler enthalten. Verbindlich ist das verlinkte Original.</p>
   </div>
 </div>
 
 <main id="hauptinhalt">
-
-  <!-- 1. Das Wichtigste aus der letzten Sitzung: Auswahl in data/titelseite.json -->
-  <section class="titel" aria-labelledby="titel-h1">
+  <section class="auftakt" aria-labelledby="start-h1">
     <div class="container">
-      <p class="dateline"><span id="titel-kicker"></span><span id="titel-stand"></span></p>
-      <h1 id="titel-h1">Was im Ingolstädter Rathaus gerade beraten wird</h1>
-      <p class="unter" id="titel-unter"></p>
-      <div class="geschichten" id="geschichten"></div>
-      <p class="ergebnis-hinweis" id="ergebnis-hinweis"></p>
-    </div>
-  </section>
-
-  <!-- 2. Ihr Viertel: Adresse, Liste oder Karte -->
-  <section class="viertel" aria-labelledby="viertel-h2">
-    <div class="container">
-      <div class="rubrik"><h2 id="viertel-h2">Was passiert in Ihrem Viertel?</h2></div>
-      <div class="viertel-kopf">
-        <div>
-          <p class="unter" id="viertel-unter"></p>
-          <div class="such-reihe">
-            <label class="sr-only" for="adresse" id="adresse-label">Ihre Straße und Hausnummer</label>
-            <input id="adresse" type="search" autocomplete="off" placeholder="z. B. Theresienstraße 22">
-            <ul class="vorschlaege" id="vorschlaege" hidden></ul>
+      <div>
+        <h1 id="start-h1">Was Ingolstadt entscheidet und was das für Sie bedeutet</h1>
+        <p class="unter" id="start-unter"></p>
+        <form class="such" id="such" role="search" action="beratungen.html" method="get">
+          <div class="such-feld">
+            <label class="sr-only" for="start-q" id="start-label">Adresse, Thema oder Stichwort</label>
+            <input type="search" id="start-q" name="q" placeholder="Straße, Thema oder Stichwort">
+            <button type="submit" aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.9 4.9"/></svg></button>
           </div>
-          <p class="such-fehler" id="such-fehler" hidden aria-live="polite"></p>
-          <p class="oder" id="oder">oder Stadtbezirk wählen</p>
-          <ul class="bez-liste" id="bez-liste" aria-labelledby="oder"></ul>
-        </div>
-        <div class="karte">
-          <svg id="bez-karte" aria-hidden="true"></svg>
-          <p class="karte-fuss" id="karte-fuss">Die zwölf Stadtbezirke. Ein Klick wählt einen aus.</p>
-        </div>
+        </form>
       </div>
-      <div class="viertel-ergebnis" id="viertel-ergebnis" hidden tabindex="-1"></div>
+      <div class="stadt">
+        <a href="ort.html" id="stadt-link">
+          <svg id="stadtbild" aria-hidden="true"></svg>
+          <p id="stadt-text"></p>
+        </a>
+      </div>
+      <div class="mein-bezirk" id="mein-bezirk"></div>
     </div>
   </section>
 
-  <!-- 3. Die grossen Fragen: die Kurz-erklaert-Seiten -->
-  <section class="fragen" aria-labelledby="fragen-h2">
+  <section class="abschnitt" aria-labelledby="antworten-h2">
     <div class="container">
-      <div class="rubrik">
-        <h2 id="fragen-h2">Die großen Fragen, kurz erklärt</h2>
-        <a href="themen.html" id="fragen-alle">Alle Themen mit Zahlen</a>
-      </div>
-      <ul class="fragen-liste" id="fragen"></ul>
+      <div class="ab-kopf"><h2 id="antworten-h2"></h2></div>
+      <ul class="antworten" id="antworten"></ul>
     </div>
   </section>
 
-  <!-- 4. Naechste Sitzungen und Archiv -->
-  <div class="container unten">
-    <section aria-labelledby="termine-h2">
-      <div class="rubrik"><h2 id="termine-h2">Als Nächstes im Rathaus</h2></div>
-      <p class="klein" id="termine-unter">Die Sitzungen sind öffentlich. Jede und jeder darf zuhören.</p>
-      <ul class="termine" id="termine"></ul>
-    </section>
-    <section aria-labelledby="archiv-h2">
-      <div class="rubrik"><h2 id="archiv-h2">Alles nachschlagen</h2></div>
-      <p class="klein" id="archiv-zahl"></p>
-      <form class="archiv-suche" action="beratungen.html" method="get" role="search">
-        <label class="sr-only" for="archiv-q" id="archiv-label">In allen Beratungen suchen</label>
-        <input type="search" id="archiv-q" name="q" placeholder="z. B. Radweg, Kita, Piuspark">
-        <button type="submit" id="archiv-knopf">Suchen</button>
-      </form>
-      <ul class="links-liste" id="archiv-links">
-        <li><a href="beratungen.html">Alle Beratungen mit Filtern</a></li>
-        <li><a href="antraege.html">Anträge der Fraktionen</a></li>
-        <li><a href="plaene.html">Bebauungspläne</a></li>
-        <li><a href="beteiligen.html">So reden Sie mit</a></li>
-      </ul>
-    </section>
-  </div>
+  <section class="abschnitt" aria-labelledby="faeden-h2">
+    <div class="container">
+      <div class="ab-kopf"><h2 id="faeden-h2"></h2><a class="mehr" href="themen.html" id="faeden-mehr"></a><p id="faeden-p"></p></div>
+      <ul class="faden-karten wischen" id="faeden"></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="rat-h2">
+    <div class="container">
+      <div class="ab-kopf"><h2 id="rat-h2"></h2><a class="mehr" href="rathaus.html" id="rat-mehr"></a></div>
+      <div class="rat">
+        <div id="rat-themen"></div>
+        <div><h3 id="termine-h3"></h3><div id="termine"></div></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer" id="transparenz">
   <div class="container">
-    <h2 id="footer-h2">Wie das hier funktioniert</h2>
+    <h2 id="footer-h2"></h2>
     <p id="footer-p1"></p>
     <p id="footer-p2"></p>
-    <p id="footer-p3"></p>
-    <p id="footer-p4"></p>
-    <p class="footer-dank" id="footer-dank"></p>
+    <p id="footer-dank"></p>
     <div class="footer-recht">
+      <a href="so-funktionierts.html" id="fuss-wie">So funktioniert’s</a>
       <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html" id="footer-link-datenschutz">Datenschutz</a>
+      <a href="datenschutz.html">Datenschutz</a>
       <a href="barrierefreiheit.html">Barrierefreiheit</a>
-      <a href="https://github.com/mnkeller/papierpanther" rel="noopener noreferrer" target="_blank" id="footer-link-quellcode">Quellcode<span class="sr-only"> (öffnet in neuem Tab)</span></a>
-      <a href="https://www.ingolstadt.de/Rathaus/Aktuelles/Newsletter/" rel="noopener noreferrer" target="_blank">Offizieller Newsletter der Stadt<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+      <a href="https://github.com/mnkeller/papierpanther" rel="noopener noreferrer" target="_blank">Quellcode<span class="sr-only"> (öffnet in neuem Tab)</span></a>
     </div>
   </div>
 </footer>
 
-<!-- Kleine Datendateien statt der ganzen feed.js (mehrere MB):
-     data/titelseite.js baut scraper/titelseite_bauen.py bei jedem Update. -->
+<noscript><p style="padding:1rem 1.5rem">Diese Seite braucht JavaScript. Die Originale stehen im <a href="https://www.ingolstadt.de/sessionnet/">Ratsinfoportal der Stadt Ingolstadt</a>.</p></noscript>
+
 <script src="seiten/start-weiter.js"></script>
-<script src="data/titelseite.js"></script>
-<script src="data/themen.js"></script>
-<script src="data/bezirke.js"></script>
-<script src="seiten/hilfen.js"></script>
-<script src="seiten/start.js?v=2026-12-14b"></script>
+<script src="data/portal.js" defer></script>
+<script src="data/titelseite.js" defer></script>
+<script src="seiten/hilfen.js" defer></script>
 <script src="kopf.js" defer></script>
+<script src="seiten/portal.js" defer></script>
+<script src="seiten/start.js" defer></script>
 <script src="zaehler.js" defer></script>
 </body>
 </html>

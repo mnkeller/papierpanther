@@ -4,7 +4,6 @@
   :root {
     --e1: #14505c; --e2: #2f7080; --e3: #6ba0ac; --e4: #a9c7ce;
     --a1: #96551f; --a4: #ddb989;
-    --kopf-h: 64px;
   }
   .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
   .hinweis-band {

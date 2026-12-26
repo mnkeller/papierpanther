@@ -43,18 +43,21 @@ Beratungswege laufender Vorlagen. Alles Ältere kommt aus `scraper/.cache/`.
 ## Aufbau
 
 ```
-index.html            Startseite: Titelgeschichten, Ihr Viertel, die großen Fragen, Termine
+index.html            Startseite: Suche, Stadtbild, Fragen mit direktem Weg zur Antwort, Kurz erklärt, Neues aus dem Rat
+themen.html           Themen in vier Bereichen mit je einer Kernzahl
+ort.html              Vor Ort: Karte und alles zu einer Adresse, einem Ort oder einem Bezirk
+rathaus.html          Titelgeschichten, nächste Sitzungen, Wege zu Beratungen, Anträgen, Mitreden
+suche.html            eine Suche über Themen, Orte, Adressen, Beratungen und Pläne
 beratungen.html       alle Einträge mit Filtern, Suche und „In meiner Nähe“ (bis 12/2026 die Startseite)
-basis.css             Farben, Schriften, Kopf- und Fußzeile für alle Seiten
+basis.css             Farben, Schriften, Kopf- und Fußzeile, Navigation für alle Seiten
+portal.css            Bausteine der fünf Portalseiten (Suche, Zeilen, Termine, Karten); seiten/portal.js gehört dazu
 themenseite.css       Bausteine der Zahlen-Themenseiten (Legende, Kacheln, Quellen)
 seiten/               das Skript jeder Seite (seiten/start.js gehört zu index.html, seiten/beratungen.js zu beratungen.html)
 seiten/hilfen.js      gemeinsame Hilfsfunktionen (esc, zahl, datum, el, svgEl), lädt vor dem Seitenskript
 *-faden.html          „Kurz erklärt“: Kurzfassung einer Themenseite in Schritten, mit einem Diagramm, das sich beim Scrollen umbaut
 faden.css             Stil der „Kurz erklärt“-Seiten
 seiten/faden.js       Baustein dazu (Bühne, Bewegung, Einfache Sprache); seiten/<thema>-faden.js liefert Schritte und Texte
-themen.html           Themen im Überblick (Kacheln mit je einer Kernzahl)
-kopf.js               gemeinsame Kopfzeile aller Seiten (Start · Themen · So funktioniert's)
-themen-kacheln.js     zeichnet die Themen-Kacheln aus data/themen.js
+kopf.js               Navigation aller Seiten und die Liste aller Themenseiten (WEGE, BEREICHE, SEITEN)
 impressum.html        Impressum (§ 5 DDG)
 datenschutz.html      Datenschutzerklärung
 barrierefreiheit.html Erklärung zur Barrierefreiheit (Selbstprüfung)
@@ -66,9 +69,11 @@ scraper/
                             (+ data/niederschriften.json)
   feed_bauen.py       Rohdaten + Kuration           -> data/feed.json + feed.js
   orte_bauen.py       Orte der Einträge, Unfälle, Baustellen -> data/orte.js, unfaelle.js, baustellen.js
+  portal_bauen.py     Stadtbild, kleine Diagramme, Termine, Suchindex -> data/portal.js, suche.js
+  wasser_bauen.py     Gewässer fürs Stadtbild aus der Grundkarte (selten) -> data/wasser.json
   anker_setzen.py     Titel-Anker in kuration.json prüfen und reparieren
   pruefen.py          Zusagen der Seite nachrechnen (Exit-Code)
-  themen_bauen.py     Kennzahlen für die Themen-Kacheln -> data/themen.js
+  themen_bauen.py     Kennzahlen für themen.html -> data/themen.js
   inhalte_bauen.py    Inhaltskatalog aller Seiten mit Zahlen -> INHALTE.md
   beteiligungen_bauen.py  prüft data/beteiligungen.json -> data/beteiligungen.js
   plangebiete_holen.py  Umgriffe der Bebauungspläne (Land) -> data/plangebiete.js
@@ -143,21 +148,49 @@ stehen in [KURATION.md](KURATION.md).
 Hintergrund zur Datenlage, zum Beratungsstand und zu den offenen Fragen:
 [PROTOTYP-INGOLSTADT.md](PROTOTYP-INGOLSTADT.md).
 
-### Startseite (`index.html`)
+### Aufbau des Portals
 
-Die Startseite ist eine Titelseite, keine Liste. Sie lädt nicht die ganze
-`feed.js` (mehrere MB), sondern `data/titelseite.js` (rund 90 KB), die
-`scraper/titelseite_bauen.py` am Ende von `feed_bauen.py` mitbaut:
+Fünf Wege stehen auf jeder Seite, am Handy als feste Leiste unten, ab 900 px
+Breite in der Kopfzeile:
+
+| Weg | beantwortet | Seite |
+|---|---|---|
+| Start | Was gibt es hier? | `index.html` |
+| Themen | Was steht im Haushalt, im Mietspiegel, im Wärmeplan? | `themen.html` und alle Themenseiten |
+| Vor Ort | Was betrifft meine Adresse? | `ort.html` |
+| Rathaus | Was wird beraten, wann ist die nächste Sitzung? | `rathaus.html`, `beratungen.html`, `antraege.html`, `beteiligen.html` |
+| Suche | Wo steht etwas zu …? | `suche.html` |
+
+`kopf.js` baut daraus Navigation, Brotkrumen und je Themenseite die Reiter
+„Kurz erklärt | Zahlen und Details | Schaubild“, dazu auf langen Seiten eine
+klebende Abschnittsleiste aus den `<h2>` der Seite.
+
+**Neue Themenseite aufnehmen:** eine Zeile in `SEITEN` in `kopf.js` (Bereich,
+Name in beiden Sprachen, Suchworte, `faden`, falls es eine Kurzfassung gibt),
+eine Kennzahl in `scraper/themen_bauen.py`, ein Eintrag in
+`scraper/inhalte_bauen.py`. Navigation, Themenseite, Suche und Querverweise
+ziehen sich den Rest daraus. Ein neues kleines Diagramm für die Startseite
+kommt in `portal_bauen.py` (`kleine_diagramme`) und `seiten/portal.js`
+(`kleinesDiagramm`).
+
+Die Portalseiten laden nicht die ganze `feed.js` (mehrere MB), sondern
+`data/portal.js` (rund 35 KB) und erst bei einer Suche `data/suche.js`
+(rund 385 KB, gepackt etwa 110 KB). Beide baut `portal_bauen.py`; es läuft am
+Ende von `feed_bauen.py` und `orte_bauen.py` mit. Nach Änderungen an Haushalt,
+Sparplan, Klima, Wärme, Miete, Wohnen, Mobilität oder Beteiligungen von Hand
+starten. `pruefen.py` (`p_portal`) bricht ab, wenn die Dateien veraltet sind
+oder `kopf.js` auf eine fehlende Seite zeigt.
 
 - **Titelgeschichten:** drei bis vier Geschichten aus der letzten Stadtratssitzung.
   Die Auswahl steht von Hand in `data/titelseite.json` (Sitzungskennung, Titel,
   Teaser, Einfache Sprache, Kennzahlen, die zugehörigen `refs`, optional die
-  passende Kurz-erklärt-Seite). Mehrere Tagesordnungspunkte zu einem Thema
-  werden eine Geschichte. Regeln in `KURATION.md`, Abschnitt „Titelseite“.
-- **Ihr Viertel:** Adresse (Punkt-in-Polygon auf `data/bezirke.js`) oder
-  Bezirksknopf; zeigt nächsten BZA-Termin, Bürgerversammlung, die vier neuesten
-  Themen. Gemerkt wird nur der Bezirk (`localStorage`), nicht die Adresse.
-- **Die großen Fragen:** die acht Kurz-erklärt-Seiten mit Kennzahl aus `data/themen.js`.
+  passende Kurz-erklärt-Seite). `titelseite_bauen.py` macht daraus
+  `data/titelseite.js`. Regeln in `KURATION.md`, Abschnitt „Titelseite“.
+- **Adresse:** bleibt im Browser. Von Seite zu Seite wandert sie einmalig über
+  `sessionStorage` (`PP.adresseUebergeben`), dauerhaft gemerkt wird nur der
+  Bezirk (`localStorage`). In die Webadresse dürfen Bezirk und Ort, nie die Adresse.
+- **Links:** `ort.html#bezirk=IV`, `ort.html#ort=Harderstraße`,
+  `suche.html#q=Kita`, `beratungen.html?ref=<Schlüssel>` für einen einzelnen Eintrag.
 
 `seiten/start-weiter.js` leitet alte Links mit Filtern (`index.html?bezirk=IV`,
 `?q=`, `#filter` …) auf `beratungen.html` weiter. `pruefen.py` (`p_titelseite`)
@@ -166,33 +199,22 @@ warnt, sobald eine neuere Stadtratssitzung im Feed steht als die gezeigte.
 
 ```bash
 cd scraper && python3 titelseite_bauen.py   # nach Änderungen an data/titelseite.json
-```
-
-### Navigation und Themen-Kacheln
-
-Alle Seiten laden `kopf.js`, das die Navigation in die Kopfzeile setzt; neue
-Themenseiten dort in `THEMEN` eintragen (und in `scraper/themen_bauen.py`,
-falls sie eine Kachel bekommen). Die Kacheln auf
-`themen.html` zeigen je eine Zahl aus den Datendateien der Themenseiten:
-
-```bash
-cd scraper && python3 themen_bauen.py && python3 inhalte_bauen.py   # nach jedem Daten-Update
+cd scraper && python3 themen_bauen.py && python3 portal_bauen.py && python3 inhalte_bauen.py   # nach jedem Daten-Update
 ```
 
 `inhalte_bauen.py` schreibt [INHALTE.md](INHALTE.md): je Seite Kernaussage,
 Zahlen mit Stand, Quellen, Lizenz, Fallstricke und Ideen für Posts, dazu
 kommende Sitzungen und die zuletzt entschiedenen Punkte. Der Katalog ist für
 Arbeit außerhalb des Repos gedacht (Social Media, Vorträge) und lässt sich in
-andere Projekte kopieren. Die Texte je Seite stehen im Skript (`SEITEN`); bei
-einer neuen Themenseite dort einen Eintrag und eine Zahlenfunktion ergänzen.
+andere Projekte kopieren. Die Texte je Seite stehen im Skript (`SEITEN`).
 
 ### Grafische Fassung (`grafik/`)
 
-Jede Themenseite und `beratungen.html` hat unter der Hauptüberschrift den Schalter
-„Text | Schaubild“. Bei „Schaubild“ blendet `grafik/kern.js` den Inhalt aus und lädt erst jetzt die
+Jede Themenseite und `beratungen.html` hat oben den Reiter
+„Schaubild“. Bei „Schaubild“ blendet `grafik/kern.js` den Inhalt aus und lädt erst jetzt die
 Szenen aus `grafik/<name>.js`, dazu `vendor/d3/` und `data/grafik.js`. Welche
 Seite welche Szenen zeigt, steht oben in `grafik/kern.js` (`SEITEN`). Die Wahl
-bleibt gespeichert; `#grafisch` in der Adresse öffnet eine Seite direkt grafisch.
+steht als `#grafisch` in der Adresse und gilt nur für diese Seite.
 
 ```bash
 python3 scraper/grafik_bauen.py      # nach jedem Daten-Update, nach themen_bauen.py

@@ -62,6 +62,7 @@
   var ORTE = window.ORTE && window.ORTE.orte ? window.ORTE : null;
   var ortGewaehlt = null;
   var ketteGewaehlt = '';
+  var refGewaehlt = '';   // ein einzelner Eintrag (?ref=...), Ziel der Suche und der Portalseiten
   var naehe = null;
   var naeheRadius = 500;
   var naeheTreffer = {};
@@ -524,10 +525,15 @@
        "ebene=alle" schaltet den Bezirk Oberbayern dazu. */
     if (p.getAll('ebene').indexOf('alle') !== -1) aktiv.ebene = daten.achsen.ebene.slice();
     else if (!aktiv.ebene.length) aktiv.ebene = ebeneStandard();
-    var q = p.get('q');
+    /* Von der Suchseite kommt das Suchwort hinter "#": den Teil schickt der Browser nicht an den Server */
+    var q = p.get('q'), ausHash = /^#q=(.+)$/.exec(location.hash);
+    if (ausHash) { try { q = decodeURIComponent(ausHash[1]); } catch (err) { /* kaputter Link */ } }
     if (q) { suchbegriff = q.trim().toLowerCase(); document.getElementById('suche').value = q; }
     /* Ort und Vorgangskette duerfen in die Adresse (ein Ortsname ist nichts
        Persoenliches), die Adresse der Nähe-Suche nicht. */
+    /* Einzelner Eintrag: Ziel der Suche und der Listen auf den anderen Seiten */
+    var ref = p.get('ref');
+    if (ref && daten.eintraege.some(function (e) { return e.ref === ref; })) { refGewaehlt = ref; return; }
     var kette = p.get('kette');
     if (kette && kettenIndex[kette]) ketteGewaehlt = kette;
     var ortName = p.get('ort');
@@ -541,6 +547,7 @@
   function urlSchreiben() {
     if (!window.history || !history.replaceState) return;
     var teile = [];
+    if (refGewaehlt) return;   // die Adresse des einzelnen Eintrags stehen lassen
     ACHSEN.forEach(function (a) {
       if (a.key === 'ebene') {
         /* Voreinstellung steht nicht in der Adresse, alles zusammen als "alle" */
@@ -556,7 +563,7 @@
     if (q) teile.push('q=' + encodeURIComponent(q));
     if (ketteGewaehlt) teile.push('kette=' + encodeURIComponent(ketteGewaehlt));
     else if (ortGewaehlt !== null) teile.push('ort=' + encodeURIComponent(ORTE.orte[ortGewaehlt][1]));
-    var neu = location.pathname + (teile.length ? '?' + teile.join('&') : '') + location.hash;
+    var neu = location.pathname + (teile.length ? '?' + teile.join('&') : '') + (/^#q=/.test(location.hash) ? '' : location.hash);
     try { history.replaceState(null, '', neu); } catch (err) { /* file:// o. ae. */ }
   }
 
@@ -1048,6 +1055,7 @@
 
   /* Eine der drei Ansichten waehlen; die anderen beiden enden damit. */
   function ansicht(art, wert) {
+    refGewaehlt = '';
     ortGewaehlt = art === 'ort' ? wert : null;
     ketteGewaehlt = art === 'kette' ? wert : '';
     naehe = art === 'naehe' ? wert : null;
@@ -1096,8 +1104,16 @@
        Fokus auf seiner Ueberschrift, soll er dort bleiben. */
     var hatteFokus = kopf.contains(document.activeElement);
     kopf.textContent = '';
-    if (!ketteGewaehlt && ortGewaehlt === null && !naehe) { kopf.hidden = true; return; }
+    document.body.classList.toggle('einzeln', !!refGewaehlt);
+    if (!refGewaehlt && !ketteGewaehlt && ortGewaehlt === null && !naehe) { kopf.hidden = true; return; }
     kopf.hidden = false;
+    if (refGewaehlt) {
+      var alle = el('button', 'einzeln-zurueck', leicht ? 'Alle Themen zeigen' : 'Alle Beratungen zeigen');
+      alle.type = 'button';
+      alle.addEventListener('click', function () { ansicht('', null); });
+      kopf.appendChild(alle);
+      return;
+    }
     var h2, endeText = txt('ansichtZurueck');
     if (ketteGewaehlt) {
       h2 = el('h2', null, txt('ketteKopf').replace('{n}', kettenIndex[ketteGewaehlt].length));
@@ -1529,11 +1545,13 @@
   function zeichne() {
     /* Eine Vorgangskette zeigt alle ihre Punkte, unabhaengig von den Filtern,
        aelteste zuerst. */
-    var alleTreffer = ketteGewaehlt
+    var alleTreffer = refGewaehlt
+      ? daten.eintraege.filter(function (e) { return e.ref === refGewaehlt; })
+      : ketteGewaehlt
       ? kettenIndex[ketteGewaehlt].slice().sort(function (a, b) { return a.datum < b.datum ? -1 : 1; })
       : daten.eintraege.filter(passt);
     var einBezirk = aktiv.bezirk.filter(function (b) { return bezirkNr(b); }).length === 1;
-    var ortsAnsicht = !!ketteGewaehlt || ortGewaehlt !== null || !!naehe;
+    var ortsAnsicht = !!refGewaehlt || !!ketteGewaehlt || ortGewaehlt !== null || !!naehe;
     /* In den Ortsansichten zaehlen auch die Punkte, von denen es nur den Titel
        gibt: bei den Bezirksausschuessen sind das die meisten. */
     var zeigeTitel = mitTiteln === null ? (einBezirk || ortsAnsicht) : mitTiteln;
@@ -1561,7 +1579,8 @@
             ? treffer.length + ' Einträge passen zu Ihrer Wahl.'
             : treffer.length + ' Einträge passen zu Ihrer Auswahl');
 
-    if (titelAnzahl) {
+    if (refGewaehlt) document.getElementById('feed-count').textContent = leicht ? 'Ein einzelnes Thema' : 'Einzelne Beratung';
+    if (titelAnzahl && !refGewaehlt) {
       var um = el('button', 'titel-umschalter',
         zeigeTitel ? txt('titelVerbergen') : txt('titelZeigen').replace('{n}', titelAnzahl));
       um.type = 'button';

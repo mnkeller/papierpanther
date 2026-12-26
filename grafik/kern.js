@@ -4,8 +4,11 @@
    blendet den Inhalt der Seite aus und zeigt stattdessen interaktive Grafiken
    mit denselben Daten. Der Schalter bleibt in beiden Fassungen sichtbar. Die
    Grafiken und ihre Daten werden erst beim ersten Umschalten geladen, damit die
-   normale Seite nicht langsamer wird. Die Wahl bleibt für alle Seiten gespeichert;
-   „#grafisch“ in der Adresse öffnet die Seite direkt grafisch.
+   normale Seite nicht langsamer wird. „#grafisch“ in der Adresse öffnet die Seite
+   direkt grafisch. Bis Dezember 2026 blieb die Wahl für alle Seiten gespeichert;
+   seit die Reiter der Themenseiten direkt auf eine Ansicht verlinken, öffnet
+   jeder Link das, was draufsteht. Auf Seiten mit Reitern (kopf.js) ist der
+   Schalter ausgeblendet und wird von dort bedient.
 
    Jede Szene liegt in grafik/<name>.js und meldet sich mit GRAFIK.szene({...}).
    Sie bekommt eine Bühne mit Detailkarte und dem PapierPanther als Erzähler. */
@@ -14,7 +17,6 @@
 
   var SEITEN = {
     'beratungen.html': ['start', 'orte', 'themen'],
-    'themen.html': ['themen'],
     'antraege.html': ['antraege'],
     'haushalt.html': ['haushalt'],
     'hsk.html': ['sparplan'],
@@ -281,13 +283,18 @@
     }
   }
 
-  function an(speichern) {
+  // Ansicht in der Adresse mitführen, damit Teilen und Zurück funktionieren
+  function adresse(hash) {
+    if (location.hash && location.hash !== '#grafisch') return;
+    try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { /* file:// */ }
+  }
+  function an() {
     if (aktiv) return;
     aktiv = true;
     btn.setAttribute('aria-pressed', 'true'); btnText.setAttribute('aria-pressed', 'false');
     document.body.classList.add('grafisch-an');
     setzeSchalter(true);
-    if (speichern) try { localStorage.setItem(KEY, '1'); } catch (e) { /* Storage kann gesperrt sein */ }
+    adresse('#grafisch');
     if (!bereich) {
       bereich = document.createElement('div'); bereich.className = 'grafik'; bereich.id = 'grafik';
       bereich.innerHTML = '<p class="gf-laden">Grafiken werden geladen …</p>';
@@ -298,7 +305,7 @@
       liste.forEach(function (id) { var d = szenen[id]; if (d && d.angehalten && d.weiter) { d.weiter(); d.angehalten = false; } });
     }
   }
-  function aus(speichern) {
+  function aus() {
     if (!aktiv) return;
     aktiv = false;
     btn.setAttribute('aria-pressed', 'false'); btnText.setAttribute('aria-pressed', 'true');
@@ -306,15 +313,13 @@
     setzeSchalter(false);
     if (bereich) bereich.hidden = true;
     liste.forEach(function (id) { var d = szenen[id]; if (d && d.pause) { d.pause(); d.angehalten = true; } });
-    if (speichern) try { localStorage.setItem(KEY, '0'); } catch (e) { /* Storage kann gesperrt sein */ }
+    adresse('');
   }
-  btn.addEventListener('click', function () { if (!aktiv) { an(true); window.scrollTo(0, 0); } });
-  btnText.addEventListener('click', function () { if (aktiv) { aus(true); window.scrollTo(0, 0); } });
+  btn.addEventListener('click', function () { if (!aktiv) { an(); window.scrollTo(0, 0); } });
+  btnText.addEventListener('click', function () { if (aktiv) { aus(); window.scrollTo(0, 0); } });
   // Einfache Sprache gibt es nur als Text: Wer sie wählt, verlässt die grafische Fassung
-  btnLeicht.addEventListener('click', function () { if (aktiv) aus(true); });
+  btnLeicht.addEventListener('click', function () { if (aktiv) aus(); });
 
-  var gespeichert = false;
-  try { gespeichert = localStorage.getItem(KEY) === '1'; } catch (e) { /* Storage kann gesperrt sein */ }
-  if (location.hash === '#grafisch' || /[?&]ansicht=grafisch\b/.test(location.search)) an(true);
-  else if (gespeichert && btnLeicht.getAttribute('aria-pressed') !== 'true') an(false);
+  try { localStorage.removeItem(KEY); } catch (e) { /* Storage kann gesperrt sein */ }   // frühere Merkfunktion
+  if (location.hash === '#grafisch' || /[?&]ansicht=grafisch\b/.test(location.search)) an();
 })();
