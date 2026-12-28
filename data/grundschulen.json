@@ -1,0 +1,28 @@
+{
+ "_hinweis": "Von Hand gepflegt: alle Schulen mit Grundschulklassen, die die Stadt Ingolstadt nennt (ingolstadt.de/schulen, dazu die beiden Grund- und Mittelschulen dort), Adressen aus den Schulwegplaenen 2026 der Stadt. Foerderschulen sind nicht dabei. scraper/wege_bauen.py gleicht nach Lage ab: Kennt OpenStreetMap im Umkreis von 200 m eine Grundschule, bleibt deren Eintrag und bekommt den Namen von hier; sonst kommt die Schule neu dazu (Kennung „schule:…“). Grundschulen aus OpenStreetMap ohne Gegenstueck hier fallen weg. Die Lage kommt aus wege-adressen (© OpenStreetMap-Mitwirkende), nur wo die Hausnummer dort fehlt aus lat/lon.",
+ "stand": "2026-12-28",
+ "quelle": "https://www.ingolstadt.de/schulen",
+ "schulen": [
+  {"id": "schanz", "name": "Grundschule Auf der Schanz", "strasse": "Auf der Schanz", "nr": "28", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1813.1&Ext=PDF"},
+  {"id": "haunwoehr", "name": "Grundschule Haunwöhr (zurzeit im Schulzentrum Südwest)", "strasse": "Maximilianstraße", "nr": "25a", "lat": 48.74414, "lon": 11.4228, "bis": "voraussichtlich 1. Quartal 2027", "notiz": "Schulhaus Habsburgerstraße 15 wird saniert, Fertigstellung laut Hochbauamt voraussichtlich 1. Quartal 2027. Danach Name, Adresse (Habsburgerstraße 15) und diese Notiz ändern. Lage: Hausnummer 25 nebenan.", "quelle2": "https://www.ingolstadt.de/Rathaus/Planen-Bauen/Kommunaler-Hochbau/Grundschule-Haunw%C3%B6hr-Sanierung-und-Erweiterung.php?object=tx,3052.262.1&NavID=2789.570", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1807.1&Ext=PDF"},
+  {"id": "irgertsheim", "name": "Grundschule Irgertsheim", "strasse": "Fröbelstraße", "nr": "4", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1814.1&Ext=PDF"},
+  {"id": "lessing", "name": "Grundschule Gotthold-Ephraim-Lessing", "strasse": "Lessingstraße", "nr": "50", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1800.1&Ext=PDF"},
+  {"id": "muenchener", "name": "Grundschule an der Münchener Straße", "strasse": "Münchener Straße", "nr": "65", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1804.1&Ext=PDF"},
+  {"id": "pestalozzi", "name": "Grundschule an der Pestalozzistraße", "strasse": "Pestalozzistraße", "nr": "1", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1820.1&Ext=PDF"},
+  {"id": "wilhelm-ernst", "name": "Wilhelm-Ernst-Grundschule", "strasse": "Feselenstraße", "nr": "42", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1802.1&Ext=PDF"},
+  {"id": "kolumbus", "name": "Christoph-Kolumbus-Grundschule", "strasse": "Ungernederstraße", "nr": "11", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1817.1&Ext=PDF"},
+  {"id": "unsernherrn", "name": "Grundschule Unsernherrn", "strasse": "Münchener Straße", "nr": "255", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1805.1&Ext=PDF"},
+  {"id": "etting", "name": "Grundschule Etting", "strasse": "Florian-Geyer-Straße", "nr": "4", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1818.1&Ext=PDF"},
+  {"id": "gerolfing", "name": "Grundschule Gerolfing", "strasse": "Wolfsgartenstraße", "nr": "2", "lat": 48.75145, "lon": 11.34227, "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1815.1&Ext=PDF"},
+  {"id": "mailing", "name": "Grundschule Mailing", "strasse": "Regensburger Straße", "nr": "250", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1801.1&Ext=PDF"},
+  {"id": "ringsee", "name": "Grundschule Ringsee", "strasse": "Geisenfelder Straße", "nr": "48", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1803.1&Ext=PDF"},
+  {"id": "zuchering", "name": "Grundschule Zuchering", "strasse": "Seeweg", "nr": "7", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1806.1&Ext=PDF"},
+  {"id": "friedrichshofen", "name": "Grund- und Mittelschule Friedrichshofen", "strasse": "Jurastraße", "nr": "2", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1816.1&Ext=PDF"},
+  {"id": "oberhaunstadt", "name": "Grund- und Mittelschule Oberhaunstadt", "strasse": "Bernd-Rosemeyer-Straße", "nr": "1", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1819.1&Ext=PDF"},
+  {"id": "sis", "name": "Swiss International School (privat)", "strasse": "Stinnesstraße", "nr": "1", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1812.1&Ext=PDF"},
+  {"id": "montessori", "name": "Montessorischule Ingolstadt (privat)", "strasse": "Johann-Michael-Sailer-Straße", "nr": "7", "quelle": "https://www.ingolstadt.de/loadDocument.phtml?FID=3052.1811.1&Ext=PDF"}
+ ],
+ "fehlt_absichtlich": [
+  {"name": "Grundschule Hundszell, Kirchstraße 36", "grund": "Außenstelle von Haunwöhr, laut Seite der Schule nur bis 2022 genutzt; steht nicht in der Liste der Stadt."}
+ ]
+}

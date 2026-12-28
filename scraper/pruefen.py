@@ -289,6 +289,13 @@ def p_wege():
     for k in pflicht:
         if zahl.get(k, 0) < 5:
             fehlt(f"wege-orte: nur {zahl.get(k, 0)} Orte der Kategorie {k}")
+    # Grundschulen: genau die amtliche Liste, siehe data/grundschulen.json
+    with open(os.path.join(DATEN_VZ, "grundschulen.json"), encoding="utf-8") as f:
+        soll = {s["name"] for s in json.load(f)["schulen"]}
+    gs = [k["id"] for k in orte["kategorien"]].index("grundschule")
+    ist = [o[1] for o in orte["orte"] if o[0] == gs]
+    if sorted(ist) != sorted(soll):
+        fehlt(f"wege-orte: Grundschulen weichen von grundschulen.json ab: {sorted(soll ^ set(ist))}")
     nrs = {int(f["properties"]["beznr"]) for f in bezirke["features"]}
     if nrs != set(range(1, 13)):
         fehlt(f"bezirke: Bezirksnummern {sorted(nrs)}, erwartet 1 bis 12")

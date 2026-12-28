@@ -4,7 +4,7 @@ Baut die Daten fuer die Erreichbarkeitskarte „Deine 15 Minuten“ (Plan: WEGE-
 
     python3 scraper/wege_bauen.py          # Abrufe aus dem Cache, wenn vorhanden
     python3 scraper/wege_bauen.py --neu    # OpenStreetMap und Bezirke frisch holen
-    python3 scraper/wege_bauen.py --nur-praxen   # nur data/hausaerzte.json neu einrechnen, ohne Netz
+    python3 scraper/wege_bauen.py --nur-ergaenzungen   # nur hausaerzte.json und grundschulen.json neu einrechnen, ohne Netz
 
 Quellen (alles in scraper/.cache/wege/ gepuffert, 1,2 s Pause je Abruf):
 - OpenStreetMap ueber Overpass, Gemeindeschluessel 09161000: Fusswegenetz,
@@ -70,6 +70,8 @@ OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
 PERSONEN_DATEI = os.path.join(DATEN, 'wege-personen.json')
 MASSNAHMEN_DATEI = os.path.join(DATEN, 'wege-massnahmen.json')
 HAUSAERZTE_DATEI = os.path.join(DATEN, 'hausaerzte.json')   # fehlende Praxen, von Hand gepflegt
+SCHULEN_DATEI = os.path.join(DATEN, 'grundschulen.json')    # amtliche Liste der Grundschulen, von Hand gepflegt
+ERGAENZT = ('hausarzt', 'grundschule')                      # Kategorien aus diesen beiden Dateien
 GRENZE_S = 60 * 60         # weiter wird nicht gerechnet
 UNERREICHBAR = 255
 KEIN_ORT = 65535
@@ -1027,10 +1029,7 @@ def praxen_ergaenzen(raster, orte, adressen):
             o = dict(o, kat=KAT_NR[neu_kat[o['osm']]])
         aus.append(o)
     osm = [xy(o['lat'], o['lon']) for o in aus if o['kat'] == KAT_NR['hausarzt']]
-    lage = {}
-    for name, nummern, lat, lon in adressen['strassen']:
-        for nr, a, b in zip(nummern.split('|'), itertools.accumulate(lat), itertools.accumulate(lon)):
-            lage[(name, nr)] = (a / 1e5, b / 1e5)
+    lage = lage_je_adresse(adressen)
     neu = 0
     for p in ha['praxen']:
         ort = lage.get((p['strasse'], p['nr'])) or (p.get('lat'), p.get('lon'))
@@ -1040,16 +1039,57 @@ def praxen_ergaenzen(raster, orte, adressen):
         if any(math.hypot(x - ox, y - oy) < 30 for ox, oy in osm):
             print('Praxis inzwischen in OpenStreetMap:', p['name'])
             continue
-        knoten = sorted(raster.einstieg(x, y, 300).items(), key=lambda kv: kv[1])
-        if not knoten:
-            raise SystemExit('hausaerzte.json: kein Weg in 300 m um ' + p['name'])
-        aus.append({'kat': KAT_NR['hausarzt'], 'name': sauberer_name(p['name']), 'lat': round(ort[0], 5),
-                    'lon': round(ort[1], 5), 'merkmale': 0, 'knoten': [k for k, _ in knoten],
-                    'abstand': [round(d) for _, d in knoten], 'oeffnungszeiten': '', 'osm': 'praxis:' + p['id']})
+        aus.append(ort_von_hand(raster, 'hausarzt', p, ort, 'praxis:'))
         neu += 1
     aus.sort(key=lambda o: (o['kat'], o['lat'], o['lon']))
     print('Hausarztpraxen: %d aus OpenStreetMap, %d ergaenzt' % (len(osm), neu))
     return aus
+
+
+def schulen_abgleichen(raster, orte, adressen):
+    """Grundschulen nach der amtlichen Liste in data/grundschulen.json.
+
+    Abgleich nach Lage, weil sich Kennungen und Namen in OpenStreetMap aendern: Der naechste Eintrag im
+    Umkreis von 200 m bleibt (er haengt mit dem ganzen Schulhof am Netz) und bekommt den amtlichen Namen."""
+    with open(SCHULEN_DATEI, encoding='utf-8') as f:
+        schulen = json.load(f)['schulen']
+    nr = KAT_NR['grundschule']
+    aus = [o for o in orte if o['kat'] != nr]
+    osm = [o for o in orte if o['kat'] == nr and not o['osm'].startswith('schule:')]
+    lage, neu = lage_je_adresse(adressen), 0
+    for p in schulen:
+        ort = lage.get((p['strasse'], p['nr'])) or (p.get('lat'), p.get('lon'))
+        if ort[0] is None:
+            raise SystemExit('grundschulen.json: keine Lage fuer %s, %s %s' % (p['name'], p['strasse'], p['nr']))
+        x, y = xy(*ort)
+        nah = sorted(((math.hypot(x - a, y - b), i) for i, (a, b) in enumerate(xy(o['lat'], o['lon']) for o in osm)))
+        if nah and nah[0][0] <= 200:
+            aus.append(dict(osm.pop(nah[0][1]), name=sauberer_name(p['name'])))
+        else:
+            aus.append(ort_von_hand(raster, 'grundschule', p, ort, 'schule:'))
+            neu += 1
+    for o in osm:
+        print('Grundschule nicht in der amtlichen Liste, weggelassen:', o['name'], o['osm'])
+    aus.sort(key=lambda o: (o['kat'], o['lat'], o['lon']))
+    print('Grundschulen: %d aus OpenStreetMap, %d ergaenzt' % (len(schulen) - neu, neu))
+    return aus
+
+
+def lage_je_adresse(adressen):
+    lage = {}
+    for name, nummern, lat, lon in adressen['strassen']:
+        for nr, a, b in zip(nummern.split('|'), itertools.accumulate(lat), itertools.accumulate(lon)):
+            lage[(name, nr)] = (a / 1e5, b / 1e5)
+    return lage
+
+
+def ort_von_hand(raster, kat, p, ort, vorsatz):
+    knoten = sorted(raster.einstieg(*xy(*ort), 300).items(), key=lambda kv: kv[1])
+    if not knoten:
+        raise SystemExit('Ergaenzungen: kein Weg in 300 m um ' + p['name'])
+    return {'kat': KAT_NR[kat], 'name': sauberer_name(p['name']), 'lat': round(ort[0], 5), 'lon': round(ort[1], 5),
+            'merkmale': 0, 'knoten': [k for k, _ in knoten], 'abstand': [round(d) for _, d in knoten],
+            'oeffnungszeiten': '', 'osm': vorsatz + p['id']}
 
 
 def brunnen_der_stadt(raster, orte):
@@ -1102,12 +1142,13 @@ def orte_ausgabe(orte, grosse):
         'erzeugt_von': 'scraper/wege_bauen.py', 'erzeugt_am': date.today().isoformat(),
         'quelle': ('© OpenStreetMap-Mitwirkende, ODbL 1.0 (openstreetmap.org/copyright); Trinkwasserbrunnen '
                    'zusaetzlich: Stadt Ingolstadt, CC BY 4.0 (osm-Feld „stadt:…“); fehlende Hausarztpraxen: '
-                   'data/hausaerzte.json, von Hand (osm-Feld „praxis:…“)'),
+                   'data/hausaerzte.json, von Hand (osm-Feld „praxis:…“); Grundschulen nach der Liste der Stadt: '
+                   'data/grundschulen.json (Namen; fehlende mit osm-Feld „schule:…“)'),
         'format': ('orte: [kategorie, name, lat, lon, merkmale, knoten, abstand, oeffnungszeiten, osm]. '
                    'merkmale: Bits 1 Flaeche, 2 Oeffnungszeiten bekannt, 4 rollstuhlgerecht, 8 nicht rollstuhlgerecht. '
                    'knoten: Einstiegsknoten in WEGE_NETZ (Flaechen ueber ihren Rand angebunden), '
                    'abstand: Meter vom Ort bis zum jeweiligen Knoten. lat/lon: Punkt bzw. Mitte der Flaeche. '
-                   'osm: Kennung in OpenStreetMap (n/w/r + Nummer) oder stadt:<id> fuer Brunnen der Stadt oder praxis:<id> aus hausaerzte.json. '
+                   'osm: Kennung in OpenStreetMap (n/w/r + Nummer) oder stadt:<id> fuer Brunnen der Stadt oder praxis:<id> aus hausaerzte.json oder schule:<id> aus grundschulen.json. '
                    'grosse_ziele: [name, lat, lon, knoten, abstand, osm]. '
                    'Praxen ohne Fachrichtung in OSM zaehlen als Hausarzt.'),
         'kategorien': [{'id': k, 'name': n, 'anzahl': anzahl[i]} for i, (k, n) in enumerate(KATEGORIEN)],
@@ -1702,10 +1743,10 @@ def bezirkstabelle(bezirke, zellen, ergebnis, personen):
                   + ' '.join('%10.0f%%' % x for x in anteile))
 
 
-def nur_praxen():
-    """Nur data/hausaerzte.json neu einrechnen: Netz, uebrige Orte und Zensus kommen aus den fertigen Dateien.
+def nur_ergaenzungen():
+    """Nur hausaerzte.json und grundschulen.json neu einrechnen: Netz, uebrige Orte und Zensus kommen aus den fertigen Dateien.
 
-    Laeuft ohne Netz. Alles ausser den Hausaerzten bleibt, wie es ist; ueber das wacht der Vergleich unten.
+    Laeuft ohne Netz. Alles ausser diesen beiden Kategorien bleibt, wie es ist; ueber das wacht der Vergleich unten.
     """
     def alt(name):
         with open(os.path.join(DATEN, name + '.json'), encoding='utf-8') as f:
@@ -1715,7 +1756,7 @@ def nur_praxen():
     vorher = [dict(zip(felder, o)) for o in a_orte['orte']]
     netz = netz_aus_datei()
     raster = Kantenraster(netz, einrast_masken(netz, personen))
-    orte = praxen_ergaenzen(raster, vorher, adressen)
+    orte = schulen_abgleichen(raster, praxen_ergaenzen(raster, vorher, adressen), adressen)
     platz = {(o['kat'], o['osm']): i for i, o in enumerate(orte)}
     neuer_index = [platz.get((o['kat'], o['osm']), KEIN_ORT) for o in vorher]
     zellen = []
@@ -1735,23 +1776,25 @@ def nur_praxen():
     for pid in personen['reihe']:
         datei_alt = alt('wege-zellen-' + pid)
         kats = datei_alt['kategorien']
-        if 'hausarzt' in kats:
+        neu_kats = [k for k in ERGAENZT if k in kats]
+        if neu_kats:
             g = gewichte(typen, bank, personen['personen'][pid], personen['allgemein'])
             einstieg = einstiege(raster, zellen, g)
-            # Probe: Die Apotheken muessen dasselbe ergeben wie beim letzten vollen Lauf.
-            probe = [minuten(x[0]) for x in rechne(orte, 'apotheke', g, einstieg)]
+            # Probe: Eine unveraenderte Kategorie muss dasselbe ergeben wie beim letzten vollen Lauf.
+            pk = 'apotheke' if 'apotheke' in kats else 'baecker'
+            probe = [minuten(x[0]) for x in rechne(orte, pk, g, einstieg)]
             # Die Datei haelt gerundete Meter, deshalb darf eine Zelle von tausend um eine Minute abweichen.
-            anders = [abs(a - b) for a, b in zip(probe, base64.b64decode(kats['apotheke']['n1'])) if a != b]
-            print('Probe %-11s Apotheken: %d von %d Zellen anders, hoechstens %d Min'
-                  % (pid, len(anders), len(zellen), max(anders, default=0)))
+            anders = [abs(a - b) for a, b in zip(probe, base64.b64decode(kats[pk]['n1'])) if a != b]
+            print('Probe %-11s %s: %d von %d Zellen anders, hoechstens %d Min'
+                  % (pid, pk, len(anders), len(zellen), max(anders, default=0)))
             if len(anders) > len(zellen) / 1000 or max(anders, default=0) > 1:
                 raise SystemExit('Probe nicht bestanden: Netz und Zellen stammen nicht aus demselben Lauf')
         for k, w in kats.items():
-            if k != 'hausarzt':
+            if k not in ERGAENZT:
                 for feld in ('ort1', 'ort2'):
                     w[feld] = u16(KEIN_ORT if i == KEIN_ORT else neuer_index[i] for i in zahlen16(w[feld]))
-        if 'hausarzt' in kats:
-            kats['hausarzt'] = person_ausgabe(pid, {'hausarzt': rechne(orte, 'hausarzt', g, einstieg)}, personen)['kategorien']['hausarzt']
+        for k in neu_kats:
+            kats[k] = person_ausgabe(pid, {k: rechne(orte, k, g, einstieg)}, personen)['kategorien'][k]
         fertig[pid] = datei_alt
     neu = orte_ausgabe(orte, a_orte['grosse_ziele'])
     neu['erzeugt_am'] = a_orte['erzeugt_am']   # Stand der OpenStreetMap-Daten
@@ -1777,8 +1820,8 @@ def nur_praxen():
 
 
 def main():
-    if '--nur-praxen' in sys.argv:
-        return nur_praxen()
+    if '--nur-ergaenzungen' in sys.argv:
+        return nur_ergaenzungen()
     t0 = time.time()
     personen = lade_personen()
     with open(MASSNAHMEN_DATEI, encoding='utf-8') as f:
@@ -1792,7 +1835,7 @@ def main():
     orte = orte_bauen(raster)
     grosse = grosse_ziele_bauen(raster)
     adressen = adressen_bauen()
-    orte = praxen_ergaenzen(raster, orte, adressen)
+    orte = schulen_abgleichen(raster, praxen_ergaenzen(raster, orte, adressen), adressen)
     zellen = zensus_lesen(bezirke)
     ergebnis, wirkung = personen_rechnen(netz, raster, orte, zellen, personen, massnahmen_roh['massnahmen'])
 

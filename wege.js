@@ -1030,6 +1030,10 @@ function detailZeile({ kat, a }) {
     was.textContent = kat === 'hausarzt'
       ? t('In ' + min + ' Minuten ist von hier keine Hausarztpraxis zu erreichen, die wir kennen. Unsere Liste der Praxen ist nicht vollständig.',
         'Wir kennen hier keinen Haus-Arzt in der Nähe. Manche Praxen fehlen auf der Karte.')
+      : kat === 'grundschule'
+      ? t('In ' + min + ' Minuten ist von hier keine Grundschule zu erreichen.', 'Hier ist keine Grund-Schule in der Nähe.') +
+        (r.bez && +r.bez.beznr === 5 ? t(' Die Grundschule Haunwöhr ist während der Sanierung im Schulzentrum Südwest untergebracht.',
+          ' Die Grundschule Haunwöhr wird gerade umgebaut. Die Kinder gehen so lange in das Schul-Zentrum Südwest.') : '')
       : t('In ' + min + ' Minuten ist von hier kein Eintrag dieser Art zu erreichen. Orte, die in OpenStreetMap fehlen, kennt die Karte nicht.',
         'Das ist hier nicht in der Nähe. Manche Orte fehlen auf der Karte.');
     if (kat !== 'trinkwasser') {
@@ -1131,7 +1135,7 @@ function zeigeBlick(blick) {
 const geladen = {};
 // Zellen verweisen auf Ortsnummern in wege-orte.js: nach jedem Datenlauf hier und in wege.html hochsetzen,
 // sonst mischt ein Browser alte und neue Dateien.
-const STAND_ORTE = '?v=2026-12-26';
+const STAND_ORTE = '?v=2026-12-28';
 function ladeSkript(pfad) {
   if (!geladen[pfad]) {
     geladen[pfad] = new Promise((ok, fehler) => {
@@ -1940,8 +1944,9 @@ const TEXTE = {
   'neu-weg': { n: 'Entfernen', l: 'Weg-nehmen' },
   'luecken-h2': { n: 'Was die Karte nicht weiß', l: 'Was die Karte nicht weiß' },
   'luecken-liste': {
-    n: '<li><strong>Fehlende Orte:</strong> Nur was in OpenStreetMap steht, kommt vor. Von den Ingolstädter Grundschulen sind dort nur 14 als solche erkennbar, viele Arztpraxen ohne Fachrichtung; Praxen ohne Angabe zählen hier als Hausarzt. Ein Bürgerbüro und Carsharing-Stationen sind gar nicht eingetragen und fehlen deshalb als Ziel.</li>' +
+    n: '<li><strong>Fehlende Orte:</strong> Außer bei Hausärzten und Grundschulen kommt nur vor, was in OpenStreetMap steht. Viele Arztpraxen stehen dort ohne Fachrichtung und zählen hier als Hausarzt. Ein Bürgerbüro und Carsharing-Stationen sind gar nicht eingetragen und fehlen deshalb als Ziel.</li>' +
       '<li><strong>Hausärzte:</strong> In OpenStreetMap fehlen viele Praxen, in der Altstadt fehlten alle. Wir haben ' + KAT.hausarzt.orte.filter((i) => ORTE.orte[i][8].startsWith('praxis:')).length + ' Praxen von Hand ergänzt, mit Adressen von ihren eigenen Webseiten oder aus mindestens zwei Verzeichnissen. Die Karte kennt damit ' + KAT.hausarzt.orte.length + ' Praxen. Vollständig ist das wahrscheinlich nicht: Die <a href="https://www.kvb.de/fileadmin/kvb/Ueber-uns/Versorgungssituation/Versorgungsatlas/KVB-Versorgungsatlas-Hausaerzte.pdf" target="_blank" rel="noopener noreferrer">Kassenärztliche Vereinigung Bayerns</a> zählt in Ingolstadt 90 Hausärztinnen und Hausärzte (Stand 7. August 2026), von denen oft mehrere in einer Praxis arbeiten.</li>' +
+      '<li><strong>Grundschulen:</strong> Die Karte folgt der <a href="https://www.ingolstadt.de/schulen" target="_blank" rel="noopener noreferrer">Liste der Stadt</a> mit ' + KAT.grundschule.orte.length + ' Schulen, zwei davon sind privat. Förderschulen sind nicht dabei. Gezeigt wird die nächste Schule. Welche Schule zuständig ist, richtet sich nach dem Schulsprengel und kann eine andere sein. Die Grundschule Haunwöhr ist während der Sanierung im Schulzentrum Südwest untergebracht, laut Hochbauamt voraussichtlich bis zum 1. Quartal 2027.</li>' +
       '<li><strong>Stadtgrenze:</strong> Orte in Nachbargemeinden, etwa ein Supermarkt in Gaimersheim, fehlen. Am Stadtrand sieht die Lage deshalb schlechter aus, als sie ist.</li>' +
       '<li><strong>Kind:</strong> Haupt- und Sammelstraßen sind oft nur als Mittellinie eingetragen. Die Karte merkt sich deshalb, auf welcher Straßenseite das Kind geht, und lässt es nur an einer eingetragenen Ampel oder einem Zebrastreifen auf die andere Seite wechseln. Fehlt dort die Angabe zur Querung, sperrt die Karte zu viel; liegt ein Gehweg nur auf einer Seite, merkt sie das nicht. Ob es einen Gehweg gibt, steht nur an rund 2.000 Straßen; ohne Angabe nimmt die Karte einen an.</li>' +
       '<li><strong>Rollstuhl und Kinderwagen:</strong> Ob ein Weg befahrbar ist, steht nur an 86 Wegen, hohe Bordsteine an wenigen Stellen. Treppen sind dagegen fast vollständig eingetragen. Aufzüge an Unterführungen fehlen meist.</li>' +
@@ -1951,7 +1956,8 @@ const TEXTE = {
       '<li><strong>Rad:</strong> Die Karte kennt nicht, wie gut ein Radweg ist, ob Räder an einer Ampel länger warten, wo man das Rad abstellen kann und ob eine Einbahnstraße für Räder frei ist, wenn das in OpenStreetMap fehlt (dann wird geschoben). An einer Ampelkreuzung wartet das Rad einmal; Ampelknoten bis ' + RAD.kreuzung_m + ' Meter auseinander gelten als eine Kreuzung.</li>' +
       '<li><strong>Öffnungszeiten:</strong> Die Karte rechnet, als hätte alles offen.</li>' +
       '<li><strong>Bänke und Ampeln:</strong> Sitzbänke sind lückenhaft; wo keine eingetragen ist, rechnet die Karte für ältere Menschen mit Pausen. Ampeln zählen, wo sie eingetragen sind.</li>',
-    l: '<li>Manche Orte fehlen auf der Karte. Zum Beispiel Schulen oder Ärzte.</li>' +
+    l: '<li>Manche Orte fehlen auf der Karte. Zum Beispiel Ärzte.</li>' +
+      '<li>Die Karte zeigt die nächste Grund-Schule. Ihr Kind muss vielleicht in eine andere Schule gehen. Das bestimmt die Stadt.</li>' +
       '<li>Orte außerhalb von Ingolstadt fehlen.</li>' +
       '<li>Die Karte weiß nicht überall, wo Licht ist. Und wo Schatten ist.</li>' +
       '<li>Kinder gehen auf der Karte nur an der Ampel oder am Zebra-Streifen über große Straßen. Manche Ampeln fehlen auf der Karte.</li>' +
@@ -2003,7 +2009,8 @@ function quellen() {
     '<li>' + t('Fahrplan (Mit Bus)', 'Bus-Fahrplan') + ': Soll-Fahrplandaten der Ingolstädter Verkehrsgesellschaft (INVG) / ' +
     '<a href="https://www.vgi.de" target="_blank" rel="noopener noreferrer">VGI</a>, CC BY-SA 3.0 DE, ' + t('nicht kommerziell; daraus abgeleitet data/wege-bus.js unter derselben Lizenz', 'nicht für Geld') + '</li>' +
     '<li>' + t('Trinkwasserbrunnen', 'Trink-Wasser') + ': ' + t('zusätzlich', 'auch') + ' Stadt Ingolstadt, CC BY 4.0</li>' +
-    '<li>' + t('Hausarztpraxen, die in OpenStreetMap fehlen: von Hand ergänzt, Belege je Praxis in data/hausaerzte.json', 'Manche Haus-Ärzte: von uns selbst eingetragen') + '</li></ul>' +
+    '<li>' + t('Hausarztpraxen, die in OpenStreetMap fehlen: von Hand ergänzt, Belege je Praxis in data/hausaerzte.json', 'Manche Haus-Ärzte: von uns selbst eingetragen') + '</li>' +
+    '<li>' + t('Grundschulen: Liste und Schulwegpläne 2026 der Stadt Ingolstadt', 'Grund-Schulen: Liste der Stadt Ingolstadt') + '</li></ul>' +
     '<p>' + t('Stand der Wegedaten: ', 'Stand: ') + NETZ.erzeugt_am.split('-').reverse().join('.') + '. ' +
     t('Alle Berechnungen laufen in Ihrem Browser; Startpunkt, Adresse und Standort werden nicht übertragen.',
       'Alles bleibt auf Ihrem Gerät.') + '</p>';
