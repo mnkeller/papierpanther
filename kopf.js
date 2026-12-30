@@ -339,6 +339,11 @@
     hinweis.style.cssText = 'max-width: 860px; margin: 2rem auto 0; padding: 0 1.5rem; box-sizing: border-box; font-size: .85rem; color: var(--text-faint);';
     var ki = ['<strong>Hinweis:</strong> Die Texte entstehen mit KI-Unterstützung. Ich sehe sie vor der Veröffentlichung durch, trotzdem können Fehler vorkommen. Maßgeblich sind die verlinkten Originalquellen. Fehler dürfen Sie mir gern melden, siehe <a href="impressum.html">Impressum</a>.',
       '<strong>Hinweis:</strong> Die Texte schreibt eine KI mit. Ich lese sie vor dem Veröffentlichen durch. Trotzdem kann ein Fehler drin sein. Richtig ist immer die Original-Quelle. Haben Sie einen Fehler gefunden? Schreiben Sie mir. Die Adresse steht im <a href="impressum.html">Impressum</a>.'];
+    /* Diese beiden Seiten zeigen die automatische Liste, die nur zum Teil durchgesehen ist (siehe Impressum). */
+    if (seite === 'beratungen.html' || seite === 'antraege.html') {
+      ki[0] = ki[0].replace('Ich sehe sie vor der Veröffentlichung durch, trotzdem können Fehler vorkommen.', 'Ich sehe nur einen Teil davon durch, deshalb können Fehler vorkommen.');
+      ki[1] = ki[1].replace('Ich lese sie vor dem Veröffentlichen durch. Trotzdem kann ein Fehler drin sein.', 'Ich lese nur einen Teil davon durch. Darum können Fehler drin sein.');
+    }
     var setzeHinweis = function () { hinweis.innerHTML = ki[leicht() ? 1 : 0]; };
     setzeHinweis();
     /* Ans Ende von <main>, nicht zwischen <main> und Fusszeile: Inhalt
