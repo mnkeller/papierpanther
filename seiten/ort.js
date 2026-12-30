@@ -331,7 +331,7 @@ async function zeigeEbene(id) {
     }
     if (an[id] && id === 'baustellen') {
       await lade('data/baustellen.js');
-      karte.getSource('baustellen').setData(sammlung(baustellenAktuell().map((b) => merkmal({ type: 'Point', coordinates: [b[1], b[0]] }, { name: b[2] + ': ' + b[6] + (b[5] ? ', bis ' + H.datum(b[5]) : '') }))));
+      karte.getSource('baustellen').setData(sammlung(baustellenAktuell().map((b) => merkmal({ type: 'Point', coordinates: [b[1], b[0]] }, { name: b[2] + ': ' + [b[6] || 'Baustelle', b[4] > PP.heute ? 'ab ' + H.datum(b[4]) : '', b[5] ? 'bis ' + H.datum(b[5]) : ''].filter(Boolean).join(', ') }))));
     }
     if (an[id] && id === 'unfaelle') {
       await lade('data/unfaelle.js');

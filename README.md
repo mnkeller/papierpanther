@@ -470,6 +470,7 @@ Seite auch.
 - **Baustellen** (`data/baustellen.js`): die Vorschau der Stadt für 14 Tage,
   bei jedem Lauf frisch geholt. Die Seite blendet abgelaufene Baustellen aus
   und nennt den Stand. Sie veraltet schnell; `pruefen.py` warnt nach 14 Tagen.
+  Nur sie auffrischen: `python3 scraper/orte_bauen.py --nur-baustellen`.
 
 `pruefen.py` wacht darüber, dass `orte.json` zum aktuellen Feed gehört, jeder
 Ort im Stadtgebiet liegt und gebraucht wird, die Unfallzahlen in sich stimmen,

@@ -45,6 +45,7 @@ Laeuft nach feed_bauen.py und wege_bauen.py. Vier Bausteine:
 4. Baustellen. Die Stadt veroeffentlicht taeglich die Baustellen und
    Sperrungen der naechsten 14 Tage (open.bydata, CC BY 4.0). Die Datei wird
    bei jedem Lauf frisch geholt; die Seite blendet abgelaufene aus.
+   Nur diese Datei auffrischen: python3 scraper/orte_bauen.py --nur-baustellen
 
 Ergebnis: ../data/orte.json + orte.js (window.ORTE), ../data/unfaelle.js
 (window.UNFAELLE), ../data/baustellen.json + baustellen.js (window.BAUSTELLEN)
@@ -490,6 +491,8 @@ def baustellen_bauen():
             continue
         lat, lon = utm32_nach_wgs84(g['coordinates'][0], g['coordinates'][1])
         wo = sauberer_name(p.get('STRASSE') or '')
+        if re.search(r'\bstorno\b', wo, re.I):   # von der Stadt abgesagt, steht aber noch in der Datei
+            continue
         if p.get('SBOD_HNR_1'):
             wo += ' ' + sauberer_name(str(p['SBOD_HNR_1']))
         quer = ' / '.join(sauberer_name(q) for q in (p.get('SBOD_QSTR_1'), p.get('SBOD_QSTR_2')) if q)
@@ -506,7 +509,22 @@ def baustellen_bauen():
 
 # ------------------------------------------------------------------ Zuordnung
 
+def nur_baustellen():
+    """Nur die Vorschau der Stadt holen. Ohne Abruf bleibt alles, wie es ist."""
+    baustellen = baustellen_bauen()
+    if not baustellen or baustellen['stand'] != date.today().isoformat():
+        raise SystemExit('Baustellen: kein frischer Stand, nichts geschrieben')
+    baustellen_schreiben(baustellen)
+    print('Baustellen: %d, Stand %s' % (len(baustellen['liste']), baustellen['stand']))
+
+
+def baustellen_schreiben(baustellen):
+    schreibe('baustellen', 'BAUSTELLEN', baustellen, 'erzeugt von scraper/orte_bauen.py: Baustellen der Stadt, 14 Tage Vorschau')
+
+
 def main():
+    if '--nur-baustellen' in sys.argv:
+        return nur_baustellen()
     with open(os.path.join(DATEN, 'feed.json'), encoding='utf-8') as f:
         feed = json.load(f)
     bezirke = Bezirke()
@@ -704,7 +722,7 @@ def main():
 
     baustellen = baustellen_bauen()
     if baustellen:
-        schreibe('baustellen', 'BAUSTELLEN', baustellen, 'erzeugt von scraper/orte_bauen.py: Baustellen der Stadt, 14 Tage Vorschau')
+        baustellen_schreiben(baustellen)
 
     print('Orte: %d von %d Eintraegen verortet (%.0f %%), %d Orte %s, orte.js %d KB' % (
         len(zuordnung), len(im_blick), 100 * len(zuordnung) / len(im_blick), len(orte), statistik['je_art'], groesse // 1024))
