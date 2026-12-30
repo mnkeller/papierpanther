@@ -1,0 +1,46 @@
+# Holt jeden Montag die Baustellen-Vorschau der Stadt (14 Tage) und veröffentlicht sie.
+# Von Hand starten: GitHub > Actions > "Baustellen auffrischen" > Run workflow.
+name: Baustellen auffrischen
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'   # montags 4:17 UTC, die Stadt erneuert die Datei nachts
+  workflow_dispatch:
+
+permissions:
+  contents: write   # Commit auf main
+  pages: write      # Veröffentlichung anstoßen, falls sie nicht von selbst startet
+
+concurrency:
+  group: baustellen
+  cancel-in-progress: false
+
+jobs:
+  auffrischen:
+    # Nur auf main, damit ein Start von einem anderen Branch nichts veröffentlicht
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Baustellen holen
+        run: python3 scraper/orte_bauen.py --nur-baustellen
+
+      - name: Daten prüfen
+        run: python3 scraper/pruefen.py
+
+      - name: Auf main sichern
+        id: sichern
+        run: bash scraper/baustellen_sichern.sh
+
+      - name: Veröffentlichung sicherstellen
+        if: steps.sichern.outputs.neu == 'ja'
+        run: |
+          sleep 60
+          sha=$(git rev-parse HEAD)
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .commit)" != "$sha" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

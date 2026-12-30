@@ -514,6 +514,8 @@ def nur_baustellen():
     baustellen = baustellen_bauen()
     if not baustellen or baustellen['stand'] != date.today().isoformat():
         raise SystemExit('Baustellen: kein frischer Stand, nichts geschrieben')
+    if len(baustellen['liste']) < 5:   # so leer war die Vorschau nie: eher ein Fehler in der Datei
+        raise SystemExit('Baustellen: nur %d Eintraege, nichts geschrieben' % len(baustellen['liste']))
     baustellen_schreiben(baustellen)
     print('Baustellen: %d, Stand %s' % (len(baustellen['liste']), baustellen['stand']))
 
