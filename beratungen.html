@@ -469,7 +469,9 @@
   body.einzeln #hero-p, body.einzeln .hero-mascot { display: none; }
   body.einzeln .bezirk-kopf.orts-kopf { background: none; border: 0; padding: 0; margin-bottom: 1rem; box-shadow: none; }
   body.einzeln .arbeitsflaeche { padding-top: 0; }
-  body.einzeln .hero { padding: 1rem 0; } body.einzeln .hero h1 { font-size: 1.3rem; margin: 0; }
+  /* Die Filterspalte ist weg: eine Spalte in Lesebreite statt der schmalen linken */
+  body.einzeln .arbeitsflaeche .container { grid-template-columns: minmax(0, 760px); }
+  body.einzeln .hero { padding: 1rem 0; } body.einzeln .hero h1 { font-size: 1.3rem; margin: 0; max-width: none; }
   .einzeln-zurueck { font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--primary);
     background: var(--card, #fff); color: var(--primary); border-radius: 999px; cursor: pointer; }
   .bezirk-kopf-aktionen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
